@@ -4,7 +4,7 @@
 try{Object.defineProperty(window,'localStorage',{value:st,configurable:true})}catch(e){}try{Object.defineProperty(window,'sessionStorage',{value:st,configurable:true})}catch(e){}
 window.fetch=()=>Promise.reject(new Error('prévia sem rede'));try{if(navigator.serviceWorker)Object.defineProperty(navigator,'serviceWorker',{value:undefined,configurable:true})}catch(e){}})();</script><meta name="theme-color" content="#4338CA"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Finanças"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prévia do Painel 7.0</title><meta name="claude:search" content="Prévia do novo visual de um app de controle financeiro pessoal no celular: Painel com saldo em destaque, saúde do mês, entradas e saídas, gráfico por mês e categorias. Usa somente dados fictícios em memória. Parecido com um app de fintech.">
+<title>Prévia do app 7.0</title><meta name="claude:search" content="Prévia do novo visual de um app de controle financeiro pessoal no celular: Painel com saldo em destaque, saúde do mês, entradas e saídas, gráfico por mês e categorias. Usa somente dados fictícios em memória. Parecido com um app de fintech.">
 <style>
 :root{color-scheme:dark;--bg:#14112b;--pn:#221d44;--pn2:#2b2557;--tx:#f1eeff;--mu:#a29bd0;--ac:#9b6dff;--ok:#4cd07d;--bad:#ff5d6c;--wa:#ffc247;--bd:#3a3370;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f3f0ff;--pn:#fff;--pn2:#e8e2ff;--tx:#1d1740;--mu:#6c64a0;--bd:#d5cdf5}}
@@ -360,8 +360,7 @@ html[data-ds] .sbw{position:relative}html[data-ds] .sbw::after{content:'';positi
 /* topo compacto no Painel: sem repetir o saldo */
 html[data-ds][data-v=dash] header #tot{display:none!important}
 html[data-ds][data-v=dash] header h1>#veye{display:none!important}
-html[data-ds] header .hk .bl{display:inline!important;font-size:12.5px;font-weight:700;margin-left:4px}
-html[data-ds] header .hk{width:auto!important;padding:0 12px!important;min-height:44px}
+
 /* saldos por conta: painel próprio abaixo do topo */
 #ds-saldos{background:var(--pn);border-radius:var(--r-m);padding:var(--s2) var(--s4);margin:0 0 var(--s3);font-size:14px;font-weight:500}
 #ds-saldos>div{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:40px;border-bottom:1px solid var(--bd)}#ds-saldos>div:last-child{border-bottom:0}
@@ -403,11 +402,92 @@ html[data-mode=e] .fx-lg span:first-child::before{background:var(--lime)!importa
 @media(max-width:899px){html[data-ds] main{padding-bottom:16px!important}}
 html[data-ds] #fab{z-index:60!important}
 html[data-ds][data-v=dash] header #veye{display:none!important}
-html[data-ds] header .hk:not([title=Aparência]) .bl{display:none!important}
-html[data-ds] header .hk:not([title=Aparência]){padding:0!important;width:44px!important}
+
 html[data-ds] #st{white-space:normal!important;line-height:1.3;max-width:100%}
 #ds-saldos b,#ds-saldos .mz{white-space:nowrap!important;display:inline!important;font-size:14px!important}
 .fx-lg{flex-wrap:wrap;gap:6px 14px!important;align-items:center}.fx-lg span{display:inline-flex;align-items:center;white-space:nowrap}.fx-lg span:nth-child(3){flex-basis:100%;color:var(--mu)}.fx-lg span:nth-child(3)::before{display:none}
+/* ===== Bloco 3: resquícios do Bloco 2 ===== */
+html[data-ds] .mz{white-space:nowrap!important}
+.ds-hero .mu,.ds-hero .ds-more .mu{color:var(--hero-mu)!important}
+html[data-ds] .mz.z0,html[data-ds] .z0 .mz{color:var(--tx)!important}
+.ds-hero .mz.z0{color:var(--hero-tx)!important}
+html[data-ds] .dg{align-items:start!important}
+/* ===== Bloco 3: lista densa ===== */
+@media all{
+html[data-ds] .lx-card{padding:var(--s3) var(--s3) 0!important}
+.lx{margin:var(--s2) calc(-1*var(--s3)) 0}
+.lx-h{display:flex;justify-content:space-between;align-items:center;padding:10px var(--s3) 4px;font-size:12.5px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.lx-h b{font-size:13px;color:var(--tx);letter-spacing:0;text-transform:none}
+.lx-h.late span{color:var(--bad)}.lx-h.wait span{color:var(--wa)}
+.lx-r{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;align-items:center;column-gap:6px;height:44px;box-sizing:content-box;padding:0 var(--s2) 0 var(--s2);border-bottom:1px solid var(--bd)}
+.lx-r.wait{background:color-mix(in srgb,var(--wa) 9%,transparent)}
+.lx-s{display:flex;justify-content:center}
+.lx-ck{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:50%;position:relative;color:var(--tx)!important;background:none!important;font-size:0!important;min-width:0!important;min-height:0!important;box-shadow:none!important}
+.lx-ck::before{content:'';position:absolute;inset:10px;border-radius:50%;border:2px solid var(--mu)}
+.lx-ck.on::before{background:var(--ok);border-color:var(--ok)}.lx-ck.on svg{position:relative;color:var(--pn);width:16px;height:16px}
+html[data-mode=e] .lx-ck.on::before{background:var(--lime);border-color:var(--lime)}html[data-mode=e] .lx-ck.on svg{color:#0B1F14}
+.lx-ck.late::before{border-color:var(--bad);border-width:2.5px}
+.lx-ck.wait{font-size:15px!important;font-weight:900;color:var(--wa)!important}.lx-ck.wait::before{border:2px dashed var(--wa)}
+.lx-m{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;min-width:0;height:44px;cursor:pointer}
+.lx-d{font-size:14.5px;font-weight:700;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lx-meta{font-size:12.5px;line-height:16px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lx-meta .tag{all:unset;font:inherit;color:inherit}.lx-meta .ic{display:none}
+.lx-k{font-weight:700;color:var(--tx)}.lx-r.late .lx-k{color:var(--bad)}.lx-r.wait .lx-k{color:var(--wa)}
+.lx-v{font-size:14.5px;font-weight:800;white-space:nowrap;text-align:right}
+.lx-r.paid .lx-d{color:var(--mu);font-weight:600}
+.lx-del{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--mu);border-radius:12px}
+.lx-del:active{background:var(--pn2)}
+.lx-foot{position:sticky;bottom:var(--navh,57px);z-index:20;display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 12px;background:var(--pn);margin:0 calc(-1*var(--s3))!important;padding:10px var(--s3)!important;border-top:1px solid var(--bd);font-size:13px}
+.lx-foot .fclr{margin-left:auto;min-height:44px;border-radius:999px!important}
+html[data-ds] .lx-card .fbar input{min-height:44px;border-radius:999px}
+}
+/* ===== Bloco 3: folha de lançamento rápido ===== */
+.qs{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:92vh;border-radius:24px 24px 0 0;background:var(--pn);color:var(--tx);box-shadow:none}
+.qs::backdrop{background:rgba(5,15,18,.55)}
+@media(min-width:700px){.qs{margin:auto;border-radius:24px}}
+@media(prefers-reduced-motion:no-preference){.qs[open]{animation:qsup .2s ease-out}@keyframes qsup{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}}
+.qs-f{display:flex;flex-direction:column;gap:14px;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));font-family:var(--f-ui)}
+.qs-grab{width:40px;height:5px;border-radius:5px;background:var(--bd);margin:0 auto}
+.qs-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qs-seg{display:inline-flex;background:var(--pn2);border-radius:999px;padding:3px}.qs-seg button{all:unset;cursor:pointer;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mu)}.qs-seg button.on{background:var(--tx);color:var(--pn)}
+.qs-x{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:26px;color:var(--mu);border-radius:50%}
+.qs-vl{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mu)}
+.qs-vw{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--bd);padding-bottom:6px}.qs-vw:focus-within{border-color:var(--tx)}
+.qs-vw em{font-style:normal;font-size:22px;font-weight:800}.qs-vw.out em{color:var(--bad)}.qs-vw.in em{color:var(--ok)}
+.qs-vw input{all:unset;flex:1;min-width:0;font-size:40px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--tx)}
+.qs-l{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--mu)}
+.qs-l input,.qs-l select{min-height:44px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);padding:0 12px;font:500 16px var(--f-ui)}
+.qs-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px}
+.qs-r{display:flex;flex-wrap:wrap;gap:6px}
+.qs-c{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;background:var(--pn2);color:var(--tx);font-size:13.5px;font-weight:600;overflow:hidden}
+.qs-c i{width:10px;height:10px;border-radius:3px;flex:none}
+.qs-c.on{background:var(--tx);color:var(--pn)}
+.qs-date{position:relative}.qs-date input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.qs-more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:14px;color:var(--tx)}
+.qs-more[open]{display:flex;flex-direction:column;gap:12px}
+.qs-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.qs-ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:600}.qs-ck input{width:22px;height:22px}
+.qs-link{all:unset;cursor:pointer;min-height:44px;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--tx)}
+.qs-err{color:var(--bad);font-weight:700;font-size:13.5px;min-height:0}.qs-err:empty{display:none}
+.qs-save{all:unset;box-sizing:border-box;cursor:pointer;min-height:52px;border-radius:999px;background:var(--lime);color:var(--on-lime);font-weight:800;font-size:16px;text-align:center;display:grid;place-items:center}
+
+/* topo: ícones de 44px sem rótulo no celular; aparência com ícone de meio círculo (claro/escuro) */
+@media(max-width:699px){html[data-ds] header .hk{width:44px!important;padding:0!important;min-height:44px}html[data-ds] header .hk .bl{display:none!important}}
+@media(min-width:700px){html[data-ds] header .hk .bl{display:inline!important}}
+html[data-ds] header #tot,html[data-ds] header .totw{white-space:nowrap!important;flex-wrap:nowrap!important}
+/* folha: rola por dentro e botão salvar sempre à vista */
+.qs{overflow:auto;overscroll-behavior:contain}
+.qs-save{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));flex:none}
+.qs-vw input:focus,.qs-vw input:focus-visible{outline:none!important}
+.qs-g{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.qs-c{line-height:1.2}
+html[data-ds] #tot .mz{flex:none!important;display:inline-flex!important;align-items:baseline}
+html[data-ds] #tot{min-width:max-content}
+.lx-meta div,.lx-meta p{display:inline!important;margin:0!important;font:inherit!important;color:inherit!important}.lx-meta div::before{content:' · '}
+html[data-ds] .fclr{background:var(--pn2)!important;color:var(--tx)!important;border:0!important;border-radius:999px!important;min-height:44px;padding:0 14px!important;font-weight:700}
+@media(max-width:699px){.qs{position:fixed;inset:auto 0 0 0;margin:0 auto;max-height:92dvh;height:auto}}
+@media(min-width:700px){.lx-r{grid-template-columns:44px minmax(0,1fr) auto 44px;column-gap:12px}.lx-meta .ic{display:inline-grid!important;transform:scale(.8);vertical-align:middle}}
+@media(min-width:700px){.lx-foot{bottom:0!important}}
 </style>
 </head><body>
 <nav id="nav"></nav>
@@ -1282,13 +1362,64 @@ const _d=VW.dash;VW.dash=()=>{const x=_d();const i=x.indexOf('<div style="displa
 const i0=ini,h0=hcol;let UQ={},DUP=new Set();const uq=()=>{UQ={};DUP=new Set();const used={};[...(S.acc||[]),...(S.cards||[])].forEach(a=>{const n=String(a.n||'').trim();if(!n)return;let b=i0(n);if(used[b]){DUP.add(n);const L=n.replace(/\s+/g,'');for(let k=1;k<L.length;k++){const c=(L[0]+L[k]).toUpperCase();if(!used[c]){b=c;break}}}used[b]=1;UQ[n]=b})};
 ini=n=>UQ[String(n).trim()]||i0(n);hcol=n=>{if(!DUP.has(String(n).trim()))return h0(n);const m=/hsl\((\d+)/.exec(h0(n));return'hsl('+((+m[1]+150)%360)+',55%,40%)'};
 /* centavos menores e marca do gráfico */
-const CT=/^(.*?)(,\d{2})$/;window.dsPost=root=>{['v','ds-saldos'].forEach(id=>{const e=document.getElementById(id);if(e)nbsp(e)});const hd=document.querySelector('header');if(hd)nbsp(hd);(root||document).querySelectorAll('.mz:not([data-ct])').forEach(e=>{const t=e.textContent,m=t.match(CT);e.dataset.ct=1;if(m&&e.childNodes.length==1){e.textContent=m[1];const s=document.createElement('span');s.className='ct';s.textContent=m[2];e.append(s)}});
+const CT=/^(.*?)(,\d{2})$/;window.dsPost=root=>{dsList();document.querySelectorAll('#v [onclick^="toggC("]').forEach(e=>{const n=(e.getAttribute('onclick').match(/toggC\('([^']*)'/)||[])[1],i=e.querySelector('.bar i');if(n&&i)i.style.background=catCol(n)});document.querySelectorAll('.mz:not(.z0)').forEach(e=>{if(/^R\$\s?0(,00)?$/.test(e.textContent.replace(/\u00a0/g,' ').trim()))e.classList.add('z0')});['v','ds-saldos'].forEach(id=>{const e=document.getElementById(id);if(e)nbsp(e)});const hd=document.querySelector('header');if(hd)nbsp(hd);(root||document).querySelectorAll('.mz:not([data-ct])').forEach(e=>{const t=e.textContent,m=t.match(CT);e.dataset.ct=1;if(m&&e.childNodes.length==1){e.textContent=m[1];const s=document.createElement('span');s.className='ct';s.textContent=m[2];e.append(s)}});
  const v=document.getElementById('v');if(v&&V=='dash')v.querySelectorAll('.dg>.c').forEach(c=>{const h=(c.querySelector('h3')||{}).textContent||'';c.classList.toggle('k-fx',/^Receitas e despesas/.test(h))})};
+const apIco=()=>{const b=document.querySelector('header button[title="Aparência"]');if(b&&!b.dataset.ic){b.dataset.ic=1;const sv=b.querySelector('svg');if(sv)sv.outerHTML='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>'}};
+const qbt=()=>{document.querySelectorAll("#v button[onclick^=\"A.tx('out')\"],#v button[onclick^=\"A.tx('in')\"]").forEach(b=>{const t=/'in'/.test(b.getAttribute('onclick'))?'in':'out';b.setAttribute('onclick',"dsQuick('"+t+"')")})};
 const nbsp=root=>{const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const L=[];while(tw.nextNode())L.push(tw.currentNode);L.forEach(n=>{let t=n.nodeValue;if(!t)return;if(n.previousSibling&&n.previousSibling.nodeType==1&&/^ /.test(t))t='\u00a0'+t.slice(1);if(n.nextSibling&&n.nextSibling.nodeType==1&&/ $/.test(t))t=t.slice(0,-1)+'\u00a0';if(t!==n.nodeValue)n.nodeValue=t})};window.dsNbsp=nbsp;
 const saldos=()=>{const sx=document.querySelector('#tot .saldos'),old=document.getElementById('ds-saldos');if(old)old.remove();if(sx){sx.id='ds-saldos';sx.className='';document.querySelector('header').after(sx)}};
 const sbw=()=>{const b=document.getElementById('sbar');if(b&&!b.parentElement.classList.contains('sbw')){const w=document.createElement('div');w.className='sbw';b.before(w);w.append(b);b.addEventListener('scroll',()=>w.classList.toggle('fim',b.scrollLeft+b.clientWidth>=b.scrollWidth-4),{passive:true})}};
-const r0=render;render=function(){uq();const x=r0.apply(this,arguments);H.dataset.v=V;modo();saldos();sbw();dsPost();requestAnimationFrame(()=>dsPost());return x};
+const r0=render;render=function(){uq();const x=r0.apply(this,arguments);H.dataset.v=V;modo();saldos();sbw();qbt();dsPost();const nv=document.getElementById('nav');if(nv)H.style.setProperty('--navh',nv.getBoundingClientRect().height+'px');apIco();requestAnimationFrame(()=>dsPost());return x};
 new MutationObserver(()=>{clearTimeout(window._dsT);window._dsT=setTimeout(()=>dsPost(),30)}).observe(document.body,{childList:true,subtree:true});
+
+/* ===== Bloco 3: listas densas de Entradas/Despesas (celular) ===== */
+const ICK='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',ICD='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+window.dsList=()=>{if(!['ent','desp'].includes(V))return;document.querySelectorAll('#v table.tx').forEach(t=>{if(t.dataset.lx)return;t.dataset.lx=1;const hd=[...t.rows[0].cells].map(c=>c.textContent.trim());const ix=n=>hd.indexOf(n);const iV=ix('Valor'),iD=ix('Descrição'),iC=ix('Categoria'),iB=hd.findIndex(h=>/Banco|Conta/.test(h)),iP=ix('Pessoa'),iF=ix('Forma'),iDia=ix('Dia');
+ const G={wait:[],late:[],pend:[],paid:[]},ent=V=='ent';
+ [...t.rows].slice(1).forEach(tr=>{const c=[...tr.cells];if(c.length<hd.length)return;const st=c[0].querySelector('button'),acts=[...c[c.length-1].querySelectorAll('button')],ed=acts.find(b=>/A\.edit/.test(b.getAttribute('onclick')||'')),dl=acts.find(b=>/A\.del/.test(b.getAttribute('onclick')||''));
+  const vtxt=c[iV].textContent.trim(),zero=/^R\$\s?0,00$/.test(vtxt.replace(/\u00a0/g,' ')),paid=st&&/\bok\b/.test(st.className),late=st&&/late/.test(st.className);const k=zero&&!paid?'wait':paid?'paid':late?'late':'pend';
+  const dia=iDia>=0?c[iDia].innerHTML:'',pes=iP>=0&&!/dflt/.test(c[iP].className)?c[iP].innerHTML:'',fo=iF>=0&&!/dflt/.test(c[iF].className)?c[iF].innerHTML:'';
+  const stx=k=='wait'?'Aguardando valor':paid?(ent?'Recebido':'Pago'):late?'Atrasada':(ent?'A receber':'Pendente');
+  const r=document.createElement('div');r.className='lx-r '+k;
+  const dc=c[iD].cloneNode(true),ex=[...dc.querySelectorAll(':scope>div,:scope>small,:scope>.mu')].map(x=>{x.remove();return x.innerHTML.trim()}).filter(Boolean);
+  r.innerHTML='<div class="lx-s"></div><button type="button" class="lx-m" aria-label="Editar '+esc(dc.textContent.trim())+'"><span class="lx-d">'+dc.innerHTML+'</span><span class="lx-meta"><b class="lx-k">'+stx+'</b> · dia '+dia+(iC>=0?' · '+c[iC].innerHTML:'')+(iB>=0&&!/^(—|-)?$/.test(c[iB].textContent.trim())?' · '+c[iB].innerHTML:'')+(pes?' · '+pes:'')+(fo?' · '+fo:'')+(ex.length?' · '+ex.join(' · '):'')+'</span></button><div class="lx-v '+c[iV].className.replace(/\br\b/,'')+'">'+c[iV].innerHTML+'</div><div class="lx-a"></div>';
+  const sb=r.querySelector('.lx-s');if(k=='wait'&&ed){const b=document.createElement('button');b.type='button';b.className='lx-ck wait';b.setAttribute('aria-label','Informar valor');b.setAttribute('onclick',ed.getAttribute('onclick'));b.textContent='!';sb.append(b)}else if(st){st.className='lx-ck'+(paid?' on':late?' late':'');st.setAttribute('aria-label',(paid?(ent?'Recebido. Tocar para desfazer':'Pago. Tocar para desfazer'):(ent?'Marcar como recebido':'Marcar como pago')));st.innerHTML=paid?ICK:'';sb.append(st)}
+  const m=r.querySelector('.lx-m');if(ed)m.setAttribute('onclick',ed.getAttribute('onclick'));else m.disabled=true;
+  if(dl){dl.className='lx-del';dl.setAttribute('aria-label','Excluir '+c[iD].textContent.trim());dl.innerHTML=ICD;r.querySelector('.lx-a').append(dl)}
+  G[k].push(r)});
+ const N={wait:'Aguardando valor',late:ent?'Atrasadas':'Atrasadas',pend:ent?'A receber':'Pendentes',paid:ent?'Recebidas':'Pagas'};const L=document.createElement('div');L.className='lx';
+ Object.keys(G).forEach(k=>{if(!G[k].length)return;const h=document.createElement('div');h.className='lx-h '+k;const tot=G[k].reduce((s,r)=>s+(parseFloat(r.querySelector('.lx-v').textContent.replace(/[^\d,-]/g,'').replace(',','.'))||0),0);h.innerHTML='<span>'+N[k]+' · '+G[k].length+'</span><b>'+R(tot)+'</b>';L.append(h,...G[k])});
+ const sc=t.closest('.sc')||t;sc.after(L);sc.hidden=true;
+ const card=L.closest('.c');if(card){card.classList.add('lx-card');const ft=[...card.querySelectorAll(':scope>.foot')].pop(),cl=card.querySelector('.fclr');if(ft){ft.classList.add('lx-foot');if(cl&&!ft.querySelector('.fclr'))ft.append(cl)}}})};
+/* ===== Bloco 3: lançamento rápido em folha inferior ===== */
+window.QS={t:'out',v:'',cat:'',acc:'',card:'',d:'',desc:'',who:'',spp:'',spc:50,rep:false};
+const qd=()=>{const t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);return M==CUR?t:M+'-01'};
+window.dsQuick=(t,df)=>{Object.assign(QS,{t:t||'out',v:'',cat:'',acc:(S.acc[0]||{}).id||'',card:'',d:qd(),desc:'',who:'',spp:'',spc:50,rep:false},df||{});let d=document.getElementById('qs');if(!d){d=document.createElement('dialog');d.id='qs';d.className='qs';d.addEventListener('click',e=>{if(e.target==d)d.close()});document.body.append(d)}qsDraw();d.showModal();setTimeout(()=>{const i=document.getElementById('qsv');if(i)i.focus()},60)};
+const pv=s=>{s=String(s||'').replace(/[^\d,.]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0};
+window.qsDraw=()=>{const d=document.getElementById('qs'),o=QS.t=='out',cats=(S.cats||[]),sel=(k,v,l,x)=>'<button type="button" class="qs-c'+(QS[k]==v?' on':'')+'" aria-pressed="'+(QS[k]==v)+'" onclick="QS.'+k+'=\''+v+'\';qsDraw()">'+(x||'')+esc(l)+'</button>';
+ const y=new Date(new Date(qd()+'T12:00').getTime()-864e5).toISOString().slice(0,10);
+ d.innerHTML='<form method="dialog" class="qs-f" onsubmit="event.preventDefault();qsSave()"><div class="qs-grab" aria-hidden="true"></div>'
+ +'<div class="qs-top"><div class="qs-seg" role="group" aria-label="Tipo"><button type="button" class="'+(o?'on':'')+'" aria-pressed="'+o+'" onclick="QS.t=\'out\';qsDraw()">Despesa</button><button type="button" class="'+(!o?'on':'')+'" aria-pressed="'+!o+'" onclick="QS.t=\'in\';qsDraw()">Entrada</button></div><button type="button" class="qs-x" aria-label="Fechar" onclick="document.getElementById(\'qs\').close()">×</button></div>'
+ +'<label class="qs-vl"><span>'+(o?'Quanto saiu?':'Quanto entrou?')+'</span><span class="qs-vw '+(o?'out':'in')+'"><em>'+(o?'−':'+')+' R$</em><input id="qsv" inputmode="decimal" autocomplete="off" placeholder="0,00" value="'+esc(QS.v)+'" oninput="QS.v=this.value"></span></label>'
+ +'<label class="qs-l">Descrição<input id="qsd" value="'+esc(QS.desc)+'" placeholder="'+(o?'Ex.: mercado, farmácia':'Ex.: salário, freela')+'" oninput="QS.desc=this.value;const c=(S.lr||{})[lk(this.value)];if(c&&!QS.cat){QS.cat=c;qsDraw();const i=document.getElementById(\'qsd\');i.focus();i.setSelectionRange(99,99)}"></label>'
+ +'<div class="qs-l">Categoria<div class="qs-g">'+cats.map(c=>sel('cat',c.n,c.n,'<i style="background:'+catCol(c.n)+'"></i>')).join('')+'</div></div>'
+ +(o?'<div class="qs-l">Pago com<div class="qs-r">'+sel('card','','Conta / dinheiro')+(S.cards||[]).map(c=>sel('card',c.id,c.n)).join('')+'</div></div>':'<div class="qs-l">Cai em qual conta?<div class="qs-r">'+S.acc.map(a=>sel('acc',a.id,a.n)).join('')+'</div></div>')
+ +'<div class="qs-l">Quando<div class="qs-r">'+sel('d',qd(),'Hoje')+sel('d',y,'Ontem')+'<label class="qs-c qs-date'+(QS.d!=qd()&&QS.d!=y?' on':'')+'">Outra data<input type="date" value="'+QS.d+'" onchange="QS.d=this.value;qsDraw()"></label></div></div>'
+ +'<details class="qs-more"'+(QS.who||QS.spp||QS.rep?' open':'')+'><summary>Pessoa, divisão e repetição</summary>'
+ +(o?'<label class="qs-l">Quem usou?<select onchange="QS.who=this.value"><option value="">Eu mesmo</option>'+(S.pp||[]).map(p=>'<option value="'+p.id+'"'+(QS.who==p.id?' selected':'')+'>'+esc(p.n)+'</option>').join('')+'</select></label>'
+ +'<div class="qs-2"><label class="qs-l">Dividir com<select onchange="QS.spp=this.value;qsDraw()"><option value="">Ninguém</option>'+(S.pp||[]).map(p=>'<option value="'+p.id+'"'+(QS.spp==p.id?' selected':'')+'>'+esc(p.n)+'</option>').join('')+'</select></label>'+(QS.spp?'<label class="qs-l">Parte da pessoa (%)<input inputmode="numeric" value="'+QS.spc+'" oninput="QS.spc=+this.value||0"></label>':'')+'</div>':'')
+ +'<label class="qs-ck"><input type="checkbox"'+(QS.rep?' checked':'')+' onchange="QS.rep=this.checked"> Repete todo mês (recorrente)</label>'
+ +'<button type="button" class="qs-link" onclick="qsFull()">Parcelado, meta ou mais opções…</button></details>'
+ +'<div class="qs-err" id="qse" role="alert"></div><button class="qs-save" type="submit">Salvar '+(o?'despesa':'entrada')+'</button></form>'};
+window.qsFull=()=>{document.getElementById('qs').close();A.tx(QS.t,{desc:QS.desc,val:pv(QS.v)||'',cat:QS.cat,d:QS.d,who:QS.who,card:QS.card,acc:QS.acc,rep:QS.rep?'s':'n'})};
+window.qsSave=()=>{const v=pv(QS.v),e=document.getElementById('qse');if(!(v>0)){e.textContent='Informe um valor maior que zero.';document.getElementById('qsv').focus();return}if(!QS.cat){e.textContent='Escolha uma categoria.';return}
+ const o=QS.t=='out',desc=QS.desc.trim()||QS.cat,id=uid(),acc=o?'':QS.acc,card=o?QS.card:'',sp=o&&QS.spp&&QS.spc>0?[{p:QS.spp,pc:Math.min(100,QS.spc)}]:null;
+ if(QS.rep){const r={id,d:desc,v,t:QS.t,cat:QS.cat,acc,card,who:sp?'':QS.who,gid:'',day:RL.d[1]||+QS.d.slice(8),rule:RL.d[0],start:QS.d.slice(0,7)};if(sp)r.sp=sp;S.rec.push(r)}
+ else{(S.lr=S.lr||{})[lk(desc)]=QS.cat;const x={id,cr:Date.now(),desc,val:v,type:QS.t,d:QS.d,cat:QS.cat,acc,card,who:sp?'':QS.who,gid:'',paid:false};if(sp)x.sp=sp;S.tx.push(x)}
+ save();document.getElementById('qs').close();render();
+ const tt=$('ts');tt.innerHTML=(o?'Despesa':'Entrada')+' salva: '+esc(desc)+' '+R(v)+' <button class="b" style="min-height:44px" onclick="qsUndo(\''+id+'\')">Desfazer</button>';tt.hidden=false;clearTimeout(window._tt);window._tt=setTimeout(()=>tt.hidden=true,6000)};
+window.qsUndo=id=>{const a=S.tx.findIndex(x=>x.id==id),b=S.rec.findIndex(x=>x.id==id);if(a>=0)S.tx.splice(a,1);if(b>=0)S.rec.splice(b,1);save();render();toast('Lançamento desfeito.')};
+(()=>{const f=document.getElementById('fab');if(f){f.setAttribute('onclick',"dsQuick('out')");f.title='Lançar rápido';f.setAttribute('aria-label','Lançar rápido')}})();
 /* Aparência: identidade fixa, só claro, escuro ou sistema */
 const a1=applyTheme;applyTheme=function(){const t=S.th||{};if(t.p=='Sistema'){const k=S.th;S.th={p:matchMedia('(prefers-color-scheme: dark)').matches?'Minimal escuro':'Minimal'};try{a1()}finally{S.th=k}}else a1();modo()};
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if((S.th||{}).p=='Sistema')applyTheme()})}catch(e){}

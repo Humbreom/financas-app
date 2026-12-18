@@ -1,0 +1,33 @@
+// Bloco 3 (Entradas, Despesas, lançamento rápido) + resquícios do Bloco 2. Dados fictícios. Uso: node tests/bloco3.test.js
+const {chromium}=require('playwright'),{open}=require('./harness');
+const BASE_CARD=91; // altura do card de lançamento na 6.2 em 390px (medida com tests/fixture.json)
+(async()=>{const browser=await chromium.launch();let ok=0,bad=0;const T=(n,r)=>{if(r===true){ok++;console.log('  ok  ',n)}else{bad++;console.log('  FALHA',n,'→',JSON.stringify(r))}};
+const CR=`const L=c=>{let m=c.match(/[\\d.]+/g).map(Number);if(/^color\\(/.test(c))m=m.slice(0,3).map(v=>v*255);m=m.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*m[0]+.7152*m[1]+.0722*m[2]},cr=(a,b)=>{const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)},bgOf=e=>{while(e){const b=getComputedStyle(e).backgroundColor;const a=/\\/\\s*([\\d.]+)\\)$/.exec(b)||/rgba\\([^)]*,\\s*([\\d.]+)\\)$/.exec(b);if(!/transparent/.test(b)&&!(a&&+a[1]<1))return b;e=e.parentElement}return 'rgb(255,255,255)'};`;
+for(const dk of [0,1])for(const w of [360,390,430]){const {ctx,page}=await open({width:w,dark:dk,browser});const tag=`${w}px ${dk?'escuro':'claro'}`;const E=f=>page.evaluate(f);
+ for(const v of ['desp','ent']){await E(`V='${v}';render();scrollTo(0,0)`);await page.waitForTimeout(80);
+  T(`${tag} ${v}: sem rolagem horizontal`,await E(()=>document.documentElement.scrollWidth<=innerWidth||document.documentElement.scrollWidth));
+  T(`${tag} ${v}: sem card dentro de card`,await E(()=>!document.querySelector('#v .c .c')&&!document.querySelector('#v .lx .c')));
+  if(w==390){
+   T(`${tag} ${v}: pelo menos o dobro de lançamentos por tela (linha ≤ ${BASE_CARD/2}px)`,await E(`(()=>{const h=[...document.querySelectorAll('.lx-r')].map(r=>r.getBoundingClientRect().height);const m=h.reduce((a,b)=>a+b,0)/h.length;return m<=${BASE_CARD/2}||{media:m}})()`));
+   T(`${tag} ${v}: cada linha mantém situação, dia, categoria e valor`,await E(()=>[...document.querySelectorAll('.lx-r')].every(r=>/Pago|Pendente|Atrasada|Recebido|A receber|Aguardando valor/.test(r.querySelector('.lx-meta').textContent)&&/dia \d{2}/.test(r.textContent)&&/R\$/.test(r.querySelector('.lx-v').textContent))||'faltou'));
+   T(`${tag} ${v}: toque mínimo de 44px nas ações da lista`,await E(()=>{const s=[...document.querySelectorAll('.lx-ck,.lx-del,.lx-m,.lx-foot .fclr')].filter(e=>{const q=e.getBoundingClientRect();return q.height<44||(e.className!='lx-m'&&q.width<44)}).map(e=>e.className);return !s.length||s}));
+   T(`${tag} ${v}: contraste AA na lista`,await E(CR+`(()=>{const o=[];['.lx-meta','.lx-d','.lx-v','.lx-h span','.lx-foot'].forEach(q=>{const e=document.querySelector(q);if(e){const k=cr(getComputedStyle(e).color,bgOf(e));if(k<4.5)o.push(q+' '+k.toFixed(2))}});return o.length?o:true})()`));
+   T(`${tag} ${v}: total filtrado sempre visível acima do menu`,await E(async()=>{const f=document.querySelector('.lx-foot');scrollTo(0,250);await new Promise(r=>setTimeout(r,40));const a=f.getBoundingClientRect(),n=document.getElementById('nav').getBoundingClientRect();scrollTo(0,0);return getComputedStyle(f).position=='sticky'&&a.bottom<=n.top+1&&/Total/.test(f.textContent)||{fb:a.bottom,nt:n.top}}));
+   T(`${tag} ${v}: zero fica neutro fora do Painel`,await E(()=>{const z=[...document.querySelectorAll('#v .mz.z0')];return z.every(e=>getComputedStyle(e).color==getComputedStyle(document.body).color)||z.map(e=>getComputedStyle(e).color)}));
+  }}
+ if(w==390){
+  await E(`V='desp';render()`);
+  T(`${tag}: recorrente zerado agrupado em "Aguardando valor" e com toque para informar`,await E(()=>{const h=document.querySelector('.lx-h.wait'),r=document.querySelector('.lx-r.wait');return !!h&&!!r&&/A\.edit/.test(r.querySelector('.lx-ck').getAttribute('onclick'))}));
+  T(`${tag}: excluir pede confirmação`,await E(()=>{document.querySelector('.lx-r.paid .lx-del').click();const d=document.getElementById('dl'),o=d.open&&/Excluir este item/.test(d.textContent);d.close();return o}));
+  T(`${tag}: lançamento rápido salva despesa com 3 toques (valor, categoria, salvar) e desfaz`,await E(()=>{const n=S.tx.length;dsQuick('out');const i=document.getElementById('qsv');i.value='12,50';i.dispatchEvent(new Event('input'));[...document.querySelectorAll('#qs .qs-g .qs-c')].find(b=>/Mercado/.test(b.textContent)).click();document.querySelector('#qs .qs-save').click();const t=S.tx[S.tx.length-1],okk=S.tx.length==n+1&&t.val==12.5&&t.type=='out'&&t.cat=='Mercado'&&!document.getElementById('qs').open;[...document.querySelectorAll('#ts button')].find(b=>/Desfazer/.test(b.textContent)).click();return okk&&S.tx.length==n||{n,len:S.tx.length,t}}));
+  T(`${tag}: lançamento rápido recusa valor vazio com mensagem`,await E(()=>{dsQuick('in');document.querySelector('#qs .qs-save').click();const m=document.getElementById('qse').textContent,o=document.getElementById('qs').open;document.getElementById('qs').close();return /valor/.test(m)&&o}));
+  T(`${tag}: folha rápida sem corte, toque de 44px e botão salvar à vista`,await E(async()=>{dsQuick('out');await new Promise(r=>setTimeout(r,350));const d=document.getElementById('qs'),r=d.getBoundingClientRect(),s=d.querySelector('.qs-save').getBoundingClientRect();const small=[...d.querySelectorAll('button,input,select,.qs-c')].filter(e=>{const q=e.getBoundingClientRect();return q.height&&q.height<44&&e.type!='checkbox'&&e.type!='date'}).map(e=>e.className||e.tagName);const o=r.right<=innerWidth&&s.bottom<=innerHeight&&d.scrollWidth<=d.clientWidth&&!small.length;d.close();return o||{small,sb:s.bottom,ih:innerHeight}}));
+  T(`${tag}: botão + abre o lançamento rápido`,await E(()=>{document.getElementById('fab').click();const o=document.getElementById('qs').open;document.getElementById('qs').close();return o}));
+  await E(`V='pat';render()`);
+  T(`${tag}: saldo do topo numa linha só (Patrimônio)`,await E(()=>{const m=document.querySelector('#tot .mz');return new Set([...m.getClientRects()].map(r=>Math.round(r.top))).size==1}));
+  await E(`V='dash';render();document.querySelector('.ds-more').open=true`);
+  T(`${tag}: "Fora do resultado" legível em Mais detalhes do mês`,await E(CR+`(()=>{const e=[...document.querySelectorAll('.ds-more .mu,.ds-more div')].find(x=>/Fora do resultado/.test(x.textContent)&&!x.querySelector('div'));const k=cr(getComputedStyle(e).color,bgOf(e));return k>=4.5||k})()`));
+  T(`${tag}: blocos do Painel com altura pelo conteúdo`,await E(()=>getComputedStyle(document.querySelector('.dg')).alignItems=='start'));
+ }
+ T(`${tag}: sem erros de JavaScript`,page.errors.length?page.errors:true);await ctx.close()}
+console.log(`\n${ok} ok, ${bad} falha(s)`);await browser.close();process.exit(bad?1:0)})();
