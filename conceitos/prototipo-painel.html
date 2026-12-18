@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><script>/* PROTÓTIPO: armazenamento só em memória, sem rede, dados fictícios */
-(()=>{const FIX="{\"ts\":1,\"v\":2,\"td\":1,\"tut\":1, \"acc\":[{\"id\":\"a1\",\"n\":\"Conta Alfa\",\"b\":5000},{\"id\":\"a2\",\"n\":\"Conta Beta\",\"b\":1200},{\"id\":\"a3\",\"n\":\"Conta Gama\",\"b\":300},{\"id\":\"a4\",\"n\":\"Carteira\",\"b\":80}], \"cards\":[{\"id\":\"c1\",\"n\":\"Cartão Teste\",\"close\":5,\"due\":12,\"lim\":5000,\"acc\":\"a1\"}], \"cats\":[{\"n\":\"Contas Fixas\",\"lim\":0,\"col\":\"#9b6dff\"},{\"n\":\"Mercado\",\"lim\":0,\"col\":\"#d6f542\"},{\"n\":\"Lazer\",\"lim\":0,\"col\":\"#ff6bd6\"},{\"n\":\"Assinaturas\",\"lim\":0,\"col\":\"#5c6bc0\"},{\"n\":\"Casa\",\"lim\":0,\"col\":\"#26c6da\"},{\"n\":\"Salário\",\"lim\":0,\"col\":\"#2fcf8a\"},{\"n\":\"Investimentos\",\"lim\":0,\"col\":\"#4fc3f7\"},{\"n\":\"Resgate\",\"lim\":0,\"col\":\"#4fc3f7\"},{\"n\":\"Ajuste\",\"lim\":0,\"col\":\"#90a4ae\"},{\"n\":\"Outros\",\"lim\":0,\"col\":\"#90a4ae\"}], \"tx\":[ {\"id\":\"t1\",\"desc\":\"Salário fictício\",\"val\":6000,\"type\":\"in\",\"d\":\"2026-12-05\",\"cat\":\"Salário\",\"acc\":\"a1\",\"paid\":true}, {\"id\":\"t2\",\"desc\":\"Resgate de investimento\",\"val\":1000,\"type\":\"in\",\"d\":\"2026-12-06\",\"cat\":\"Resgate\",\"acc\":\"a1\",\"paid\":true}, {\"id\":\"t3\",\"desc\":\"Ajuste de saldo\",\"val\":50,\"type\":\"in\",\"d\":\"2026-12-06\",\"cat\":\"Ajuste\",\"acc\":\"a2\",\"paid\":true}, {\"id\":\"t4\",\"desc\":\"Mercado do mês\",\"val\":400,\"type\":\"out\",\"d\":\"2026-12-04\",\"cat\":\"Mercado\",\"acc\":\"a1\",\"paid\":true}, {\"id\":\"t5\",\"desc\":\"Compra cartão antes do fechamento\",\"val\":300,\"type\":\"out\",\"d\":\"2026-12-03\",\"cat\":\"Mercado\",\"card\":\"c1\",\"paid\":false}, {\"id\":\"t6\",\"desc\":\"Compra cartão depois do fechamento\",\"val\":200,\"type\":\"out\",\"d\":\"2026-12-08\",\"cat\":\"Lazer\",\"card\":\"c1\",\"paid\":false}, {\"id\":\"t7\",\"desc\":\"Aporte reserva\",\"val\":500,\"type\":\"out\",\"d\":\"2026-12-07\",\"cat\":\"Investimentos\",\"acc\":\"a1\",\"paid\":true,\"pg\":500}, {\"id\":\"t8\",\"desc\":\"Ajuste de saldo\",\"val\":30,\"type\":\"out\",\"d\":\"2026-12-09\",\"cat\":\"Ajuste\",\"acc\":\"a2\",\"paid\":true}, {\"id\":\"t9\",\"desc\":\"Jantar dividido\",\"val\":120,\"type\":\"out\",\"d\":\"2026-11-20\",\"cat\":\"Lazer\",\"card\":\"c1\",\"paid\":false,\"sp\":[{\"p\":\"p1\",\"v\":60}]}, {\"id\":\"t10\",\"desc\":\"Conta de luz\",\"val\":180.33,\"type\":\"out\",\"d\":\"2026-12-15\",\"cat\":\"Casa\",\"acc\":\"a1\",\"paid\":true,\"pg\":180.30} ], \"rec\":[ {\"id\":\"r1\",\"d\":\"Aluguel fictício\",\"v\":1500,\"t\":\"out\",\"cat\":\"Contas Fixas\",\"acc\":\"a1\",\"start\":\"2026-06\",\"end\":\"\",\"day\":10,\"rule\":\"d\"}, {\"id\":\"r2\",\"d\":\"Internet\",\"v\":0,\"t\":\"out\",\"cat\":\"Contas Fixas\",\"acc\":\"a2\",\"start\":\"2026-06\",\"end\":\"\",\"day\":20,\"rule\":\"d\"}, {\"id\":\"r3\",\"d\":\"Streaming\",\"v\":40,\"t\":\"out\",\"cat\":\"Assinaturas\",\"card\":\"c1\",\"start\":\"2026-06\",\"end\":\"\",\"day\":7,\"rule\":\"d\"} ], \"inst\":[{\"id\":\"i1\",\"d\":\"TV parcelada\",\"n\":6,\"start\":\"2026-10\",\"base\":200,\"tot\":1200,\"cat\":\"Casa\",\"card\":\"c1\",\"day\":8,\"rule\":\"d\"}], \"pp\":[{\"id\":\"p1\",\"n\":\"Pessoa Fictícia\",\"tel\":\"11900000000\"}], \"dv\":[{\"id\":\"d1\",\"k\":\"p\",\"pid\":\"p1\",\"d\":\"Empréstimo antigo\",\"tot\":600,\"np\":3,\"dt\":\"2026-10-10\",\"pl\":[{\"v\":200,\"d\":\"2026-10-10\"}]}], \"goals\":[{\"id\":\"g1\",\"n\":\"Reserva\",\"tgt\":10000,\"sv\":2000}], \"ast\":[{\"id\":\"b1\",\"n\":\"Carro fictício\",\"v\":30000}], \"fp\":[{\"id\":\"f1\",\"cid\":\"c1\",\"m\":\"2026-12\",\"v\":150,\"d\":\"2026-12-10\",\"a\":\"a1\",\"at\":1},{\"id\":\"f2\",\"cid\":\"c1\",\"m\":\"2026-12\",\"v\":50,\"d\":\"2026-12-10\",\"a\":\"a1\",\"at\":2,\"it\":\"t52026-12\"}], \"mv\":[],\"paid\":{},\"ov\":{},\"pl\":{}} ",m=new Map([['fin',FIX],['finVer','999']]);const st={getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>{m.set(k,String(v))},removeItem:k=>{m.delete(k)},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}};
+(()=>{const FIX="{\"ts\":1,\"v\":2,\"td\":1,\"tut\":1, \"acc\":[{\"id\":\"a1\",\"n\":\"Conta Alfa\",\"b\":5000},{\"id\":\"a2\",\"n\":\"Conta Beta\",\"b\":1200},{\"id\":\"a3\",\"n\":\"Conta Gama\",\"b\":300},{\"id\":\"a4\",\"n\":\"Carteira\",\"b\":80}], \"cards\":[{\"id\":\"c1\",\"n\":\"Cartão Teste\",\"close\":5,\"due\":12,\"lim\":5000,\"acc\":\"a1\"}], \"cats\":[{\"n\":\"Contas Fixas\",\"lim\":0,\"col\":\"#9b6dff\"},{\"n\":\"Mercado\",\"lim\":0,\"col\":\"#d6f542\"},{\"n\":\"Lazer\",\"lim\":0,\"col\":\"#ff6bd6\"},{\"n\":\"Assinaturas\",\"lim\":0,\"col\":\"#5c6bc0\"},{\"n\":\"Casa\",\"lim\":0,\"col\":\"#26c6da\"},{\"n\":\"Salário\",\"lim\":0,\"col\":\"#2fcf8a\"},{\"n\":\"Investimentos\",\"lim\":0,\"col\":\"#4fc3f7\"},{\"n\":\"Resgate\",\"lim\":0,\"col\":\"#4fc3f7\"},{\"n\":\"Ajuste\",\"lim\":0,\"col\":\"#90a4ae\"},{\"n\":\"Outros\",\"lim\":0,\"col\":\"#90a4ae\"}], \"tx\":[ {\"id\":\"t1\",\"desc\":\"Salário fictício\",\"val\":6000,\"type\":\"in\",\"d\":\"2026-12-05\",\"cat\":\"Salário\",\"acc\":\"a1\",\"paid\":true}, {\"id\":\"t2\",\"desc\":\"Resgate de investimento\",\"val\":1000,\"type\":\"in\",\"d\":\"2026-12-06\",\"cat\":\"Resgate\",\"acc\":\"a1\",\"paid\":true}, {\"id\":\"t3\",\"desc\":\"Ajuste de saldo\",\"val\":50,\"type\":\"in\",\"d\":\"2026-12-06\",\"cat\":\"Ajuste\",\"acc\":\"a2\",\"paid\":true}, {\"id\":\"t4\",\"desc\":\"Mercado do mês\",\"val\":400,\"type\":\"out\",\"d\":\"2026-12-04\",\"cat\":\"Mercado\",\"acc\":\"a1\",\"paid\":true}, {\"id\":\"t5\",\"desc\":\"Compra cartão antes do fechamento\",\"val\":300,\"type\":\"out\",\"d\":\"2026-12-03\",\"cat\":\"Mercado\",\"card\":\"c1\",\"paid\":false}, {\"id\":\"t6\",\"desc\":\"Compra cartão depois do fechamento\",\"val\":200,\"type\":\"out\",\"d\":\"2026-12-08\",\"cat\":\"Lazer\",\"card\":\"c1\",\"paid\":false}, {\"id\":\"t7\",\"desc\":\"Aporte reserva\",\"val\":500,\"type\":\"out\",\"d\":\"2026-12-07\",\"cat\":\"Investimentos\",\"acc\":\"a1\",\"paid\":true,\"pg\":500}, {\"id\":\"t8\",\"desc\":\"Ajuste de saldo\",\"val\":30,\"type\":\"out\",\"d\":\"2026-12-09\",\"cat\":\"Ajuste\",\"acc\":\"a2\",\"paid\":true}, {\"id\":\"t9\",\"desc\":\"Jantar dividido\",\"val\":120,\"type\":\"out\",\"d\":\"2026-11-20\",\"cat\":\"Lazer\",\"card\":\"c1\",\"paid\":false,\"sp\":[{\"p\":\"p1\",\"pc\":50}]}, {\"id\":\"t10\",\"desc\":\"Conta de luz\",\"val\":180.33,\"type\":\"out\",\"d\":\"2026-12-15\",\"cat\":\"Casa\",\"acc\":\"a1\",\"paid\":true,\"pg\":180.30} ], \"rec\":[ {\"id\":\"r1\",\"d\":\"Aluguel fictício\",\"v\":1500,\"t\":\"out\",\"cat\":\"Contas Fixas\",\"acc\":\"a1\",\"start\":\"2026-06\",\"end\":\"\",\"day\":10,\"rule\":\"d\"}, {\"id\":\"r2\",\"d\":\"Internet\",\"v\":0,\"t\":\"out\",\"cat\":\"Contas Fixas\",\"acc\":\"a2\",\"start\":\"2026-06\",\"end\":\"\",\"day\":20,\"rule\":\"d\"}, {\"id\":\"r3\",\"d\":\"Streaming\",\"v\":40,\"t\":\"out\",\"cat\":\"Assinaturas\",\"card\":\"c1\",\"start\":\"2026-06\",\"end\":\"\",\"day\":7,\"rule\":\"d\"} ], \"inst\":[{\"id\":\"i1\",\"d\":\"TV parcelada\",\"n\":6,\"start\":\"2026-10\",\"base\":200,\"tot\":1200,\"cat\":\"Casa\",\"card\":\"c1\",\"day\":8,\"rule\":\"d\"}], \"pp\":[{\"id\":\"p1\",\"n\":\"Pessoa Fictícia\",\"tel\":\"11900000000\"}], \"dv\":[{\"id\":\"d1\",\"k\":\"p\",\"pid\":\"p1\",\"d\":\"Empréstimo antigo\",\"tot\":600,\"np\":3,\"dt\":\"2026-10-10\",\"pl\":[{\"v\":200,\"d\":\"2026-10-10\"}]}], \"goals\":[{\"id\":\"g1\",\"n\":\"Reserva\",\"tgt\":10000,\"sv\":2000}], \"ast\":[{\"id\":\"b1\",\"n\":\"Carro fictício\",\"v\":30000}], \"fp\":[{\"id\":\"f1\",\"cid\":\"c1\",\"m\":\"2026-12\",\"v\":150,\"d\":\"2026-12-10\",\"a\":\"a1\",\"at\":1},{\"id\":\"f2\",\"cid\":\"c1\",\"m\":\"2026-12\",\"v\":50,\"d\":\"2026-12-10\",\"a\":\"a1\",\"at\":2,\"it\":\"t52026-12\"}], \"mv\":[],\"paid\":{},\"ov\":{},\"pl\":{}} ",m=new Map([['fin',FIX],['finVer','999']]);const st={getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>{m.set(k,String(v))},removeItem:k=>{m.delete(k)},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}};
 try{Object.defineProperty(window,'localStorage',{value:st,configurable:true})}catch(e){}try{Object.defineProperty(window,'sessionStorage',{value:st,configurable:true})}catch(e){}
 window.fetch=()=>Promise.reject(new Error('protótipo sem rede'));try{if(navigator.serviceWorker)Object.defineProperty(navigator,'serviceWorker',{value:undefined,configurable:true})}catch(e){}
 const q=new URLSearchParams(location.search);document.documentElement.dataset.cc=q.get('c')||'g';})();</script>
@@ -58,73 +58,102 @@ html[data-cc] .sc2{border-radius:var(--r-s)!important;min-height:44px}
 html[data-cc] #nav button{font-family:var(--f-ui)}
 html[data-cc] #fab{box-shadow:none!important}
 
-/* =========== 1. GRAFITE ELÉTRICO — preciso, técnico, um único acento elétrico =========== */
-html[data-cc=g]{--f-ui:'Inter Variable',Inter,system-ui,sans-serif;--f-num:'Space Grotesk Variable','Space Grotesk',sans-serif;--r:8px;--r-s:6px;--num-ls:-.03em;--volt:#D4FF3A}
-html[data-cc=g][data-mode=e]{--bg:#0C0D10!important;--pn:#15171C!important;--pn2:#1E2128!important;--bd:#272B33!important;--tx:#F2F4F7!important;--mu:#9BA3B0!important;--ac:#D4FF3A!important;--ok:#7BE495!important;--bad:#FF6B5E!important;--wa:#FFC24B!important;--acx:#0C0D10}
-html[data-cc=g][data-mode=c]{--bg:#ECEEF1!important;--pn:#FFFFFF!important;--pn2:#E3E6EA!important;--bd:#D5D9DF!important;--tx:#0E1014!important;--mu:#545B66!important;--ac:#1F2328!important;--ok:#13804A!important;--bad:#C8322A!important;--wa:#9A6400!important;--volt:#C2F000;--acx:#0E1014}
-html[data-cc=g] .c{background:var(--pn)!important;border:var(--hair)!important}
-html[data-cc=g] .hero{background:var(--pn)!important;border-left:3px solid var(--volt)!important}
-html[data-cc=g] .hero .h-saldo>span:last-child{font-size:44px;font-weight:500}
-html[data-cc=g] .hero .h-fim>span:first-child{color:var(--tx)!important}
+html[data-cc] .k-top{display:flex!important;align-items:center;gap:10px;padding:10px 14px!important;margin-bottom:10px!important;min-height:44px}
+html[data-cc] .k-top h3{margin:0!important;flex:none}
+html[data-cc] .k-top .row{padding:0!important;font-size:14px;font-weight:600}
+html[data-cc] .hero .h-note-d{grid-column:1/-1;display:block!important;font-size:12px}
+html[data-cc] .hero .h-note-d summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mu);font-size:12.5px;list-style:none}
+html[data-cc] .hero .h-note-d summary::before{content:'▸';margin-right:6px}html[data-cc] .hero .h-note-d[open] summary::before{content:'▾'}
+html[data-cc] .hero .h-note-d summary::-webkit-details-marker{display:none}
+html[data-cc=l] .hero .h-note-d summary{color:#B9CDBF}
+/* assinatura: saúde do mês (barra ou anel conforme o conceito) */
+html[data-cc] .hero .sig{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;margin:-2px 0 2px!important}
+html[data-cc] .sig-t{font-size:12.5px;color:var(--mu)}html[data-cc] .sig-t b{color:var(--tx);font-variant-numeric:tabular-nums}
+html[data-cc] .sig-r{width:40px;height:40px;flex:none;transform:rotate(-90deg);display:none}html[data-cc] .sig-r circle{fill:none;stroke-width:6}
+html[data-cc] .sig-b{display:none;flex:none;width:100%;height:8px;border-radius:8px;overflow:hidden;background:var(--pn2)}html[data-cc] .sig-b i{display:block;height:100%}
+html[data-cc] .k-chart svg line{stroke-dasharray:2 4;opacity:.7}
+html[data-cc] .k-chart svg polyline{stroke-width:2.5;stroke-linecap:round}
+html[data-cc] .k-chart svg .ar{opacity:.12;stroke:none}
+html[data-cc] .mz,html[data-cc] .k-res div,html[data-cc] .row b{font-variant-numeric:tabular-nums}
+
+/* =========== 1. GRAFITE ELÉTRICO — grafite em camadas, verde-lima como assinatura, coral só para saída =========== */
+html[data-cc=g]{--f-ui:'Inter Variable',Inter,system-ui,sans-serif;--f-num:'Space Grotesk Variable','Space Grotesk',sans-serif;--r:10px;--r-s:8px;--num-ls:-.03em}
+html[data-cc=g][data-mode=e]{--bg:#0B0C0E!important;--pn:#15171A!important;--pn2:#202328!important;--bd:#2A2E34!important;--tx:#F6F3EC!important;--mu:#A5ABB4!important;--ac:#C8F031!important;--ok:#C8F031!important;--bad:#FF7A66!important;--wa:#FFC24B!important;--lime:#C8F031;--onlime:#0B0C0E}
+html[data-cc=g][data-mode=c]{--bg:#EDEEEA!important;--pn:#FFFFFF!important;--pn2:#E2E4DE!important;--bd:#D3D6CE!important;--tx:#0D0F11!important;--mu:#50565E!important;--ac:#0D0F11!important;--ok:#3A7300!important;--bad:#C2412D!important;--wa:#8F5D00!important;--lime:#C8F031;--onlime:#0D0F11}
+html[data-cc=g] .c{background:var(--pn)!important;border:1px solid var(--bd)!important}
+html[data-cc=g] .hero{background:var(--pn)!important;border:1px solid var(--bd)!important}
+html[data-cc=g][data-mode=c] .hero{background:#0D0F11!important;border:0!important;--tx:#F6F3EC;--mu:#A5ABB4;--pn2:#26292E;--bd:#2A2E34;--ok:#C8F031;--bad:#FF7A66}
+html[data-cc=g][data-mode=c] .hero,html[data-cc=g][data-mode=c] .hero span:not(.ok):not(.bad):not(.mz){color:var(--tx)}
+html[data-cc=g][data-mode=c] .hero>div>span:first-child{color:#A5ABB4!important}
+html[data-cc=g][data-mode=c] .hero .ok,html[data-cc=g][data-mode=c] .hero .ok .mz{color:#C8F031!important}
+html[data-cc=g][data-mode=c] .hero .bad,html[data-cc=g][data-mode=c] .hero .bad .mz{color:#FF7A66!important}
+html[data-cc=g] .hero .h-saldo>span:last-child{font-size:46px;font-weight:500}
+html[data-cc=g] .hero .h-fim{background:var(--lime);border-radius:var(--r-s);padding:10px 12px!important}
+html[data-cc=g] .hero .h-fim span,html[data-cc=g] .hero .h-fim .mz,html[data-cc=g] .hero .h-fim>span:first-child{color:var(--onlime)!important}
+html[data-cc=g] .hero .h-resul{padding:10px 0!important}
+html[data-cc=g] .sig-b{display:block!important;height:10px;border-radius:2px;background:#26292E}html[data-cc=g] .sig-b i{background:repeating-linear-gradient(90deg,var(--lime) 0 6px,transparent 6px 8px)}
+html[data-cc=g] .hero .sig{flex-direction:column!important;align-items:stretch!important;gap:6px!important}
 html[data-cc=g] .c h3{font-family:'Space Grotesk Variable',sans-serif;letter-spacing:.14em}
 html[data-cc=g] .k-alert{border-left:3px solid var(--bad)!important}
 html[data-cc=g] .pg{background:transparent!important;border:1px solid var(--bd)!important;color:var(--tx)!important}
-html[data-cc=g] .pg.late{border-color:var(--bad)!important;color:var(--bad)!important}
+html[data-cc=g] .pg.late{background:var(--bad)!important;border-color:var(--bad)!important;color:#140603!important}
 html[data-cc=g] #nav{background:var(--bg)!important;border-top:1px solid var(--bd)!important;backdrop-filter:none!important}
-html[data-cc=g] #nav button{color:var(--mu)!important;background:none!important;border-radius:0!important;position:relative}
+html[data-cc=g] #nav button{color:var(--mu)!important;background:none!important}
 html[data-cc=g] #nav button.on{color:var(--tx)!important}
-html[data-cc=g] #nav button.on::after{content:'';position:absolute;left:30%;right:30%;top:0;height:2px;background:var(--volt)}
-html[data-cc=g] #nav button.on i{background:none!important}
-html[data-cc=g] #fab{background:var(--volt)!important;color:#0C0D10!important;border-radius:12px!important;font-weight:300}
-html[data-cc=g] .mpill{border-radius:var(--r-s)!important;background:var(--pn)!important;border:var(--hair)}
-html[data-cc=g] .sc2{background:var(--pn)!important;border:var(--hair)!important}
+html[data-cc=g] #nav button.on i{background:var(--lime)!important;color:#0B0C0E!important;border-radius:8px!important}
+html[data-cc=g] #fab{background:var(--lime)!important;color:#0B0C0E!important;border-radius:12px!important}
+html[data-cc=g] .mpill,html[data-cc=g] .sc2{background:var(--pn)!important;border:1px solid var(--bd)!important;border-radius:var(--r-s)!important}
 html[data-cc=g] .b:not(.g2):not(.pg){background:var(--tx)!important;color:var(--bg)!important;border-radius:var(--r-s)!important}
+html[data-cc=g] .bar i{background:var(--tx)!important}
+html[data-cc=g] .k-chart svg .ar{opacity:.2}html[data-cc=g] .k-chart svg polyline{stroke-linejoin:miter;stroke-linecap:square}
+html[data-cc=g][data-mode=c] .k-chart svg polyline[stroke="var(--ok)"]{stroke:#5E9900}html[data-cc=g][data-mode=c] .k-chart svg .ar[fill="var(--ok)"]{fill:#C8F031;opacity:.5}
 
-/* =========== 2. CLÁSSICO LUXO — tinta, marfim e ouro discreto; serifa nos números =========== */
-html[data-cc=l]{--f-ui:'Manrope Variable',Manrope,system-ui,sans-serif;--f-num:'Fraunces Variable',Fraunces,Georgia,serif;--r:22px;--r-s:14px;--num-ls:-.01em}
-html[data-cc=l][data-mode=e]{--bg:#0F1218!important;--pn:#171B23!important;--pn2:#212632!important;--bd:#2C3240!important;--tx:#F4EFE6!important;--mu:#B3AA9A!important;--ac:#D2B27A!important;--ok:#8FCF9F!important;--bad:#E8806E!important;--wa:#E0B860!important;--gold:#D2B27A}
-html[data-cc=l][data-mode=c]{--bg:#F6F1E7!important;--pn:#FFFDF8!important;--pn2:#EEE6D6!important;--bd:#E2D7C2!important;--tx:#1A1C22!important;--mu:#5E5647!important;--ac:#1A1C22!important;--ok:#1F7148!important;--bad:#A8382A!important;--wa:#8A5D00!important;--gold:#9C7A3C}
+/* =========== 2. CLÁSSICO LUXO — branco quente e grafite, verde profundo, cobre discreto, linhas finas =========== */
+html[data-cc=l]{--f-ui:'Manrope Variable',Manrope,system-ui,sans-serif;--f-num:'Manrope Variable',Manrope,sans-serif;--f-hero:'Fraunces Variable',Fraunces,Georgia,serif;--r:18px;--r-s:12px;--num-ls:-.02em}
+html[data-cc=l][data-mode=e]{--bg:#111312!important;--pn:#191C1A!important;--pn2:#232724!important;--bd:#2E3430!important;--tx:#F3EFE7!important;--mu:#B4AEA2!important;--ac:#C8925E!important;--ok:#7DC59A!important;--bad:#E58A74!important;--wa:#E0B860!important;--cu:#C8925E;--green:#123B2E}
+html[data-cc=l][data-mode=c]{--bg:#FAF7F1!important;--pn:#FFFFFF!important;--pn2:#EFEAE0!important;--bd:#E4DDD0!important;--tx:#17191A!important;--mu:#5C574E!important;--ac:#17191A!important;--ok:#1E6B47!important;--bad:#A8432E!important;--wa:#8A5D00!important;--cu:#A8703F;--green:#123B2E}
 html[data-cc=l] .c{background:var(--pn)!important;border:1px solid var(--bd)!important}
-html[data-cc=l] .c h3{font-family:var(--f-ui);letter-spacing:.18em;font-size:11px!important;color:var(--gold)!important}
-html[data-cc=l] .hero{background:var(--tx)!important;border:0!important;--mu:color-mix(in srgb,var(--bg) 70%,var(--tx))}
-html[data-cc=l] .hero,html[data-cc=l] .hero span,html[data-cc=l] .hero .mz{color:var(--bg)!important}
-html[data-cc=l] .hero>div>span:first-child{color:color-mix(in srgb,var(--bg) 72%,var(--tx))!important}
-html[data-cc=l] .hero>h3{color:var(--gold)!important}
-html[data-cc=l] .hero .h-fim>span:first-child{color:var(--bg)!important}
-html[data-cc=l][data-mode=c] .hero>h3{color:#D2B27A!important}
-html[data-cc=l] .hero .h-saldo>span:last-child{font-size:46px;font-weight:400;font-variation-settings:'opsz' 144}
-html[data-cc=l] .hero .h-fim>span:last-child .mz{color:var(--gold)!important}
-html[data-cc=l][data-mode=c] .hero .h-fim>span:last-child .mz{color:#D2B27A!important}
-html[data-cc=l] .k-res>div:first-of-type>div>div:last-child{font-weight:400}
-html[data-cc=l] .k-alert{background:color-mix(in srgb,var(--bad) 9%,var(--pn))!important;border-color:color-mix(in srgb,var(--bad) 30%,var(--bd))!important}
+html[data-cc=l] .c h3{letter-spacing:.16em;font-size:11px!important;color:var(--cu)!important}
+html[data-cc=l] .hero{background:var(--green)!important;border:0!important}
+html[data-cc=l] .hero,html[data-cc=l] .hero span,html[data-cc=l] .hero .mz{color:#F3EFE7!important}
+html[data-cc=l] .hero>div>span:first-child{color:#B9CDBF!important}
+html[data-cc=l] .hero>h3{color:#D9A877!important}
+html[data-cc=l] .hero .bad,html[data-cc=l] .hero .bad .mz{color:#F2A08C!important}
+html[data-cc=l] .hero .h-saldo>span:last-child{font-family:var(--f-hero);font-size:48px;font-weight:350;font-variation-settings:'opsz' 144;font-variant-numeric:lining-nums tabular-nums}
+html[data-cc=l] .hero .h-in,html[data-cc=l] .hero .h-out{border-bottom:1px solid rgba(217,168,119,.35)!important}
+html[data-cc=l] .hero .h-fim>span:first-child{color:#D9A877!important}
+html[data-cc=l] .hero .h-fim>span:last-child .mz{color:#F3EFE7!important}
+html[data-cc=l] .sig-b{display:block!important;height:2px;background:rgba(243,239,231,.2)}html[data-cc=l] .sig-b i{background:#D9A877}
+html[data-cc=l] .hero .sig{flex-direction:column!important;align-items:stretch!important;gap:6px!important}
+html[data-cc=l] .hero .sig-t{color:#B9CDBF!important}html[data-cc=l] .hero .sig-t b{color:#F3EFE7!important}
+html[data-cc=l] .k-alert{background:color-mix(in srgb,var(--bad) 8%,var(--pn))!important;border-color:color-mix(in srgb,var(--bad) 30%,var(--bd))!important}
 html[data-cc=l] .pg{background:var(--tx)!important;color:var(--bg)!important;border:0!important;border-radius:99px!important}
 html[data-cc=l] .pg.late{background:var(--bad)!important;color:#fff!important}
 html[data-cc=l] #nav{background:var(--pn)!important;border-top:1px solid var(--bd)!important;backdrop-filter:none!important}
 html[data-cc=l] #nav button{color:var(--mu)!important;background:none!important}
 html[data-cc=l] #nav button.on{color:var(--tx)!important;font-weight:700}
-html[data-cc=l] #nav button.on i{background:none!important;color:var(--gold)!important}
-html[data-cc=l] #nav button.on i::after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--gold);margin:2px auto 0}
-html[data-cc=l] #fab{background:var(--gold)!important;color:#14110B!important;border-radius:50%!important;outline:1px solid color-mix(in srgb,var(--gold) 50%,transparent);outline-offset:3px}
-html[data-cc=l] .mpill{border-radius:99px!important;background:var(--pn)!important;border:1px solid var(--bd)}
-html[data-cc=l] .mlab .mm{font-family:var(--f-num);font-size:18px}
-html[data-cc=l] .sc2{background:var(--pn)!important;border:1px solid var(--bd)!important;border-radius:99px!important}
+html[data-cc=l] #nav button.on i{background:none!important;color:var(--cu)!important}
+html[data-cc=l] #nav button.on i::after{content:'';display:block;width:16px;height:2px;background:var(--cu);margin:3px auto 0}
+html[data-cc=l] #fab{background:var(--green)!important;color:#F3EFE7!important;border-radius:50%!important;outline:1px solid var(--cu);outline-offset:3px}
+html[data-cc=l] .mpill,html[data-cc=l] .sc2{background:var(--pn)!important;border:1px solid var(--bd)!important;border-radius:99px!important}
 html[data-cc=l] .b:not(.g2):not(.pg){background:var(--tx)!important;color:var(--bg)!important;border-radius:99px!important}
-html[data-cc=l] .bar i{background:var(--gold)!important}
+html[data-cc=l] .bar{height:3px!important}html[data-cc=l] .bar i{background:var(--cu)!important}
+html[data-cc=l] .k-chart svg polyline{stroke-width:1.4}html[data-cc=l] .k-chart svg .ar{display:none}html[data-cc=l] .k-chart svg line{stroke-dasharray:none;opacity:.5}
 
-/* =========== 3. PETRÓLEO SERENO — superfícies tingidas, sem bordas, calma e respiro =========== */
-html[data-cc=p]{--f-ui:'Plus Jakarta Sans Variable','Plus Jakarta Sans',system-ui,sans-serif;--f-num:'Plus Jakarta Sans Variable',sans-serif;--r:20px;--r-s:12px;--num-ls:-.035em}
-html[data-cc=p][data-mode=e]{--bg:#0B2326!important;--pn:#103136!important;--pn2:#173E44!important;--bd:#1E4A50!important;--tx:#EAF4F2!important;--mu:#A2C1BD!important;--ac:#7FD1C2!important;--ok:#7FD1C2!important;--bad:#FF9A85!important;--wa:#F2C46D!important;--sand:#F2C46D;--tint:#16434A}
-html[data-cc=p][data-mode=c]{--bg:#EEF4F2!important;--pn:#FFFFFF!important;--pn2:#E0ECE9!important;--bd:#D3E2DE!important;--tx:#0C2E33!important;--mu:#46625F!important;--ac:#0E6B63!important;--ok:#0E6B5F!important;--bad:#B4442F!important;--wa:#8A5A00!important;--sand:#B07A12;--tint:#DCEDE9}
+/* =========== 3. PETRÓLEO SERENO — petróleo profundo, gelo, menta, coral suave, gráfico luminoso =========== */
+html[data-cc=p]{--f-ui:'Plus Jakarta Sans Variable','Plus Jakarta Sans',system-ui,sans-serif;--f-num:'Plus Jakarta Sans Variable',sans-serif;--r:22px;--r-s:14px;--num-ls:-.035em}
+html[data-cc=p][data-mode=e]{--bg:#081F26!important;--pn:#0E2B33!important;--pn2:#153842!important;--bd:#1C4350!important;--tx:#EAF4F6!important;--mu:#A3C3C8!important;--ac:#7EE0C3!important;--ok:#7EE0C3!important;--bad:#FF9A85!important;--wa:#F2C46D!important;--tint:#11343D;--deep:#EAF4F6;--ondeep:#081F26}
+html[data-cc=p][data-mode=c]{--bg:#EDF4F6!important;--pn:#FFFFFF!important;--pn2:#DDEBEF!important;--bd:#CFE0E5!important;--tx:#0A2A33!important;--mu:#44626A!important;--ac:#0C6E5E!important;--ok:#0B7360!important;--bad:#B94A36!important;--wa:#8A5A00!important;--tint:#DDEBEF;--deep:#0A2A33;--ondeep:#EAF4F6}
 html[data-cc=p] .c{background:var(--pn)!important;border:0!important}
-html[data-cc=p] .hero .h-in,html[data-cc=p] .hero .h-out{border-bottom:0!important}
 html[data-cc=p] .c h3{text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:700!important;color:var(--tx)!important}
 html[data-cc=p] .hero{background:var(--tint)!important}
-html[data-cc=p][data-mode=e] .hero{background:linear-gradient(160deg,#14454B,#0F3338)!important}
 html[data-cc=p] .hero .h-saldo>span:last-child{font-size:42px;font-weight:700}
-html[data-cc=p] .hero .h-in,html[data-cc=p] .hero .h-out,html[data-cc=p] .hero .h-resul{background:var(--pn);border-radius:var(--r-s);padding:10px 12px!important}
-html[data-cc=p][data-mode=e] .hero .h-in,html[data-cc=p][data-mode=e] .hero .h-out,html[data-cc=p][data-mode=e] .hero .h-resul{background:rgba(255,255,255,.06)}
-html[data-cc=p] .hero .h-fim{border-top:0!important;background:var(--tx);border-radius:var(--r-s);padding:12px 14px!important}
-html[data-cc=p] .hero .h-fim>span:first-child,html[data-cc=p] .hero .h-fim span,html[data-cc=p] .hero .h-fim .mz{color:var(--bg)!important}
+html[data-cc=p] .hero .h-in,html[data-cc=p] .hero .h-out,html[data-cc=p] .hero .h-resul{background:var(--pn);border-radius:var(--r-s);padding:10px 12px!important;border-bottom:0!important}
+html[data-cc=p][data-mode=e] .hero .h-in,html[data-cc=p][data-mode=e] .hero .h-out,html[data-cc=p][data-mode=e] .hero .h-resul{background:rgba(255,255,255,.05)}
+html[data-cc=p] .hero .h-fim{background:var(--deep);border-radius:var(--r-s);padding:10px 12px!important}
+html[data-cc=p] .hero .h-fim>span:first-child,html[data-cc=p] .hero .h-fim span,html[data-cc=p] .hero .h-fim .mz{color:var(--ondeep)!important}
+html[data-cc=p] .sig-r{display:block!important}html[data-cc=p] .sig-bg{stroke:var(--pn2)}html[data-cc=p] .sig-fg{stroke:var(--ac);stroke-linecap:round}
+html[data-cc=p][data-mode=e] .sig-fg{filter:drop-shadow(0 0 3px rgba(126,224,195,.55))}
 html[data-cc=p] .k-alert{background:color-mix(in srgb,var(--bad) 14%,var(--pn))!important}
 html[data-cc=p] .pg{background:var(--pn2)!important;color:var(--tx)!important;border:0!important;border-radius:99px!important}
 html[data-cc=p] .pg.late{background:var(--bad)!important;color:#fff!important}
@@ -133,16 +162,23 @@ html[data-cc=p] #nav{background:var(--pn)!important;border-top:0!important;borde
 html[data-cc=p] #nav button{color:var(--mu)!important;background:none!important}
 html[data-cc=p] #nav button.on{color:var(--tx)!important;font-weight:700}
 html[data-cc=p] #nav button.on i{background:var(--pn2)!important;border-radius:99px!important}
-html[data-cc=p] #fab{background:var(--tx)!important;color:var(--bg)!important;border-radius:16px!important}
-html[data-cc=p] .mpill{border-radius:99px!important;background:var(--pn)!important;border:0}
-html[data-cc=p] .sc2{background:var(--pn)!important;border:0!important;border-radius:99px!important}
+html[data-cc=p] #fab{background:var(--deep)!important;color:var(--ondeep)!important;border-radius:16px!important}
+html[data-cc=p] .mpill,html[data-cc=p] .sc2{background:var(--pn)!important;border:0!important;border-radius:99px!important}
 html[data-cc=p] .b:not(.g2):not(.pg){background:var(--tx)!important;color:var(--bg)!important;border-radius:99px!important}
 html[data-cc=p] .bar i{background:var(--ac)!important}
+html[data-cc=p] .k-chart svg polyline{stroke-width:3}html[data-cc=p] .k-chart svg .ar{opacity:.16}html[data-cc=p] .k-chart svg line{stroke-dasharray:none;opacity:.35}
+html[data-cc=p][data-mode=e] .k-chart svg polyline{filter:drop-shadow(0 0 4px currentColor)}
+/* ajustes finos */
+html[data-cc] .hero .sig>span.sig-t,html[data-cc] .hero .sig>span.sig-t:last-child{font-size:12.5px!important;font-weight:400!important;line-height:1.4}
+html[data-cc] .hero .sig .sig-t b{font-weight:700}
+html[data-cc=g][data-mode=c] .hero .h-fim .ok .mz,html[data-cc=g][data-mode=c] .hero .h-fim .ok,html[data-cc=g] .hero .h-fim>span:first-child{color:var(--onlime)!important}
+html[data-cc=g][data-mode=c] .hero .h-saldo .ok .mz,html[data-cc=g][data-mode=c] .hero .h-saldo .ok{color:#F6F3EC!important}
+html[data-cc=g][data-mode] .hero>div.h-fim>span:first-child{color:#0B0C0E!important}
 
 #ccbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;font:13px system-ui,sans-serif;color:var(--mu)}#ccbar button{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--bd);background:var(--pn);color:var(--tx);font:inherit}#ccbar button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 </style><meta name="theme-color" content="#4338CA"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Finanças"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Conceitos do Painel</title>
+<title>Conceitos do Painel</title><meta name="claude:search" content="Protótipo do Painel de um app de controle financeiro pessoal com três conceitos visuais alternáveis: grafite elétrico, clássico luxo e petróleo sereno, em claro e escuro. Usa somente dados fictícios guardados em memória. Parecido com um app de banco ou fintech no celular.">
 <style>
 :root{color-scheme:dark;--bg:#14112b;--pn:#221d44;--pn2:#2b2557;--tx:#f1eeff;--mu:#a29bd0;--ac:#9b6dff;--ok:#4cd07d;--bad:#ff5d6c;--wa:#ffc247;--bd:#3a3370;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f3f0ff;--pn:#fff;--pn2:#e8e2ff;--tx:#1d1740;--mu:#6c64a0;--bd:#d5cdf5}}
@@ -1229,6 +1265,12 @@ render();
 const modo=()=>{H.dataset.mode=H.style.colorScheme=='light'?'c':'e'};
 const tag=()=>{const v=document.getElementById('v');if(!v||V!='dash')return;const h=v.querySelector(':scope>.c');if(h){h.classList.add('hero');h.querySelectorAll(':scope>div').forEach(d=>{const t=d.textContent;d.className=/Saldo hoje/.test(t)?'h-saldo':/vai entrar/.test(t)?'h-in':/vai sair/.test(t)?'h-out':/fim do m/.test(t)?'h-fim':/receber de pessoas/.test(t)?'h-rec':/todos (me )?pagarem/.test(t)?'h-all':/^Caixa do m/.test(t)?'h-note':!t.trim()?'h-x':d.className})}
  const rs=[...v.querySelectorAll('.dg>.c')].find(c=>/^Resumo/.test((c.querySelector('h3')||{}).textContent||''));if(h&&rs&&!h.querySelector('.h-resul')){const cel=rs.querySelector(':scope>div>div:nth-child(3)>div:last-child');if(cel){const d=document.createElement('div');d.className='h-resul';d.innerHTML='<span class="mu">Resultado do mês</span><span class="'+cel.className+'" style="'+(cel.getAttribute('style')||'').replace(/font-size:[^;]+;?/,'')+'">'+cel.innerHTML+'</span>';const f=h.querySelector('.h-fim');h.insertBefore(d,f)}}
+ if(h&&!h.querySelector('.sig')){const f=finMes(M),rc=f.rcT,dc=f.dcT,pc=rc>0?Math.min(100,Math.round(dc/rc*100)):null,so=rc-dc;const d=document.createElement('div');d.className='sig';
+  d.innerHTML=pc==null?'<span class="sig-t">Sem receitas lançadas no mês</span>':'<svg class="sig-r" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" pathLength="100" class="sig-bg"/><circle cx="22" cy="22" r="18" pathLength="100" class="sig-fg" stroke-dasharray="'+pc+' 100"/></svg><div class="sig-b" aria-hidden="true"><i style="width:'+pc+'%"></i></div><span class="sig-t"><b>'+pc+'%</b> das receitas já comprometidas com despesas · sobra '+R(so)+'</span>';
+  const s=h.querySelector('.h-saldo');if(s)s.after(d)}
+ const ch=[...v.querySelectorAll('.dg>.c')].find(c=>/^Receitas e despesas/.test((c.querySelector('h3')||{}).textContent||''));if(ch){ch.classList.add('k-chart');const sv=ch.querySelector('svg');if(sv&&!sv.querySelector('.ar'))sv.querySelectorAll('polyline').forEach(pl=>{const pts=pl.getAttribute('points').trim().split(/s+/);if(pts.length<2)return;const x0=pts[0].split(',')[0],x1=pts[pts.length-1].split(',')[0];const pg=document.createElementNS('http://www.w3.org/2000/svg','polygon');pg.setAttribute('points',x0+',190 '+pts.join(' ')+' '+x1+',190');pg.setAttribute('class','ar');pg.setAttribute('fill',pl.getAttribute('stroke'));pl.before(pg)})}
+ if(h){const nt=h.querySelector('.h-note');if(nt&&!nt.closest('details')){const dt=document.createElement('details');dt.className='h-note-d';dt.innerHTML='<summary>Caixa do mês (inclui resgates, aportes, ajustes e dívidas)</summary>';h.insertBefore(dt,nt);dt.appendChild(nt)}}
+ const al=[...v.querySelectorAll('.dg>.c')].find(c=>/^Avisos/.test((c.querySelector('h3')||{}).textContent||''));if(al&&h){al.classList.add('k-alert','k-top');h.before(al)}
  v.querySelectorAll('.dg>.c').forEach(c=>{const t=(c.querySelector('h3')||{}).textContent||'';const o=h&&h.querySelector('.h-out>span:first-child');if(o&&!o.querySelector('.h-sub')){const mm=o.textContent.match(/contas\s*(.+?)\s*·\s*faturas\s*(.+?)\)/);if(mm)o.innerHTML='− Ainda vai sair<small class="h-sub">contas '+mm[1]+' · faturas '+mm[2]+'</small>'}
  c.classList.toggle('k-alert',/^Avisos/.test(t));c.classList.toggle('k-res',/^Resumo/.test(t));c.classList.toggle('k-pay',/^Contas a pagar/.test(t))})};
 const r0=render;render=function(){const x=r0.apply(this,arguments);modo();tag();return x};const a0=applyTheme;applyTheme=function(){const x=a0.apply(this,arguments);modo();return x};
