@@ -257,3 +257,18 @@ html[data-ds] .ds-t.fim .z0,html[data-ds] .ds-t.fim .mz.z0{color:var(--on-lime)!
 .lx-r.late .lx-core{color:var(--bad);font-weight:600}.lx-r.wait .lx-core{color:var(--wa);font-weight:600}
 .lx-so label{white-space:nowrap}.lx-so select{font-size:14px!important;min-width:0;width:auto}
 .lx-so{padding-top:4px}
+
+/* ===== Bloco 3 · ajustes finais antes de publicar ===== */
+html[data-ds] body{word-spacing:.08em}
+html[data-ds] .mz,html[data-ds] .qs-vw input{word-spacing:0}
+.lx-ck.late{color:var(--bad)!important}.lx-ck.late svg{position:relative}
+.lx-ck.card{cursor:default;color:var(--mu)!important}.lx-ck.card::before{display:none}
+.lx-h{position:sticky;top:0;z-index:3;background:var(--pn)}
+.lx-h.card span{color:var(--tx)}
+.qs-g{display:flex!important;flex-wrap:wrap;gap:6px}
+.qs-g .qs-c{flex:0 1 auto;max-width:100%}.qs-c span{white-space:nowrap}
+.qs-c[hidden]{display:none!important}.qs-sug[hidden]{display:none}
+.qs{scroll-padding-top:88px;scroll-padding-bottom:110px}
+#ts{max-width:none!important}
+html[data-v=desp] #ts,html[data-v=ent] #ts{left:0!important;right:0!important;transform:none!important;width:auto!important;margin:0!important;border-radius:16px 16px 0 0!important;bottom:var(--navh,57px)!important;min-height:max(52px,var(--footh,0px));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px!important;z-index:45}
+html[data-v=desp] #ts[hidden],html[data-v=ent] #ts[hidden]{display:none!important}
