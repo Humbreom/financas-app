@@ -11,7 +11,7 @@
 {"id":"t6","desc":"Compra cartão depois do fechamento","val":200,"type":"out","d":"2026-12-08","cat":"Lazer","card":"c1","paid":false},
 {"id":"t7","desc":"Aporte reserva","val":500,"type":"out","d":"2026-12-07","cat":"Investimentos","acc":"a1","paid":true,"pg":500},
 {"id":"t8","desc":"Ajuste de saldo","val":30,"type":"out","d":"2026-12-09","cat":"Ajuste","acc":"a2","paid":true},
-{"id":"t9","desc":"Jantar dividido","val":120,"type":"out","d":"2026-11-20","cat":"Lazer","card":"c1","paid":false,"sp":[{"p":"p1","v":60}]},
+{"id":"t9","desc":"Jantar dividido","val":120,"type":"out","d":"2026-11-20","cat":"Lazer","card":"c1","paid":false,"sp":[{"p":"p1","pc":50}]},
 {"id":"t10","desc":"Conta de luz","val":180.33,"type":"out","d":"2026-12-15","cat":"Casa","acc":"a1","paid":true,"pg":180.30}
 ],
 "rec":[
