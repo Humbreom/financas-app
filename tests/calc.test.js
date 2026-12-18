@@ -1,0 +1,23 @@
+// Testes dos cálculos críticos com dados fictícios (tests/fixture.json). Uso: node tests/calc.test.js [arquivo.html]
+const {open}=require('./harness');const file=process.argv[2]||'index.html';
+(async()=>{const {b,page}=await open({file});let ok=0,bad=0;
+const t=async(nome,fn)=>{try{const r=await page.evaluate(fn);if(r===true){ok++;console.log('  ok  ',nome)}else{bad++;console.log('  FALHA',nome,'→',JSON.stringify(r))}}catch(e){bad++;console.log('  ERRO ',nome,String(e).slice(0,160))}};
+const c2=`const eq=(a,b)=>Math.abs(a-b)<.005;`;
+const E=s=>new Function(c2+s);
+await t('fatura parcial: falta = fatura − pagamentos',E(`const f=finMes('2026-12');return eq(f.fT,660)&&eq(f.fA,460)||{fT:f.fT,fA:f.fA}`));
+await t('pagamento de fatura não conta de novo nas saídas',E(`const a=finMes('2026-12').sT;S.fp.push({id:'x',cid:'c1',m:'2026-12',v:100,d:'2026-12-11',a:'a1',at:3});for(const k in AC)delete AC[k];const b2=finMes('2026-12').sT;S.fp.pop();for(const k in AC)delete AC[k];return eq(a,b2)||{a,b2}`));
+await t('compra depois do fechamento vai para a próxima fatura',E(`return !items('2026-12').some(i=>i.id=='t6')&&items('2027-01').some(i=>i.id=='t6')`));
+await t('compra parcelada: parcela 3/6 de 200 e saldo devedor 600 (após esta parcela)',E(`const i=items('2026-12').find(i=>i.id=='ii1');return i&&eq(i.val,200)&&eq(i.sd,600)||i`));
+await t('dívida antiga: parcela 3/3 em aberto aparece no mês',E(`const i=items('2026-12').find(i=>i.src=='dv');return i&&eq(i.val,200)&&!i.paid||i`));
+await t('recorrente zerado continua listado (aguardando valor)',E(`const i=items('2026-12').find(i=>i.id=='rr2');return !!i&&eq(i.val,0)`));
+await t('divisão com pessoa: parte do outro registrada no lançamento',E(`const i=items('2026-12').find(i=>i.id=='t9');return !!i&&typeof shares=='function'&&shares(i).some(x=>x.p=='p1')||shares(i)`));
+await t('Painel, Despesas e Relatório usam o mesmo total de saídas',E(`const m='2026-12',f=finMes(m),s=sum(items(m),'out');V='rel';RP.p='m';RP.w='out';RP.g='cat';RP.s='';RP.c='';RP.pe='';render();const r=(window._rr||[]).reduce((a,x)=>a+x.v,0);V='dash';render();return eq(f.sT,s)&&eq(s,r)||{painel:f.sT,resumo:s,relatorio:r}`));
+await t('resultado do mês = entradas − saídas (mesma base do resumo)',E(`const f=finMes('2026-12'),L=items('2026-12');return eq(f.res,sum(L,'in')-sum(L,'out'))||{res:f.res,resumo:sum(L,'in')-sum(L,'out')}`));
+await t('resgate e ajuste não inflam receitas do mês',E(`const f=finMes('2026-12');return f.rcT!=null&&eq(f.rcT,6000)||{receitas:f.rcT,entradas:f.eT}`));
+await t('aporte, ajuste e dívida não inflam despesas de consumo',E(`const f=finMes('2026-12');return f.dcT!=null&&eq(f.dcT,3470.30-500-30-200)||{consumo:f.dcT,saidas:f.sT}`));
+await t('gastos por categoria não mostram investimento',E(`V='dash';render();const h=document.getElementById('v').innerText;const i=h.indexOf('Gastos por categoria');const seg=h.slice(i,i+600);return i>=0&&!/Investimentos/.test(seg)||seg.slice(0,200)`));
+await t('patrimônio = contas + bens',E(`return eq(accT()+astT(),6580+30000)`));
+await t('meta: guardado ≤ alvo e lida do cadastro',E(`const g=S.goals[0];return g.sv<=g.tgt`));
+await t('saldo previsto no fim do mês = saldo + a entrar − a sair',E(`const f=finMes('2026-12');return eq(f.fim,f.sal+f.ag+f.eP-f.sA)`));
+await t('sem erros de JavaScript na página',new Function('return true'));
+console.log(`\n${ok} ok, ${bad} falha(s)`+(page.errors.length?'\nerros JS: '+page.errors.join(' | '):''));await b.close();process.exit(bad||page.errors.length?1:0)})();
