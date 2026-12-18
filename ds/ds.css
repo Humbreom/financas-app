@@ -346,3 +346,16 @@ html[data-ds] #dl{scroll-padding-top:72px;scroll-padding-bottom:96px}
 html[data-ds] .fsearch input::placeholder{font-size:15px}
 html[data-ds] .ds-apf .b.ds-pri{background:var(--lime)!important;color:var(--on-lime)!important}
 html[data-ds] .lx-h .lx-go{white-space:nowrap}
+/* Toast encaixado: barra acima do menu em todas as telas no celular; a página ganha espaço igual à altura dele, então nada fica escondido embaixo */
+@media(max-width:899px){html[data-ds]:not([data-v=desp]):not([data-v=ent]) #ts{left:0!important;right:0!important;transform:none!important;width:auto!important;max-width:none!important;margin:0!important;border-radius:16px 16px 0 0!important;bottom:var(--navh,57px)!important;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px!important;z-index:45}
+html[data-ds] #ts[hidden]{display:none!important}}
+html.ts-on[data-ds] main::after{content:'';display:block;height:var(--tsh,0px)}
+html[data-ds] #ts .b{flex:none}
+html[data-ds] #fm .ds-fbar{flex-wrap:wrap}
+html[data-ds] #fm .ds-fbar .ds-fe{flex-basis:100%;order:-1;margin:0 0 8px}
+html[data-ds] #fm .ds-fn{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+.qs-fb{display:flex;gap:10px;align-items:stretch}.qs-fb .qs-save{flex:1}
+.qs-cancel{all:unset;box-sizing:border-box;cursor:pointer;min-height:52px;min-width:108px;padding:0 18px;border-radius:999px;background:var(--pn2);color:var(--tx);font-weight:700;font-size:15px;text-align:center;display:grid;place-items:center;border:1px solid var(--bd)}
+.qs-cancel:focus-visible,.qs-save:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+/* cabeçalho da folha rápida rola junto: nada fica escondido atrás dele; Cancelar fica no rodapé fixo */
+.qs-head{position:static!important}
