@@ -1,7 +1,8 @@
 // Abre o app com dados fictícios, relógio fixo e rede externa bloqueada (nada sincroniza).
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
-const FIX=fs.readFileSync(path.join(__dirname,'fixture.json'),'utf8');
-async function open({file='index.html',width=390,dark=false,browser,height=844}={}){
+const FIX0=fs.readFileSync(path.join(__dirname,'fixture.json'),'utf8');
+async function open({file='index.html',width=390,dark=false,browser,height=844,fixture}={}){
+  const FIX=fixture?fs.readFileSync(path.resolve(fixture),'utf8'):FIX0;
   const b=browser||await chromium.launch();
   const mob=width<700,ctx=await b.newContext({viewport:{width,height:mob?height:800},deviceScaleFactor:1,isMobile:mob,hasTouch:mob});
   await ctx.route(/^https?:/,r=>r.abort());
