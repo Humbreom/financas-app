@@ -699,6 +699,46 @@ html[data-v=meta] #v .c>div[style*="display:flex"]>div{min-width:0;overflow-wrap
 html[data-ds][data-v=pes] #v .dbtn{min-height:44px!important;padding:0 14px;font-size:13px}
 #fm .ds-wf{position:sticky;bottom:0;z-index:3;background:var(--pn);margin:14px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd)}
 #fm button.b{min-height:44px}
+/* ===== Bloco 6: acesso, topo estreito, Metas, Pessoas ===== */
+html[data-lk] #fab,html[data-lk] #qs,html[data-lk] #nav{display:none!important}
+#lk{overflow:auto;padding:16px 0}
+#lk>.c{max-width:min(380px,calc(100vw - 32px))}
+#lk input{font-size:16px!important;min-height:44px}
+#lk button.b,#lk .sg{min-height:44px!important;height:auto!important}
+#lk button.b:not(.g2){display:block;width:100%;margin:12px 0 4px;background:var(--lime)!important;color:var(--on-lime)!important;font-size:16px!important;font-weight:700;border-radius:999px!important;border:0!important}
+#lk button.b.g2{padding:0 16px!important;font-size:14px!important}
+#lk a{display:inline-block;padding:11px 4px;min-height:44px;box-sizing:border-box}
+#lk .seg{display:inline-flex}
+#lk .sg[aria-pressed=true]{background:var(--tx)!important;color:var(--bg)!important;font-weight:700}
+html[data-ds] #st[role=button]:focus-visible{outline:2px solid var(--tx);outline-offset:2px;border-radius:6px}
+@media(max-width:699px){
+ html[data-ds] header>div:last-child{font-size:0;gap:4px!important}
+ html[data-ds] header>div:last-child>*{font-size:14px}
+ html[data-ds] header .totw{gap:4px!important;align-items:center}
+ html[data-ds] header #tot{position:relative;padding-right:16px;min-width:0!important;min-height:44px;align-items:center}
+ html[data-ds] header #tot .tg{position:absolute;inset:0 -2px 0 -4px;width:auto!important;height:auto!important;min-height:44px;margin:0!important;padding:0 2px 0 0!important;text-align:right;background:transparent!important;border:0!important;box-shadow:none!important}
+ html[data-ds] header .veye{width:44px!important;height:44px!important;flex:none}
+}
+@media(max-width:379px){html[data-ds] header h1 #tot{font-size:16px!important}}
+html[data-v=meta] #v .c>div[style*="display:flex"]{flex-wrap:wrap;row-gap:10px}
+html[data-v=meta] #v .c>div[style*="display:flex"]>div{overflow-wrap:normal!important;flex:1 1 9.5em;min-width:min-content}
+html[data-v=meta] #v .c>div[style*="display:flex"]>div .big{white-space:nowrap}
+html[data-v=meta] #v .g>.c .mz,html[data-v=meta] #v .g>.c .row b{white-space:nowrap}
+html[data-v=pes] #v .c>h3{flex-wrap:nowrap!important;align-items:flex-start}
+html[data-v=pes] #v .c>h3>span:first-child{flex:1 1 auto;min-width:0}
+html[data-v=pes] #v .c>h3>span:first-child>span:last-child{min-width:0;overflow-wrap:break-word}
+html[data-v=pes] #v .c>h3>span:last-child{flex:0 0 auto;display:flex}
+.fora-v{white-space:nowrap}
+html[data-ds] #st[data-s=ok]::before{background:var(--ok)}
+html[data-ds] #st[data-s=local]::before{background:var(--mu)}
+html[data-ds] #st[data-s=erro]::before{background:var(--bad)}
+html[data-ds] #st[data-s=erro]{color:var(--bad)!important}
+html[data-ds] #st[aria-busy=true]::before{background:transparent;border:2px solid var(--mu);border-top-color:transparent;width:6px;height:6px;animation:stg 1s linear infinite}
+html[data-ds] #st[aria-busy=true]::after{content:' · sincronizando…';font-weight:500}
+@keyframes stg{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html[data-ds] #st[aria-busy=true]::before{animation:none}}
+.cc-pay{flex-wrap:wrap;column-gap:8px;row-gap:0;line-height:1.25;padding-top:6px!important;padding-bottom:6px!important}
+.cc-pay .cc-pv{white-space:nowrap;font-weight:800}
 </style>
 </head><body>
 <nav id="nav"></nav>
@@ -740,7 +780,7 @@ const ce=n=>{const c=S.cats.find(x=>x.n==n);return c&&c.em?c.em+' ':''},tyl=a=>{
 function chipField(x){if(x.v){const c=x.ch.find(z=>z[0]==x.v);if(c&&c[2]){$('dl').style.setProperty('--dc',c[2]);$('dl').style.setProperty('--dct',c[4]||'#fff')}}return'<label>'+x.l+'</label><div class="chips">'+x.ch.map(c=>'<button type="button" class="chip'+(c[0]==x.v?' on':'')+'" style="--c:'+(c[2]||'var(--ac)')+'" data-k="'+x.k+'" data-v="'+esc(c[0])+'" data-c="'+(c[2]||'')+'" data-t="'+(c[4]||'')+'" data-i="'+esc(c[3])+'" data-l="'+esc(c[1])+'" onclick="chipPick(this)"><i style="'+(c[2]?'background:'+c[2]+';color:'+(c[4]||'#fff'):'')+'">'+esc(c[3])+'</i>'+esc(c[1])+'</button>').join('')+'</div><input type="hidden" name="'+x.k+'" value="'+esc(x.v||'')+'">'}
 function chipPick(b){const d=b.dataset,F=$('fm').elements;b.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');F[d.k].value=d.v;if(d.c){$('dl').style.setProperty('--dc',d.c);$('dl').style.setProperty('--dct',d.t||'#fff')}if(d.k=='bank'&&F.n&&(!F.n.value||BANKS.some(x=>x[1]==F.n.value)))F.n.value=d.l;}
 function emFieldOld(x){return'<label>'+x.l+'<input name="'+x.k+'" value="'+esc(x.v||'')+'" maxlength="6" style="font-size:22px;width:90px" oninput="this.dataset.auto=0"></label><div class="chips">'+'🏠 🏢 🌳 🚗 🏍️ 💼 💰 💵 💳 🏦 📈 🪙 🛡️ 🐷 🎓 ✈️ 🛒 🍽️ 🎮 📱 💊 🐾 🎁 ⭐ ✨ ❤️ 🔧 ⚡ 🧾 📺'.split(' ').map(e=>'<button type="button" class="chip" style="padding:3px 8px;font-size:18px" onclick="const q=$(\'fm\').elements.'+x.k+';q.value=this.textContent;q.dataset.auto=0">'+e+'</button>').join('')+'</div>'}
-const VER='7.2 · 18/12';$('ver').textContent='v'+VER;
+const VER='7.3 · 19/12';$('ver').textContent='v'+VER;
 let LKD=(()=>{try{const m=+(localStorage.getItem('finLM')??15),a=+localStorage.getItem('finLA')||0;return m>0?Date.now()-a<m*60000:a>0}catch(e){return false}})(),LT;
 const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function hpw(p,s){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(p),'PBKDF2',false,['deriveBits']);return hx(await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(s),iterations:150000,hash:'SHA-256'},k,256))}
@@ -913,7 +953,7 @@ const cash90=()=>{const t0=td(),days=[...Array(91)].map((_,k)=>{const d=new Date
 /* Bloco 5: igual ao Painel: meses passados não entram (dívida vencida já vem no mês atual, uma vez) */[0,1,2,3].forEach(k=>{const m=nm(CUR,k);items(m).filter(i=>!i.paid&&!i.card).forEach(i=>add(i.d,(i.type=='in'?1:-1)*(i.val-ptx(i))));S.cards.forEach(c=>{const f=fFalta(c,m);if(f>.005){const dm=c.due<=c.close?nm(m,1):m;add(dm+'-'+String(c.due).padStart(2,'0'),-f)}})});
 let b=accT(),min=b,md=t0,neg='';const pts=days.map(d=>{b=Math.round((b+(ev[d]||0))*100)/100;if(b<min){min=b;md=d}if(b<0&&!neg)neg=d;return[d,b]});return{pts,min,md,neg}};
 const cashSvg=()=>{const r=cash90(),W=700,H=200,X=i=>40+i*(640/90),vs=r.pts.map(p=>p[1]),mx=Math.max(...vs,0),mn=Math.min(...vs,0),rg=(mx-mn)||1,Y=v=>12+(mx-v)/rg*150,y0=Y(0),pts=r.pts.map((p,i)=>X(i).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' '),dm=d=>d.slice(8)+'/'+d.slice(5,7);
-return'<div class="'+(r.neg?'bad':'ok')+'" style="font-size:14px;margin-bottom:8px">'+(r.neg?'Atenção: o saldo fica negativo em '+dm(r.neg)+' (menor: '+R(r.min)+' em '+dm(r.md)+').':'Saldo positivo nos próximos 90 dias. Menor saldo: '+R(r.min)+' em '+dm(r.md)+'.')+'</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Saldo projetado dia a dia"><defs><clipPath id="cpa"><rect x="0" y="0" width="'+W+'" height="'+y0+'"/></clipPath><clipPath id="cpb"><rect x="0" y="'+y0+'" width="'+W+'" height="'+H+'"/></clipPath></defs><line x1="40" x2="680" y1="'+y0+'" y2="'+y0+'" stroke="var(--bd)" stroke-dasharray="4 4"/><text x="34" y="'+(Y(mx)+4)+'" text-anchor="end" font-size="11" fill="var(--mu)">'+kfmt(Math.round(mx))+'</text><text x="34" y="'+(y0+4)+'" text-anchor="end" font-size="11" fill="var(--mu)">0</text>'+(mn<0?'<text x="34" y="'+(Y(mn)+4)+'" text-anchor="end" font-size="11" fill="var(--bad)">'+kfmt(Math.round(mn))+'</text>':'')+'<polyline fill="none" stroke="var(--ac)" stroke-width="2" clip-path="url(#cpa)" points="'+pts+'"/><polyline fill="none" stroke="var(--bad)" stroke-width="2" clip-path="url(#cpb)" points="'+pts+'"/>'+[0,30,60,90].map(i=>'<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--mu)">'+dm(r.pts[i][0])+'</text>').join('')+'</svg><div class="mu" style="font-size:12px;margin-top:6px">Considera contas e faturas já previstas. Não inclui gastos variáveis do dia a dia.</div>'};
+return'<div class="'+(r.neg?'bad':'ok')+'" style="font-size:14px;margin-bottom:8px">'+(r.neg?'Atenção: o saldo fica negativo em '+dm(r.neg)+' (menor: '+(r.min<0?'\u2212\u00a0':'')+R(Math.abs(r.min))+' em '+dm(r.md)+').':'Saldo positivo nos próximos 90 dias. Menor saldo: '+(r.min<0?'\u2212\u00a0':'')+R(Math.abs(r.min))+' em '+dm(r.md)+'.')+'</div><svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Saldo projetado dia a dia"><defs><clipPath id="cpa"><rect x="0" y="0" width="'+W+'" height="'+y0+'"/></clipPath><clipPath id="cpb"><rect x="0" y="'+y0+'" width="'+W+'" height="'+H+'"/></clipPath></defs><line x1="40" x2="680" y1="'+y0+'" y2="'+y0+'" stroke="var(--bd)" stroke-dasharray="4 4"/><text x="34" y="'+(Y(mx)+4)+'" text-anchor="end" font-size="11" fill="var(--mu)">'+kfmt(Math.round(mx))+'</text><text x="34" y="'+(y0+4)+'" text-anchor="end" font-size="11" fill="var(--mu)">0</text>'+(mn<0?'<text x="34" y="'+(Y(mn)+4)+'" text-anchor="end" font-size="11" fill="var(--bad)">'+kfmt(Math.round(mn))+'</text>':'')+'<polyline fill="none" stroke="var(--ac)" stroke-width="2" clip-path="url(#cpa)" points="'+pts+'"/><polyline fill="none" stroke="var(--bad)" stroke-width="2" clip-path="url(#cpb)" points="'+pts+'"/>'+[0,30,60,90].map(i=>'<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--mu)">'+dm(r.pts[i][0])+'</text>').join('')+'</svg><div class="mu" style="font-size:12px;margin-top:6px">Considera contas e faturas já previstas. Não inclui gastos variáveis do dia a dia.</div>'};
 const cashBox=()=>'<div class="c" style="margin-top:12px"><h3>Fluxo de caixa — próximos 90 dias</h3>'+cashSvg()+'</div>';
 Object.assign(WG,{caixa:{t:'Fluxo de caixa — 90 dias',f:()=>cashSvg()},assin:{t:'Assinaturas e recorrências',f:c=>{const l=items(M).filter(i=>i.src=='rec'&&i.type=='out'&&(i.cat=='Assinaturas'||i.card)),p0=items(nm(M,-1)).filter(i=>i.src=='rec'),tot=l.reduce((s,i)=>s+i.val,0);return'<div class="big">'+R(tot)+'</div><div class="mu" style="margin-bottom:6px">por mês · '+R(tot*12)+' por ano · '+l.length+' itens</div>'+(l.sort((a,b)=>b.val-a.val).slice(0,6).map(i=>{const o=p0.find(x=>x.rid==i.rid),d=o?i.val-o.val:0;return'<div class="row"><span>'+esc(i.desc)+(d>.005?' <span class="bad" style="font-size:12px">subiu '+R(d)+'</span>':'')+'</span><b>'+R(i.val)+'</b></div>'}).join('')||'<span class="mu">Nenhuma assinatura. Use a categoria Assinaturas ou lance no cartão como recorrente.</span>')}}});DS.caixa=3;
 let SHC=false;const AC={};
@@ -1662,7 +1702,7 @@ window.dsCart=()=>{if(V!='cart')return;document.querySelectorAll('#v .c.w2').for
  +'<div class="cc-meta"><span>Fecha dia <b>'+esc((cells['Fecha dia']||{}).t||'—')+'</b></span><span>Vence <b>'+esc((cells['Vence em']||{}).t||'—')+'</b></span><span>Paga com <b>'+esc((cells['Paga com']||{}).t||'—')+'</b></span></div></div>'
  +(lr?'<div class="cc-lim"><div class="cc-lh"><span>Limite usado</span><span>'+lr.lastElementChild.innerHTML+'</span></div><div class="cc-lb"><i style="width:'+lw+'"></i></div><div class="cc-ld">'+(disp?disp.innerHTML:'')+'</div></div>':'')
  +'<div class="cc-act"></div>';
- const act=w.querySelector('.cc-act');if(payB){payB.className='cc-pay';payB.innerHTML=n(falta.t)>0?'Pagar fatura · '+falta.h:'Fatura paga · ver pagamentos';act.append(payB)}tools.forEach(t=>{t.classList.add('cc-tool');act.append(t)});
+ const act=w.querySelector('.cc-act');if(payB){payB.className='cc-pay';{const fl=n(falta.t)>0,pg=n(ft.t)>0||n(pago.t)>0;payB.innerHTML=fl?'<span>Pagar fatura</span><b class="cc-pv">'+falta.h+'</b>':pg?'Fatura paga · ver pagamentos':'Sem compras nesta fatura';payB.setAttribute('aria-label',(fl?'Pagar fatura · '+falta.t:pg?'Fatura paga · ver pagamentos':'Sem compras nesta fatura')+': '+name)}act.append(payB)}tools.forEach(t=>{t.classList.add('cc-tool');act.append(t)});
  [h,gr,lr,bar,disp].forEach(e=>{if(e)e.classList.add('ds-hide')});h.after(w)})};
 window.dsPat=()=>{if(V!='pat')return;const c=document.querySelector('#v>div>.c, #v>.c');if(!c||c.dataset.pt)return;const all=c.innerText;if(!/Patrimônio total/.test(all))return;c.dataset.pt=1;
  const big=[...c.querySelectorAll('div')].find(d=>/^R\$/.test(txt(d))&&d.previousElementSibling&&/Patrimônio total/.test(txt(d.previousElementSibling))),liq=[...c.querySelectorAll('.mu')].find(d=>/Líquido/.test(txt(d))),parts=[...c.querySelectorAll(':scope>.mu>span, :scope>div.mu>span')].map(s=>[txt(s).replace(/R\$.*/,'').trim(),mon(txt(s))]).filter(x=>x[1]);
@@ -1813,6 +1853,32 @@ window.dsFitSvg=()=>{if(!/^(pes|parc|meta|rel|prev)$/.test(V))return;document.qu
 window.dsRings=()=>{if(V!='meta')return;document.querySelectorAll('#v .c svg[viewBox="0 0 72 72"]').forEach(g=>{if(g.parentElement.classList.contains('gr'))return;const t=g.querySelector('text');const w=document.createElement('span');w.className='gr';g.replaceWith(w);w.append(g);g.setAttribute('aria-hidden','true');if(t){const p=document.createElement('span');p.className='gr-p';p.textContent=t.textContent;p.setAttribute('aria-hidden','true');t.remove();w.append(p)}})};
 /* marca a tela atual para o CSS da aba Mais */
 const _rd=render;render=function(){document.documentElement.dataset.v=V;const r=_rd.apply(this,arguments);try{dsRings()}catch(e){}try{dsFitSvg()}catch(e){}return r};document.documentElement.dataset.v=V;
+})();
+</script>
+<script id="b6-js">
+/* Bloco 6 (acesso): bloqueado = nada do app por trás pode ser tocado, focado ou lido */
+(()=>{let was=false;
+const lkSeg=()=>{const p=(S.th||{}).p,k=p=='Sistema'?2:p=='Minimal escuro'?1:0;document.querySelectorAll('#lk .sg').forEach((b,i)=>{b.setAttribute('aria-pressed',String(i==k));b.classList.toggle('on',i==k)})};
+const lkSync=()=>{const lk=$('lk'),on=!!lk&&!lk.hidden;document.documentElement.toggleAttribute('data-lk',on);
+ [...document.body.children].forEach(e=>{if(e.id=='lk'||e.id=='dl'||e.id=='ts'||e.tagName=='SCRIPT')return;e.inert=on});
+ if(on){const sg=lk.querySelector('.seg');if(sg&&!sg.querySelector('[data-sis]')){sg.insertAdjacentHTML('beforeend','<button type="button" class="sg" data-sis="1" onclick="setMode(2)">Sistema</button>');sg.setAttribute('role','group');sg.setAttribute('aria-label','Aparência')}lkSeg()}
+ if(on&&!was){['qs','dl'].forEach(id=>{const d=$(id);if(d&&d.open)try{d.close()}catch(x){}});const t=$('ts');if(t)t.hidden=true;setTimeout(()=>{const i=lk.querySelector('input');if(i&&!document.querySelector('dialog[open]'))try{i.focus({preventScroll:true})}catch(x){}},0)}
+ was=on};
+const _lc=lockCheck;lockCheck=function(){const r=_lc.apply(this,arguments);try{lkSync()}catch(e){}return r};
+const _sm=setMode;setMode=function(n){if(n==2){S.th={p:'Sistema'};applyTheme()}else _sm(n);try{lkSeg()}catch(e){}};
+/* bloqueado: lançamento rápido e Nova despesa/entrada não abrem por nenhum caminho */
+const lkOn=()=>document.documentElement.hasAttribute('data-lk');const _q=window.dsQuick;if(_q)window.dsQuick=function(){if(lkOn())return;return _q.apply(this,arguments)};const _tx=A.tx;A.tx=function(){if(lkOn())return;return _tx.apply(this,arguments)};
+/* Painel: negativo "Fora do resultado" com sinal de menos junto do valor */
+foraTxt=function(f){const e=Object.entries(f.fora||{}).filter(x=>Math.abs(x[1])>.004);return e.length?'<div class="mu" style="font-size:12px;margin-top:6px">Fora do resultado: '+e.map(x=>NATN[x[0]]+' <span class="fora-v">'+(x[1]<0?'\u2212\u00a0':'')+R(Math.abs(x[1]))+'</span>').join(' \u00b7 ')+'</div>':''};
+/* status da sincronização: alcançável por teclado e leitor de tela */
+const st=$('st');if(st){st.setAttribute('role','button');st.tabIndex=0;st.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();st.click()}})}
+/* estado do indicador (só aparência; a sincronização em si não muda): ok, local, erro e "sincronizando…" enquanto há pedido ao GitHub em andamento */
+const stK=()=>{const e=$('st');if(!e)return;const t=e.textContent;e.dataset.s=/sem sync/i.test(t)?'erro':/^\u2601/.test(t)?'ok':'local';e.setAttribute('aria-label',t+(e.getAttribute('aria-busy')=='true'?', sincronizando':'')+'. Ver a sincronização')};
+if(st){new MutationObserver(stK).observe(st,{childList:true,characterData:true,subtree:true});stK()}
+let GHN=0;const _f=window.fetch;window.fetch=function(u){const gh=/^https:\/\/api\.github\.com\//.test(String((u&&u.url)||u));if(!gh)return _f.apply(this,arguments);const e=$('st');GHN++;if(e){e.setAttribute('aria-busy','true');stK()}const end=()=>{GHN=Math.max(0,GHN-1);if(!GHN&&e){e.removeAttribute('aria-busy');stK()}};const p=_f.apply(this,arguments);p.then(end,end);return p};
+/* "Criei o acesso por engano / outros dados": no padrão de diálogo do app, sem caixa nativa do navegador (mesma regra: APAGAR + backup antes) */
+const _lf=lkFresh;lkFresh=function(){if(lkIsEmpty())return _lf();form('Usar outros dados neste aparelho',[{k:'cf',l:'Este aparelho já tem dados. Antes de apagar, um backup é baixado. Para continuar, digite APAGAR.'}],o=>{if(String(o.cf||'').trim()!=='APAGAR'){setTimeout(()=>toast('Nada foi apagado.'),0);return}A.bak();save=()=>{};try{localStorage.removeItem('fin')}catch(x){}setTimeout(()=>location.reload(),900)});const b=$('sv');if(b)b.textContent='Apagar e recomeçar'};
+try{lkSync();render()}catch(e){}
 })();
 </script>
 </body></html>
