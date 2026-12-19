@@ -474,3 +474,5 @@ html[data-ds] #st[aria-busy=true]::after{content:' · sincronizando…';font-wei
 @media(prefers-reduced-motion:reduce){html[data-ds] #st[aria-busy=true]::before{animation:none}}
 .cc-pay{flex-wrap:wrap;column-gap:8px;row-gap:0;line-height:1.25;padding-top:6px!important;padding-bottom:6px!important}
 .cc-pay .cc-pv{white-space:nowrap;font-weight:800}
+html[data-ds] body .cc-card .z0,html[data-ds] body .cc-card .z0 *{color:inherit!important}
+.cc-pay.cc-vazio{background:var(--pn2)!important;color:var(--tx)!important;font-weight:600}
