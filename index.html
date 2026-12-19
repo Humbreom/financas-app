@@ -1870,6 +1870,9 @@ const _lc=lockCheck;lockCheck=function(){const r=_lc.apply(this,arguments);try{l
 const _sm=setMode;setMode=function(n){if(n==2){S.th={p:'Sistema'};applyTheme()}else _sm(n);try{lkSeg()}catch(e){}};
 /* bloqueado: lançamento rápido e Nova despesa/entrada não abrem por nenhum caminho */
 const lkOn=()=>document.documentElement.hasAttribute('data-lk');const _q=window.dsQuick;if(_q)window.dsQuick=function(){if(lkOn())return;return _q.apply(this,arguments)};const _tx=A.tx;A.tx=function(){if(lkOn())return;return _tx.apply(this,arguments)};
+/* Metas: a linha "Guardado R$ X de R$ Y" pode quebrar antes do "de" (o pós-processamento deixava tudo inquebrável e a regra antiga partia o "de" em "d/e") */
+const mtBr=()=>{if(V!='meta')return;document.querySelectorAll('#v .g>.c .mu').forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent,u=t.replace(/\u00a0de\u00a0/g,' de\u00a0').replace(/^(Guardado|Quitado)\u00a0/,'$1 ');if(u!==t)n.textContent=u}})};
+const _dp=window.dsPost;if(_dp)window.dsPost=function(){const r=_dp.apply(this,arguments);try{mtBr()}catch(e){}return r};
 /* Painel: negativo "Fora do resultado" com sinal de menos junto do valor */
 foraTxt=function(f){const e=Object.entries(f.fora||{}).filter(x=>Math.abs(x[1])>.004);return e.length?'<div class="mu" style="font-size:12px;margin-top:6px">Fora do resultado: '+e.map(x=>NATN[x[0]]+' <span class="fora-v">'+(x[1]<0?'\u2212\u00a0':'')+R(Math.abs(x[1]))+'</span>').join(' \u00b7 ')+'</div>':''};
 /* status da sincronização: alcançável por teclado e leitor de tela */
