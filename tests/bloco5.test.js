@@ -63,4 +63,33 @@ for(const dk of [0,1])for(const w of [360,390,430,1280]){const {ctx,page}=await 
  }
  if(page.errors.length)T(`${tag}: erros de página`,page.errors);
  await ctx.close()}
+
+// ===== Aviso com Desfazer: tempo real de 10 s e reinício ao tocar/focar (relógio controlado) =====
+for(const [nome,cmd,w,how] of [['Pessoas: pagar parcela',"V='pes';render();A.dvPay('d1')",390,'toque'],['Pessoas: registrar recebimento',"V='pes';render();A.rb('p1')",390,'toque'],['Metas: aportar',"V='meta';render();A.aporte('g1')",390,'foco'],['Despesas: pagar (vizinho)',"V='desp';render();A.baixa('rr1','rec','2026-12')",390,'toque'],['computador: Pessoas pagar',"V='pes';render();A.dvPay('d1')",1280,'foco']]){
+ const {ctx,page}=await open({width:w,browser,fixture:FX});const E=f=>page.evaluate(f).catch(e=>'erro: '+String(e).slice(0,120));
+ await E(`(async()=>{${cmd};await new Promise(r=>setTimeout(r,120));const F=$('fm').elements;if(F.v&&!F.v.value)F.v.value='100,00';$('sv').click()})()`);await page.clock.runFor(300);
+ const vis=()=>E(()=>{const t=$('ts');return !t.hidden&&/Desfazer/.test(t.textContent)});
+ const a=await vis();await page.clock.runFor(9000);const b=await vis();await page.clock.runFor(1000);const c=await vis();
+ T(`aviso ${nome}: Desfazer à vista, ainda aos 9,3 s e some aos ~10,3 s`,a===true&&b===true&&c===false||{a,b,c});
+ await E(`(async()=>{${cmd};await new Promise(r=>setTimeout(r,120));const F=$('fm').elements;if(F.v&&!F.v.value)F.v.value='100,00';$('sv').click()})()`);await page.clock.runFor(300);
+ await page.clock.runFor(8000);
+ if(how=='toque')await E(()=>$('ts').querySelector('.ts-t').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})));else await E(()=>[...$('ts').querySelectorAll('button')].find(b=>/Desfazer/.test(b.textContent)).focus());
+ await page.clock.runFor(9000);const d=await vis();await page.clock.runFor(1500);const e=await vis();
+ T(`aviso ${nome}: ${how} aos 8 s reinicia — ainda à vista 17 s depois da ação e some 10 s após o ${how}`,d===true&&e===false||{d,e});
+ await ctx.close()}
+
+// ===== Cortes (rótulos, Saldo final, faixa de contas) em celular, tablet e computador; WhatsApp em telas baixas; percentual dos anéis =====
+for(const w of [360,390,430,700,1024,1280,1366])for(const dk of [0,1]){const {ctx,page}=await open({width:w,dark:dk,browser,fixture:FX});const tag=`${w}px ${dk?'escuro':'claro'}`;const E=f=>page.evaluate(f).catch(e=>'erro: '+String(e).slice(0,140));
+ for(const v of VS){await E(`V='${v}';render();scrollTo(0,0)`);
+  T(`${tag} ${v}: rótulos dos gráficos dentro do desenho`,await E(()=>{const o=[];document.querySelectorAll('#v svg').forEach(g=>{const a=g.getBoundingClientRect();if(!a.width)return;g.querySelectorAll('text').forEach(t=>{if(t.style.display=='none'||!t.textContent.trim())return;const b=t.getBoundingClientRect();if(b.left<a.left-1||b.right>a.right+1)o.push(t.textContent.trim())})});return !o.length||o}));
+ }
+ await E(`V='prev';render()`);
+ T(`${tag} prev: "Saldo final" e valor de cada mês inteiros, com folga da borda do cartão`,await E(()=>{const o=[];document.querySelectorAll('#v .pj-f').forEach(f=>{const c=f.closest('.c').getBoundingClientRect(),b=f.getBoundingClientRect();if(b.right>c.right-8||f.scrollWidth>f.clientWidth+1)o.push(f.textContent.trim().slice(0,30)+' '+Math.round(c.right-b.right))});return !o.length||o}));
+ T(`${tag}: faixa de contas ${w>=700?'inteira, sem rolagem lateral (Carteira à vista)':'desliza dentro da faixa, sem rolar a página'}`,await E(()=>{const s=document.getElementById('sbar'),it=[...s.querySelectorAll('.sc2')],last=it[it.length-1].getBoundingClientRect();if(innerWidth>=700)return s.scrollWidth<=s.clientWidth+1&&last.right<=innerWidth&&/Carteira/.test(it[it.length-1].textContent)||{sw:s.scrollWidth,cw:s.clientWidth,last:last.right};return document.documentElement.scrollWidth<=innerWidth||document.documentElement.scrollWidth}));
+ if(!dk&&(w==390||w==1280)){await E(`V='meta';render()`);
+  T(`${tag} meta: percentual escrito no centro de cada anel (13px ou mais)`,await E(()=>{const r=[...document.querySelectorAll('#v .gr')];const o=r.map(g=>{const p=g.querySelector('.gr-p');if(!p)return'sem texto';const a=g.getBoundingClientRect(),b=p.getBoundingClientRect(),fs=parseFloat(getComputedStyle(p).fontSize);return /^\d+%$/.test(p.textContent)&&fs>=13&&Math.abs((b.left+b.right)/2-(a.left+a.right)/2)<2&&Math.abs((b.top+b.bottom)/2-(a.top+a.bottom)/2)<3?'':p.textContent+' '+fs}).filter(Boolean);const want=S.goals.map(g=>Math.round(g.tgt?Math.min(100,g.sv/g.tgt*100):0)+'%');const got=[...document.querySelectorAll('#v .c .gr-p')].map(p=>p.textContent);return r.length==4&&!o.length&&want.join()==got.join()||{n:r.length,o,want,got}}));}
+ await ctx.close()}
+for(const [w,h] of [[360,640],[390,844],[1280,720],[1366,768]]){const {ctx,page}=await open({width:w,height:h,browser,fixture:FX});await page.setViewportSize({width:w,height:h});const E=f=>page.evaluate(f).catch(e=>'erro: '+String(e).slice(0,140));
+ T(`${w}x${h}: WhatsApp com Cancelar e Salvar sempre à vista e o conteúdo rolando até o fim sem ficar atrás deles`,await E(async()=>{V='pes';render();A.wamsg();await new Promise(r=>setTimeout(r,200));const d=$('dl'),f=d.querySelector('.ds-wf');const vis=()=>[...f.querySelectorAll('button')].every(b=>{const q=b.getBoundingClientRect();return q.top>=0&&q.bottom<=innerHeight&&q.height>=44});const a=vis(),mh=parseFloat(getComputedStyle(d).maxHeight);d.scrollTop=1e5;await new Promise(r=>setTimeout(r,60));const b=vis(),last=[...d.querySelectorAll('#fm>*')].filter(e=>!e.classList.contains('ds-wf')).pop().getBoundingClientRect(),ft=f.getBoundingClientRect();const dv=/dvh|\d/.test(String(mh))&&d.getBoundingClientRect().bottom<=innerHeight+1;d.close();return a&&b&&last.bottom<=ft.top+1&&dv||{a,b,last:last.bottom,ft:ft.top,mh}}));
+ await ctx.close()}
 await browser.close();console.log(`\n${ok} ok, ${bad} falha(s)`);process.exit(bad?1:0)})();
