@@ -476,3 +476,6 @@ html[data-ds] #st[aria-busy=true]::after{content:' · sincronizando…';font-wei
 .cc-pay .cc-pv{white-space:nowrap;font-weight:800}
 html[data-ds] body .cc-card .z0,html[data-ds] body .cc-card .z0 *{color:inherit!important}
 .cc-pay.cc-vazio{background:var(--pn2)!important;color:var(--tx)!important;font-weight:600}
+.ask{margin:6px 0 4px}.ask p{margin:10px 0;font-size:14px;line-height:1.45}.ask-b{border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.4}.ask-t{font-size:12px;font-weight:700;margin-bottom:2px}.ask-t.bad{color:var(--bad)}.ask-t.ok{color:var(--ok)}
+.cc-atr{margin:10px 0 0;border:1px solid color-mix(in srgb,var(--bad) 45%,var(--bd));border-radius:16px;padding:10px 12px;background:color-mix(in srgb,var(--bad) 7%,var(--pn))}
+.cc-ah{display:flex;justify-content:space-between;gap:8px;font-size:14px}.cc-ar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0 0;font-size:13px}.cc-ar+.cc-ar{border-top:1px solid var(--bd)}.cc-ar button{min-height:44px;flex:none}
