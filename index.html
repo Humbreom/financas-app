@@ -753,6 +753,18 @@ html[data-ds] body .cc-card .z0,html[data-ds] body .cc-card .z0 *{color:inherit!
 .qs-c.on.abrindo{background:var(--tx)}
 .qs-c:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
 input[type=date],input[type=month],input[type=time],input[type=datetime-local]{cursor:pointer;touch-action:manipulation}
+.dtp{border:0;border-radius:22px;padding:14px 14px calc(12px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px));background:var(--pn);color:var(--tx);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dtp::backdrop{background:rgba(5,20,24,.45)}
+.dtp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.dtp-h b{font-size:17px}
+.dtp-n{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;font-size:24px;cursor:pointer;background:var(--pn2)}
+.dtp-w,.dtp-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.dtp-w span{font-size:12px;font-weight:700;color:var(--mu);padding:4px 0}
+.dtp-g button{all:unset;box-sizing:border-box;min-height:44px;display:grid;place-items:center;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.dtp-g button:hover,.dtp-g button:focus-visible{background:var(--pn2);outline:2px solid var(--tx);outline-offset:-2px}
+.dtp-g button.hj{box-shadow:inset 0 0 0 2px var(--mu)}
+.dtp-g button[aria-pressed=true]{background:var(--tx);color:var(--pn)}
+.dtp-f{display:flex;justify-content:space-between;gap:8px;margin-top:10px}.dtp-f .b{min-height:44px;flex:1}
+input.dt-abre{outline:2px solid var(--tx);outline-offset:2px}
 </style>
 </head><body>
 <nav id="nav"></nav>
@@ -1763,7 +1775,7 @@ window.qsDraw=()=>{const d=document.getElementById('qs'),o=QS.t=='out',cats=cats
  +'<label class="qs-l">Descrição<input id="qsd" value="'+esc(QS.desc)+'" placeholder="'+(o?'Ex.: mercado, farmácia':'Ex.: salário, freela')+'" oninput="qsDesc(this)" autocomplete="off"></label>'
  +'<div class="qs-l"><span>Categoria <small class="qs-sug"'+(QS.auto&&QS.cat?'':' hidden')+'>sugerida pela descrição</small></span><div class="qs-g">'+shown.map(n=>sel('cat',n,n,'<i style="background:'+catCol(n)+'"></i>')).join('')+extra.map(n=>sel('cat',n,n,'<i style="background:'+catCol(n)+'"></i>',1)).join('')+(extra.length?'<button type="button" class="qs-c qs-all" onclick="QS.all=true;qsDraw()">Ver todas ('+cats.length+')</button>':'')+'</div></div>'
  +(o?'<div class="qs-l">Pagamento<div class="qs-r">'+sel('pay','','Ainda não paguei')+S.acc.map(a=>sel('pay','a:'+a.id,'Paguei com '+a.n)).join('')+(S.cards||[]).map(c=>sel('pay','c:'+c.id,'No '+c.n)).join('')+'</div></div>':'<div class="qs-l">Recebimento<div class="qs-r">'+S.acc.map(a=>sel('pay','a:'+a.id,'Já recebi em '+a.n)).join('')+sel('pay','','Ainda não recebi')+'</div></div>'+(QS.pay?'':'<div class="qs-l">Vai cair em<div class="qs-r">'+S.acc.map(a=>sel('acc',a.id,a.n)).join('')+'</div></div>'))
- +'<div class="qs-l">Quando<div class="qs-r">'+sel('d',qd(),'Hoje')+sel('d',y,'Ontem')+(()=>{const ou=QS.d!=qd()&&QS.d!=y,tx=ou?QS.d.slice(8)+'/'+QS.d.slice(5,7):'Outra data';return '<span class="qs-dw'+(window.DTNAT||typeof HTMLInputElement.prototype.showPicker!='function'?' nat':'')+'"><button type="button" class="qs-c qs-date'+(ou?' on':'')+'" aria-pressed="'+ou+'" aria-expanded="false" aria-label="'+(ou?'Data escolhida '+tx+'. Outra data, abrir calendário':'Outra data, abrir calendário')+'" onclick="dtOpen(this.nextElementSibling,this)">'+tx+'</button><input type="date" class="qs-dn" tabindex="-1" aria-label="Outra data" value="'+QS.d+'" onchange="dtPick(this)" onblur="dtDone(this)"></span>'})()+'</div></div>'
+ +'<div class="qs-l">Quando<div class="qs-r">'+sel('d',qd(),'Hoje')+sel('d',y,'Ontem')+(()=>{const ou=QS.d!=qd()&&QS.d!=y,tx=ou?QS.d.slice(8)+'/'+QS.d.slice(5,7):'Outra data';return '<span class="qs-dw"><button type="button" class="qs-c qs-date'+(ou?' on':'')+'" aria-pressed="'+ou+'" aria-expanded="false" aria-label="'+(ou?'Data escolhida '+tx+'. Outra data, abrir calendário':'Outra data, abrir calendário')+'" onclick="dtOpen(this.nextElementSibling,this)">'+tx+'</button><input type="date" class="qs-dn" tabindex="-1" aria-label="Outra data" value="'+QS.d+'" onchange="dtPick(this)" onblur="dtDone(this)"></span>'})()+'</div></div>'
  +'<details class="qs-more"'+(QS.who||QS.spp||QS.rep?' open':'')+' ontoggle="if(this.open)setTimeout(()=>dsQsReveal(this),30)"><summary>Pessoa, divisão e repetição</summary>'
  +(o?'<label class="qs-l">Quem usou?<select onchange="QS.who=this.value"><option value="">Eu mesmo</option>'+(S.pp||[]).map(p=>'<option value="'+p.id+'"'+(QS.who==p.id?' selected':'')+'>'+esc(p.n)+'</option>').join('')+'</select></label>'
  +'<div class="qs-2"><label class="qs-l">Dividir com<select onchange="QS.spp=this.value;qsDraw()"><option value="">Ninguém</option>'+(S.pp||[]).map(p=>'<option value="'+p.id+'"'+(QS.spp==p.id?' selected':'')+'>'+esc(p.n)+'</option>').join('')+'</select></label>'+(QS.spp?'<label class="qs-l">Parte da pessoa (%)<input inputmode="numeric" value="'+QS.spc+'" oninput="QS.spc=+this.value||0"></label>':'')+'</div>':'')
@@ -1895,11 +1907,26 @@ const _dp=window.dsPost;if(_dp)window.dsPost=function(){const r=_dp.apply(this,a
 const dtVis=b=>{const d=b.closest('dialog');if(!d)return;const f=d.querySelector('.qs-foot'),row=b.closest('.qs-l')||b,r=row.getBoundingClientRect(),dt=d.getBoundingClientRect();if(f){const ft=f.getBoundingClientRect().top;if(r.bottom>ft-4)d.scrollTop+=r.bottom-ft+8}const r2=row.getBoundingClientRect();if(r2.top<dt.top+4)d.scrollTop-=dt.top+8-r2.top};
 window.dtDone=i=>{const b=i&&i.previousElementSibling;if(b&&b.classList){b.classList.remove('abrindo');b.setAttribute('aria-expanded','false')}};
 window.dtPick=i=>{if(!i.value){i.value=QS.d;dtDone(i);return}QS.d=i.value;dtDone(i);qsDraw()};
-window.dtOpen=(i,b)=>{b.classList.add('abrindo');b.setAttribute('aria-expanded','true');try{dtVis(b)}catch(e){}if(!window.DTNAT&&typeof i.showPicker=='function'){try{i.showPicker();return}catch(e){if(e&&e.name=='NotAllowedError'){dtDone(i);return}}}
- window.DTNAT=true;const w=b.parentElement;if(w)w.classList.add('nat');try{i.focus({preventScroll:true});i.click()}catch(e){}toast('Toque de novo em "Outra data" para escolher a data.');setTimeout(()=>dtDone(i),1500)};
-if(!('showPicker' in HTMLInputElement.prototype))window.DTNAT=true;
-document.addEventListener('pointerdown',e=>{document.querySelectorAll('.qs-c.abrindo').forEach(b=>{if(!b.contains(e.target)&&b.nextElementSibling!==e.target)dtDone(b.nextElementSibling)})},true);
-document.addEventListener('click',e=>{const i=e.target;if(!(i instanceof HTMLInputElement)||!/^(date|month|time|datetime-local|week)$/.test(i.type)||i.disabled||i.readOnly||i.classList.contains('qs-dn'))return;if(typeof i.showPicker=='function'){try{i.showPicker()}catch(x){}}},true);
+/* calendário do app: usado quando o navegador recusa/não tem showPicker (ex.: a prévia dentro de quadro de outra origem, Safari antigo) */
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+let DTG=0;/* proteção: enquanto um calendário NATIVO está aberto, o clique que só fecha o calendário não aciona Salvar */
+const dtGuard=on=>{DTG=on?Date.now():0};
+window.dtCal=(inp,done)=>{let d=document.getElementById('dtp');if(!d){d=document.createElement('dialog');d.id='dtp';d.className='dtp';d.setAttribute('aria-label','Escolher data');d.addEventListener('click',e=>{if(e.target===d){e.stopPropagation();d.close()}});d.addEventListener('close',()=>{const f=d._done;d._done=null;if(f)f()});document.body.append(d)}
+ const p2=x=>String(x).padStart(2,'0'),iso=(y,m,dd)=>y+'-'+p2(m+1)+'-'+p2(dd),sel=inp.value||td();let y=+sel.slice(0,4),m=+sel.slice(5,7)-1;
+ const draw=foco=>{const f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),h=td();let g='';for(let k=0;k<f;k++)g+='<span></span>';for(let dd=1;dd<=n;dd++){const v=iso(y,m,dd);g+='<button type="button" data-d="'+v+'" aria-pressed="'+(v==sel)+'" class="'+(v==h?'hj':'')+'" aria-label="'+dd+' de '+MES[m]+' de '+y+(v==h?', hoje':'')+'">'+dd+'</button>'}
+  d.innerHTML='<div class="dtp-h"><button type="button" class="dtp-n" aria-label="Mês anterior">\u2039</button><b id="dtpT" aria-live="polite">'+MES[m][0].toUpperCase()+MES[m].slice(1)+' '+y+'</b><button type="button" class="dtp-n" aria-label="Próximo mês">\u203a</button></div><div class="dtp-w" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="dtp-g">'+g+'</div><div class="dtp-f"><button type="button" class="b g2" data-a="x">Cancelar</button><button type="button" class="b g2" data-a="h">Hoje</button></div>';
+  const nv=d.querySelectorAll('.dtp-n');nv[0].onclick=()=>{m--;if(m<0){m=11;y--}draw()};nv[1].onclick=()=>{m++;if(m>11){m=0;y++}draw()};
+  d.querySelector('[data-a=x]').onclick=()=>d.close();d.querySelector('[data-a=h]').onclick=()=>{y=+h.slice(0,4);m=+h.slice(5,7)-1;draw(h)};
+  d.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const v=b.dataset.d;d.close();inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))});
+  const fb=d.querySelector('[data-d="'+(foco||sel)+'"]')||d.querySelector('[data-d]');if(fb)setTimeout(()=>{try{fb.focus()}catch(e){}},0)};
+ d._done=done||null;draw();if(!d.open)d.showModal()};
+const pick=(inp,fallback)=>{if(typeof inp.showPicker=='function'){try{inp.showPicker();dtGuard(true);return 'nativo'}catch(e){}}if(fallback){fallback();return 'app'}return ''};
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+window.dtOpen=(i,b)=>{b.classList.add('abrindo');b.setAttribute('aria-expanded','true');try{dtVis(b)}catch(e){}pick(i,()=>dtCal(i,()=>dtDone(i)))};
+document.addEventListener('change',e=>{if(e.target instanceof HTMLInputElement&&/^(date|month|time|datetime-local)$/.test(e.target.type))setTimeout(()=>dtGuard(false),300)},true);
+document.addEventListener('keydown',e=>{if(e.key=='Escape')dtGuard(false)},true);
+document.addEventListener('click',e=>{if(!DTG)return;if(Date.now()-DTG>60000){dtGuard(false);return}const t=e.target.closest&&e.target.closest('#sv,.qs-save,button[type=submit]');if(t){e.preventDefault();e.stopImmediatePropagation();dtGuard(false);document.querySelectorAll('.qs-c.abrindo').forEach(x=>dtDone(x.nextElementSibling))}},true);
+document.addEventListener('click',e=>{const i=e.target;if(!(i instanceof HTMLInputElement)||!/^(date|month|time|datetime-local|week)$/.test(i.type)||i.disabled||i.readOnly||i.classList.contains('qs-dn'))return;pick(i,i.type=='date'&&!(iOS&&typeof i.showPicker!='function')?()=>{i.classList.add('dt-abre');dtCal(i,()=>i.classList.remove('dt-abre'))}:null)},true);
 /* folha rápida: ao abrir, o rodapé fixo não corta a linha "Quando" */
 const _dq=window.dsQuick;if(_dq)window.dsQuick=function(){const r=_dq.apply(this,arguments);try{const d=document.getElementById('qs'),b=d&&d.querySelector('.qs-date'),f=d&&d.querySelector('.qs-foot');if(b&&f){const row=b.closest('.qs-l').getBoundingClientRect(),ft=f.getBoundingClientRect().top;if(row.top<ft-.5&&row.bottom>ft+.5)d.scrollTop+=row.bottom-ft+8}}catch(e){}return r};
 /* Painel: negativo "Fora do resultado" com sinal de menos junto do valor */
