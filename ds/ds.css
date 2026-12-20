@@ -479,3 +479,24 @@ html[data-ds] body .cc-card .z0,html[data-ds] body .cc-card .z0 *{color:inherit!
 .ask{margin:6px 0 4px}.ask p{margin:10px 0;font-size:14px;line-height:1.45}.ask-b{border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.4}.ask-t{font-size:12px;font-weight:700;margin-bottom:2px}.ask-t.bad{color:var(--bad)}.ask-t.ok{color:var(--ok)}
 .cc-atr{margin:10px 0 0;border:1px solid color-mix(in srgb,var(--bad) 45%,var(--bd));border-radius:16px;padding:10px 12px;background:color-mix(in srgb,var(--bad) 7%,var(--pn))}
 .cc-ah{display:flex;justify-content:space-between;gap:8px;font-size:14px}.cc-ar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0 0;font-size:13px}.cc-ar+.cc-ar{border-top:1px solid var(--bd)}.cc-ar button{min-height:44px;flex:none}
+/* 7.4: datas — "Outra data" é botão; o campo nativo fica escondido sob ele e só cobre a pílula se o navegador não souber abrir o calendário */
+.qs-dw{position:relative;display:inline-flex;max-width:100%}
+.qs-dw .qs-dn{position:absolute;left:0;bottom:0;width:100%;height:1px;opacity:0;pointer-events:none;border:0;padding:0;margin:0;font-size:16px;background:transparent;color:transparent}
+.qs-dw.nat .qs-dn{top:0;height:100%;opacity:.011;pointer-events:auto;z-index:2;-webkit-appearance:none;appearance:none}
+.qs-c.qs-date{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.qs-c:active,.qs-c.abrindo{background:color-mix(in srgb,var(--tx) 16%,var(--pn2));box-shadow:inset 0 0 0 2px var(--tx)}
+.qs-c.on.abrindo{background:var(--tx)}
+.qs-c:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+input[type=date],input[type=month],input[type=time],input[type=datetime-local]{cursor:pointer;touch-action:manipulation}
+.dtp{border:0;border-radius:22px;padding:14px 14px calc(12px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px));background:var(--pn);color:var(--tx);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dtp::backdrop{background:rgba(5,20,24,.45)}
+.dtp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.dtp-h b{font-size:17px}
+.dtp-n{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;font-size:24px;cursor:pointer;background:var(--pn2)}
+.dtp-w,.dtp-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.dtp-w span{font-size:12px;font-weight:700;color:var(--mu);padding:4px 0}
+.dtp-g button{all:unset;box-sizing:border-box;min-height:44px;display:grid;place-items:center;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.dtp-g button:hover,.dtp-g button:focus-visible{background:var(--pn2);outline:2px solid var(--tx);outline-offset:-2px}
+.dtp-g button.hj{box-shadow:inset 0 0 0 2px var(--mu)}
+.dtp-g button[aria-pressed=true]{background:var(--tx);color:var(--pn)}
+.dtp-f{display:flex;justify-content:space-between;gap:8px;margin-top:10px}.dtp-f .b{min-height:44px;flex:1}
+input.dt-abre{outline:2px solid var(--tx);outline-offset:2px}

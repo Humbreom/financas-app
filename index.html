@@ -744,6 +744,27 @@ html[data-ds] body .cc-card .z0,html[data-ds] body .cc-card .z0 *{color:inherit!
 .ask{margin:6px 0 4px}.ask p{margin:10px 0;font-size:14px;line-height:1.45}.ask-b{border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.4}.ask-t{font-size:12px;font-weight:700;margin-bottom:2px}.ask-t.bad{color:var(--bad)}.ask-t.ok{color:var(--ok)}
 .cc-atr{margin:10px 0 0;border:1px solid color-mix(in srgb,var(--bad) 45%,var(--bd));border-radius:16px;padding:10px 12px;background:color-mix(in srgb,var(--bad) 7%,var(--pn))}
 .cc-ah{display:flex;justify-content:space-between;gap:8px;font-size:14px}.cc-ar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0 0;font-size:13px}.cc-ar+.cc-ar{border-top:1px solid var(--bd)}.cc-ar button{min-height:44px;flex:none}
+/* 7.4: datas — "Outra data" é botão; o campo nativo fica escondido sob ele e só cobre a pílula se o navegador não souber abrir o calendário */
+.qs-dw{position:relative;display:inline-flex;max-width:100%}
+.qs-dw .qs-dn{position:absolute;left:0;bottom:0;width:100%;height:1px;opacity:0;pointer-events:none;border:0;padding:0;margin:0;font-size:16px;background:transparent;color:transparent}
+.qs-dw.nat .qs-dn{top:0;height:100%;opacity:.011;pointer-events:auto;z-index:2;-webkit-appearance:none;appearance:none}
+.qs-c.qs-date{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.qs-c:active,.qs-c.abrindo{background:color-mix(in srgb,var(--tx) 16%,var(--pn2));box-shadow:inset 0 0 0 2px var(--tx)}
+.qs-c.on.abrindo{background:var(--tx)}
+.qs-c:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+input[type=date],input[type=month],input[type=time],input[type=datetime-local]{cursor:pointer;touch-action:manipulation}
+.dtp{border:0;border-radius:22px;padding:14px 14px calc(12px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px));background:var(--pn);color:var(--tx);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dtp::backdrop{background:rgba(5,20,24,.45)}
+.dtp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.dtp-h b{font-size:17px}
+.dtp-n{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;font-size:24px;cursor:pointer;background:var(--pn2)}
+.dtp-w,.dtp-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.dtp-w span{font-size:12px;font-weight:700;color:var(--mu);padding:4px 0}
+.dtp-g button{all:unset;box-sizing:border-box;min-height:44px;display:grid;place-items:center;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.dtp-g button:hover,.dtp-g button:focus-visible{background:var(--pn2);outline:2px solid var(--tx);outline-offset:-2px}
+.dtp-g button.hj{box-shadow:inset 0 0 0 2px var(--mu)}
+.dtp-g button[aria-pressed=true]{background:var(--tx);color:var(--pn)}
+.dtp-f{display:flex;justify-content:space-between;gap:8px;margin-top:10px}.dtp-f .b{min-height:44px;flex:1}
+input.dt-abre{outline:2px solid var(--tx);outline-offset:2px}
 </style>
 </head><body>
 <nav id="nav"></nav>
@@ -785,7 +806,7 @@ const ce=n=>{const c=S.cats.find(x=>x.n==n);return c&&c.em?c.em+' ':''},tyl=a=>{
 function chipField(x){if(x.v){const c=x.ch.find(z=>z[0]==x.v);if(c&&c[2]){$('dl').style.setProperty('--dc',c[2]);$('dl').style.setProperty('--dct',c[4]||'#fff')}}return'<label>'+x.l+'</label><div class="chips">'+x.ch.map(c=>'<button type="button" class="chip'+(c[0]==x.v?' on':'')+'" style="--c:'+(c[2]||'var(--ac)')+'" data-k="'+x.k+'" data-v="'+esc(c[0])+'" data-c="'+(c[2]||'')+'" data-t="'+(c[4]||'')+'" data-i="'+esc(c[3])+'" data-l="'+esc(c[1])+'" onclick="chipPick(this)"><i style="'+(c[2]?'background:'+c[2]+';color:'+(c[4]||'#fff'):'')+'">'+esc(c[3])+'</i>'+esc(c[1])+'</button>').join('')+'</div><input type="hidden" name="'+x.k+'" value="'+esc(x.v||'')+'">'}
 function chipPick(b){const d=b.dataset,F=$('fm').elements;b.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');F[d.k].value=d.v;if(d.c){$('dl').style.setProperty('--dc',d.c);$('dl').style.setProperty('--dct',d.t||'#fff')}if(d.k=='bank'&&F.n&&(!F.n.value||BANKS.some(x=>x[1]==F.n.value)))F.n.value=d.l;}
 function emFieldOld(x){return'<label>'+x.l+'<input name="'+x.k+'" value="'+esc(x.v||'')+'" maxlength="6" style="font-size:22px;width:90px" oninput="this.dataset.auto=0"></label><div class="chips">'+'🏠 🏢 🌳 🚗 🏍️ 💼 💰 💵 💳 🏦 📈 🪙 🛡️ 🐷 🎓 ✈️ 🛒 🍽️ 🎮 📱 💊 🐾 🎁 ⭐ ✨ ❤️ 🔧 ⚡ 🧾 📺'.split(' ').map(e=>'<button type="button" class="chip" style="padding:3px 8px;font-size:18px" onclick="const q=$(\'fm\').elements.'+x.k+';q.value=this.textContent;q.dataset.auto=0">'+e+'</button>').join('')+'</div>'}
-const VER='7.3 · 20/12';$('ver').textContent='v'+VER;
+const VER='7.4 · 20/12';$('ver').textContent='v'+VER;
 let LKD=(()=>{try{const m=+(localStorage.getItem('finLM')??15),a=+localStorage.getItem('finLA')||0;return m>0?Date.now()-a<m*60000:a>0}catch(e){return false}})(),LT;
 const hx=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 async function hpw(p,s){const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(p),'PBKDF2',false,['deriveBits']);return hx(await crypto.subtle.deriveBits({name:'PBKDF2',salt:e.encode(s),iterations:150000,hash:'SHA-256'},k,256))}
@@ -1737,7 +1758,7 @@ window.dsPat=()=>{if(V!='pat')return;const c=document.querySelector('#v>div>.c, 
 /* ===== Bloco 3: lançamento rápido em folha inferior ===== */
 window.QS={t:'out',v:'',cat:'',acc:'',card:'',pay:'',d:'',desc:'',who:'',spp:'',spc:50,rep:false,all:false,auto:false};
 const qd=()=>{const t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);return M==CUR?t:M+'-01'};
-window.dsQuick=(t,df)=>{const a0=(S.acc[0]||{}).id||'';Object.assign(QS,{t:t||'out',v:'',cat:'',acc:a0,card:'',pay:(t||'out')=='in'&&a0?'a:'+a0:'',d:qd(),desc:'',who:'',spp:'',spc:50,rep:false,all:false,auto:false},df||{});let d=document.getElementById('qs');if(!d){d=document.createElement('dialog');d.id='qs';d.className='qs';d.addEventListener('click',e=>{if(e.target==d)d.close()});document.body.append(d)}qsDraw();d.showModal();setTimeout(()=>{const i=document.getElementById('qsv');if(i)i.focus()},60)};
+window.dsQuick=(t,df)=>{const a0=(S.acc[0]||{}).id||'';Object.assign(QS,{t:t||'out',v:'',cat:'',acc:a0,card:'',pay:(t||'out')=='in'&&a0?'a:'+a0:'',d:qd(),desc:'',who:'',spp:'',spc:50,rep:false,all:false,auto:false},df||{});let d=document.getElementById('qs');if(!d){d=document.createElement('dialog');d.id='qs';d.className='qs';d.addEventListener('click',e=>{if(e.target==d)d.close()});document.body.append(d)}qsDraw();d.showModal();setTimeout(()=>{const i=document.getElementById('qsv');if(i)i.focus({preventScroll:true})/* 7.4: focar o valor não rola a folha (sem salto) */},60)};
 const pv=s=>{s=String(s||'').replace(/[^\d,.]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0};
 const fmtV=s=>{const d=String(s||'').replace(/\D/g,'').replace(/^0+/,'').slice(0,11);if(!d)return'';const n=+d/100;return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})};
 window.qsV=i=>{const f=fmtV(i.value);i.value=f;QS.v=f;try{i.setSelectionRange(f.length,f.length)}catch(e){}};
@@ -1754,7 +1775,7 @@ window.qsDraw=()=>{const d=document.getElementById('qs'),o=QS.t=='out',cats=cats
  +'<label class="qs-l">Descrição<input id="qsd" value="'+esc(QS.desc)+'" placeholder="'+(o?'Ex.: mercado, farmácia':'Ex.: salário, freela')+'" oninput="qsDesc(this)" autocomplete="off"></label>'
  +'<div class="qs-l"><span>Categoria <small class="qs-sug"'+(QS.auto&&QS.cat?'':' hidden')+'>sugerida pela descrição</small></span><div class="qs-g">'+shown.map(n=>sel('cat',n,n,'<i style="background:'+catCol(n)+'"></i>')).join('')+extra.map(n=>sel('cat',n,n,'<i style="background:'+catCol(n)+'"></i>',1)).join('')+(extra.length?'<button type="button" class="qs-c qs-all" onclick="QS.all=true;qsDraw()">Ver todas ('+cats.length+')</button>':'')+'</div></div>'
  +(o?'<div class="qs-l">Pagamento<div class="qs-r">'+sel('pay','','Ainda não paguei')+S.acc.map(a=>sel('pay','a:'+a.id,'Paguei com '+a.n)).join('')+(S.cards||[]).map(c=>sel('pay','c:'+c.id,'No '+c.n)).join('')+'</div></div>':'<div class="qs-l">Recebimento<div class="qs-r">'+S.acc.map(a=>sel('pay','a:'+a.id,'Já recebi em '+a.n)).join('')+sel('pay','','Ainda não recebi')+'</div></div>'+(QS.pay?'':'<div class="qs-l">Vai cair em<div class="qs-r">'+S.acc.map(a=>sel('acc',a.id,a.n)).join('')+'</div></div>'))
- +'<div class="qs-l">Quando<div class="qs-r">'+sel('d',qd(),'Hoje')+sel('d',y,'Ontem')+'<label class="qs-c qs-date'+(QS.d!=qd()&&QS.d!=y?' on':'')+'">'+(QS.d!=qd()&&QS.d!=y?QS.d.slice(8)+'/'+QS.d.slice(5,7):'Outra data')+'<input type="date" value="'+QS.d+'" onchange="QS.d=this.value;qsDraw()" aria-label="Escolher data"></label></div></div>'
+ +'<div class="qs-l">Quando<div class="qs-r">'+sel('d',qd(),'Hoje')+sel('d',y,'Ontem')+(()=>{const ou=QS.d!=qd()&&QS.d!=y,tx=ou?QS.d.slice(8)+'/'+QS.d.slice(5,7):'Outra data';return '<span class="qs-dw"><button type="button" class="qs-c qs-date'+(ou?' on':'')+'" aria-pressed="'+ou+'" aria-expanded="false" aria-label="'+(ou?'Data escolhida '+tx+'. Outra data, abrir calendário':'Outra data, abrir calendário')+'" onclick="dtOpen(this.nextElementSibling,this)">'+tx+'</button><input type="date" class="qs-dn" tabindex="-1" aria-label="Outra data" value="'+QS.d+'" onchange="dtPick(this)" onblur="dtDone(this)"></span>'})()+'</div></div>'
  +'<details class="qs-more"'+(QS.who||QS.spp||QS.rep?' open':'')+' ontoggle="if(this.open)setTimeout(()=>dsQsReveal(this),30)"><summary>Pessoa, divisão e repetição</summary>'
  +(o?'<label class="qs-l">Quem usou?<select onchange="QS.who=this.value"><option value="">Eu mesmo</option>'+(S.pp||[]).map(p=>'<option value="'+p.id+'"'+(QS.who==p.id?' selected':'')+'>'+esc(p.n)+'</option>').join('')+'</select></label>'
  +'<div class="qs-2"><label class="qs-l">Dividir com<select onchange="QS.spp=this.value;qsDraw()"><option value="">Ninguém</option>'+(S.pp||[]).map(p=>'<option value="'+p.id+'"'+(QS.spp==p.id?' selected':'')+'>'+esc(p.n)+'</option>').join('')+'</select></label>'+(QS.spp?'<label class="qs-l">Parte da pessoa (%)<input inputmode="numeric" value="'+QS.spc+'" oninput="QS.spc=+this.value||0"></label>':'')+'</div>':'')
@@ -1881,6 +1902,33 @@ const lkOn=()=>document.documentElement.hasAttribute('data-lk');const _q=window.
 /* Metas: a linha "Guardado R$ X de R$ Y" pode quebrar antes do "de" (o pós-processamento deixava tudo inquebrável e a regra antiga partia o "de" em "d/e") */
 const mtBr=()=>{if(V!='meta')return;document.querySelectorAll('#v .g>.c .mu').forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent,u=t.replace(/\u00a0de\u00a0/g,' de\u00a0').replace(/^(Guardado|Quitado)\u00a0/,'$1 ');if(u!==t)n.textContent=u}})};
 const _dp=window.dsPost;if(_dp)window.dsPost=function(){const r=_dp.apply(this,arguments);try{mtBr()}catch(e){}return r};
+
+/* 7.4: abrir o calendário de qualquer campo de data com toque em qualquer parte (não só no ícone) */
+const dtVis=b=>{const d=b.closest('dialog');if(!d)return;const f=d.querySelector('.qs-foot'),row=b.closest('.qs-l')||b,r=row.getBoundingClientRect(),dt=d.getBoundingClientRect();if(f){const ft=f.getBoundingClientRect().top;if(r.bottom>ft-4)d.scrollTop+=r.bottom-ft+8}const r2=row.getBoundingClientRect();if(r2.top<dt.top+4)d.scrollTop-=dt.top+8-r2.top};
+window.dtDone=i=>{const b=i&&i.previousElementSibling;if(b&&b.classList){b.classList.remove('abrindo');b.setAttribute('aria-expanded','false')}};
+window.dtPick=i=>{if(!i.value){i.value=QS.d;dtDone(i);return}QS.d=i.value;dtDone(i);qsDraw()};
+/* calendário do app: usado quando o navegador recusa/não tem showPicker (ex.: a prévia dentro de quadro de outra origem, Safari antigo) */
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+let DTG=0;/* proteção: enquanto um calendário NATIVO está aberto, o clique que só fecha o calendário não aciona Salvar */
+const dtGuard=on=>{DTG=on?Date.now():0};
+window.dtCal=(inp,done)=>{let d=document.getElementById('dtp');if(!d){d=document.createElement('dialog');d.id='dtp';d.className='dtp';d.setAttribute('aria-label','Escolher data');d.addEventListener('click',e=>{if(e.target===d){e.stopPropagation();d.close()}});d.addEventListener('close',()=>{const f=d._done;d._done=null;if(f)f()});document.body.append(d)}
+ const p2=x=>String(x).padStart(2,'0'),iso=(y,m,dd)=>y+'-'+p2(m+1)+'-'+p2(dd),sel=inp.value||td();let y=+sel.slice(0,4),m=+sel.slice(5,7)-1;
+ const draw=foco=>{const f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),h=td();let g='';for(let k=0;k<f;k++)g+='<span></span>';for(let dd=1;dd<=n;dd++){const v=iso(y,m,dd);g+='<button type="button" data-d="'+v+'" aria-pressed="'+(v==sel)+'" class="'+(v==h?'hj':'')+'" aria-label="'+dd+' de '+MES[m]+' de '+y+(v==h?', hoje':'')+'">'+dd+'</button>'}
+  d.innerHTML='<div class="dtp-h"><button type="button" class="dtp-n" aria-label="Mês anterior">\u2039</button><b id="dtpT" aria-live="polite">'+MES[m][0].toUpperCase()+MES[m].slice(1)+' '+y+'</b><button type="button" class="dtp-n" aria-label="Próximo mês">\u203a</button></div><div class="dtp-w" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="dtp-g">'+g+'</div><div class="dtp-f"><button type="button" class="b g2" data-a="x">Cancelar</button><button type="button" class="b g2" data-a="h">Hoje</button></div>';
+  const nv=d.querySelectorAll('.dtp-n');nv[0].onclick=()=>{m--;if(m<0){m=11;y--}draw()};nv[1].onclick=()=>{m++;if(m>11){m=0;y++}draw()};
+  d.querySelector('[data-a=x]').onclick=()=>d.close();d.querySelector('[data-a=h]').onclick=()=>{y=+h.slice(0,4);m=+h.slice(5,7)-1;draw(h)};
+  d.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const v=b.dataset.d;d.close();inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))});
+  const fb=d.querySelector('[data-d="'+(foco||sel)+'"]')||d.querySelector('[data-d]');if(fb)setTimeout(()=>{try{fb.focus()}catch(e){}},0)};
+ d._done=done||null;draw();if(!d.open)d.showModal()};
+const pick=(inp,fallback)=>{if(typeof inp.showPicker=='function'){try{inp.showPicker();dtGuard(true);return 'nativo'}catch(e){}}if(fallback){fallback();return 'app'}return ''};
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+window.dtOpen=(i,b)=>{b.classList.add('abrindo');b.setAttribute('aria-expanded','true');try{dtVis(b)}catch(e){}pick(i,()=>dtCal(i,()=>dtDone(i)))};
+document.addEventListener('change',e=>{if(e.target instanceof HTMLInputElement&&/^(date|month|time|datetime-local)$/.test(e.target.type))setTimeout(()=>dtGuard(false),300)},true);
+document.addEventListener('keydown',e=>{if(e.key=='Escape')dtGuard(false)},true);
+document.addEventListener('click',e=>{if(!DTG)return;if(Date.now()-DTG>60000){dtGuard(false);return}const t=e.target.closest&&e.target.closest('#sv,.qs-save,button[type=submit]');if(t){e.preventDefault();e.stopImmediatePropagation();dtGuard(false);document.querySelectorAll('.qs-c.abrindo').forEach(x=>dtDone(x.nextElementSibling))}},true);
+document.addEventListener('click',e=>{const i=e.target;if(!(i instanceof HTMLInputElement)||!/^(date|month|time|datetime-local|week)$/.test(i.type)||i.disabled||i.readOnly||i.classList.contains('qs-dn'))return;pick(i,i.type=='date'&&!(iOS&&typeof i.showPicker!='function')?()=>{i.classList.add('dt-abre');dtCal(i,()=>i.classList.remove('dt-abre'))}:null)},true);
+/* folha rápida: ao abrir, o rodapé fixo não corta a linha "Quando" */
+const _dq=window.dsQuick;if(_dq)window.dsQuick=function(){const r=_dq.apply(this,arguments);try{const d=document.getElementById('qs'),b=d&&d.querySelector('.qs-date'),f=d&&d.querySelector('.qs-foot');if(b&&f){const row=b.closest('.qs-l').getBoundingClientRect(),ft=f.getBoundingClientRect().top;if(row.top<ft-.5&&row.bottom>ft+.5)d.scrollTop+=row.bottom-ft+8}}catch(e){}return r};
 /* Painel: negativo "Fora do resultado" com sinal de menos junto do valor */
 foraTxt=function(f){const e=Object.entries(f.fora||{}).filter(x=>Math.abs(x[1])>.004);return e.length?'<div class="mu" style="font-size:12px;margin-top:6px">Fora do resultado: '+e.map(x=>NATN[x[0]]+' <span class="fora-v">'+(x[1]<0?'\u2212\u00a0':'')+R(Math.abs(x[1]))+'</span>').join(' \u00b7 ')+'</div>':''};
 /* status da sincronização: alcançável por teclado e leitor de tela */
