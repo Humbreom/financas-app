@@ -1,8 +1,9 @@
 // Gera ds/previa-b6.html: o app desta branch com dados fictícios só em memória, GitHub SIMULADO em memória e sem rede.
 // Começa na tela de senha (usuário demo, senha demo1234) para conferir acesso, Sair e sincronização sem tocar em dados reais.
 const fs=require('fs'),path=require('path'),R=p=>path.join(__dirname,'..',p);
-let html=fs.readFileSync(R('index.html'),'utf8');const fix=fs.readFileSync(R('tests/fixture-b5.json'),'utf8').replace(/\s+/g,' ');
-const head=`<script>/* PRÉVIA 7.3: armazenamento só em memória, dados fictícios, GitHub simulado, nenhuma rede */
+let html=fs.readFileSync(R('index.html'),'utf8');const fix=fs.readFileSync(R('tests/fixture-previa.json'),'utf8').replace(/\s+/g,' ');
+const head=`<script>/* PRÉVIA 7.3: data fixa em 17/12/2026 12:00 (a mesma dos exemplos do relatório), armazenamento só em memória, dados fictícios, GitHub simulado, nenhuma rede */
+(()=>{const D0=Date,off=new D0('2026-12-17T12:00:00-03:00').getTime()-D0.now();class FD extends D0{constructor(...a){if(a.length)super(...a);else super(D0.now()+off)}static now(){return D0.now()+off}}FD.UTC=D0.UTC;FD.parse=D0.parse;window.Date=FD})();
 (()=>{const m=new Map([['fin',${JSON.stringify(fix)}],['finVer','999']]);const st={getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>{m.set(k,String(v))},removeItem:k=>{m.delete(k)},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}};
 try{Object.defineProperty(window,'localStorage',{value:st,configurable:true})}catch(e){}try{Object.defineProperty(window,'sessionStorage',{value:st,configurable:true})}catch(e){}
 const G={file:null,sha:null,n:0};const J=(s,o)=>new Response(JSON.stringify(o),{status:s,headers:{'Content-Type':'application/json'}});const b64=s=>btoa(unescape(encodeURIComponent(s))),d64=s=>decodeURIComponent(escape(atob(s)));
@@ -11,7 +12,7 @@ window.fetch=(u,o={})=>{u=String((u&&u.url)||u);if(!/^https:\\/\\/api\\.github\\
   if((o.method||'GET')=='GET')return G.file==null?J(404,{}):J(200,{sha:G.sha,encoding:'base64',content:b64(G.file)});const j=JSON.parse(o.body);if(G.sha&&j.sha!==G.sha)return J(409,{});G.file=d64(j.content);G.sha='s'+(++G.n);return J(200,{content:{sha:G.sha}})})};
 try{if(navigator.serviceWorker)Object.defineProperty(navigator,'serviceWorker',{value:undefined,configurable:true})}catch(e){}})();</script>`;
 const boot=`<script>(async()=>{S.td=1;S.tut=1;S.lock={u:'demo',s:'sal-previa',h:await hpw('demo1234','sal-previa')};save();LKD=false;LKM='';
-const dica=()=>{const c=document.querySelector('#lk>.c');if(c&&!c.querySelector('.pv-dica'))c.insertAdjacentHTML('beforeend','<p class="mu pv-dica" style="font-size:12px;margin-top:10px">Prévia com dados fictícios. Usuário <b>demo</b>, senha <b>demo1234</b>. GitHub simulado: qualquer usuário e repositório; token com a palavra <b>erro</b> simula token inválido; repositório <b>publico</b> é recusado.</p>')};
+const dica=()=>{const c=document.querySelector('#lk>.c');if(c&&!c.querySelector('.pv-dica'))c.insertAdjacentHTML('beforeend','<p class="mu pv-dica" style="font-size:12px;margin-top:10px">Prévia com dados fictícios e data fixa em 17/12/2026. Usuário <b>demo</b>, senha <b>demo1234</b>. GitHub simulado: qualquer usuário e repositório; token com a palavra <b>erro</b> simula token inválido; repositório <b>publico</b> é recusado.</p>')};
 const lc=lockCheck;lockCheck=function(){const r=lc.apply(this,arguments);dica();return r};render();lockCheck()})();</script>`;
 html=html.replace('<head>','<head>'+head).replace(/<\/body>(?![\s\S]*<\/body>)/,boot+'</body>').replace(/<title>[^<]*<\/title>/,'<title>Prévia 7.3 do Controle Financeiro</title><meta name="claude:search" content="Prévia de um app de controle financeiro pessoal: tela de senha, sair, indicador de sincronização com GitHub simulado, painel, despesas, cartões, metas e pessoas. Usa somente dados fictícios em memória, sem rede. Parecido com um app de banco ou fintech no celular.">');
 fs.writeFileSync(path.join(__dirname,'previa-b6.html'),html);console.log('ok',html.length);
