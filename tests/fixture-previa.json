@@ -1,0 +1,404 @@
+{
+ "ts": 1,
+ "v": 2,
+ "td": 1,
+ "tut": 1,
+ "acc": [
+  {
+   "id": "a1",
+   "n": "Conta Alfa",
+   "b": 5000
+  },
+  {
+   "id": "a2",
+   "n": "Conta Beta",
+   "b": 1200
+  },
+  {
+   "id": "a3",
+   "n": "Conta Gama",
+   "b": 300
+  },
+  {
+   "id": "a4",
+   "n": "Carteira",
+   "b": 80
+  }
+ ],
+ "cards": [
+  {
+   "id": "c1",
+   "n": "Cartão Teste",
+   "close": 5,
+   "due": 12,
+   "lim": 5000,
+   "acc": "a1"
+  },
+  {
+   "id": "c2",
+   "n": "Cartão Vira",
+   "close": 25,
+   "due": 5,
+   "lim": 3000,
+   "acc": "a2"
+  }
+ ],
+ "cats": [
+  {
+   "n": "Contas Fixas",
+   "lim": 0,
+   "col": "#9b6dff"
+  },
+  {
+   "n": "Mercado",
+   "lim": 0,
+   "col": "#d6f542"
+  },
+  {
+   "n": "Lazer",
+   "lim": 0,
+   "col": "#ff6bd6"
+  },
+  {
+   "n": "Assinaturas",
+   "lim": 0,
+   "col": "#5c6bc0"
+  },
+  {
+   "n": "Casa",
+   "lim": 0,
+   "col": "#26c6da"
+  },
+  {
+   "n": "Salário",
+   "lim": 0,
+   "col": "#2fcf8a"
+  },
+  {
+   "n": "Investimentos",
+   "lim": 0,
+   "col": "#4fc3f7"
+  },
+  {
+   "n": "Resgate",
+   "lim": 0,
+   "col": "#4fc3f7"
+  },
+  {
+   "n": "Ajuste",
+   "lim": 0,
+   "col": "#90a4ae"
+  },
+  {
+   "n": "Outros",
+   "lim": 0,
+   "col": "#90a4ae"
+  }
+ ],
+ "tx": [
+  {
+   "id": "t1",
+   "desc": "Salário fictício",
+   "val": 6000,
+   "type": "in",
+   "d": "2026-12-05",
+   "cat": "Salário",
+   "acc": "a1",
+   "paid": true
+  },
+  {
+   "id": "t2",
+   "desc": "Resgate de investimento",
+   "val": 1000,
+   "type": "in",
+   "d": "2026-12-06",
+   "cat": "Resgate",
+   "acc": "a1",
+   "paid": true
+  },
+  {
+   "id": "t3",
+   "desc": "Ajuste de saldo",
+   "val": 50,
+   "type": "in",
+   "d": "2026-12-06",
+   "cat": "Ajuste",
+   "acc": "a2",
+   "paid": true
+  },
+  {
+   "id": "t4",
+   "desc": "Mercado do mês",
+   "val": 400,
+   "type": "out",
+   "d": "2026-12-04",
+   "cat": "Mercado",
+   "acc": "a1",
+   "paid": true
+  },
+  {
+   "id": "t5",
+   "desc": "Compra cartão antes do fechamento",
+   "val": 300,
+   "type": "out",
+   "d": "2026-12-03",
+   "cat": "Mercado",
+   "card": "c1",
+   "paid": false
+  },
+  {
+   "id": "t6",
+   "desc": "Compra cartão depois do fechamento",
+   "val": 200,
+   "type": "out",
+   "d": "2026-12-08",
+   "cat": "Lazer",
+   "card": "c1",
+   "paid": false
+  },
+  {
+   "id": "t7",
+   "desc": "Aporte reserva",
+   "val": 500,
+   "type": "out",
+   "d": "2026-12-07",
+   "cat": "Investimentos",
+   "acc": "a1",
+   "paid": true,
+   "pg": 500
+  },
+  {
+   "id": "t8",
+   "desc": "Ajuste de saldo",
+   "val": 30,
+   "type": "out",
+   "d": "2026-12-09",
+   "cat": "Ajuste",
+   "acc": "a2",
+   "paid": true
+  },
+  {
+   "id": "t9",
+   "desc": "Jantar dividido",
+   "val": 120,
+   "type": "out",
+   "d": "2026-11-20",
+   "cat": "Lazer",
+   "card": "c1",
+   "paid": false,
+   "sp": [
+    {
+     "p": "p1",
+     "pc": 50
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "desc": "Conta de luz",
+   "val": 180.33,
+   "type": "out",
+   "d": "2026-12-15",
+   "cat": "Casa",
+   "acc": "a1",
+   "paid": true,
+   "pg": 180.3
+  },
+  {
+   "id": "v1",
+   "desc": "Compra 20/11",
+   "val": 150,
+   "type": "out",
+   "d": "2026-11-20",
+   "cat": "Mercado",
+   "card": "c2",
+   "paid": false
+  },
+  {
+   "id": "v2",
+   "desc": "Compra 28/11",
+   "val": 90,
+   "type": "out",
+   "d": "2026-11-28",
+   "cat": "Mercado",
+   "card": "c2",
+   "paid": false
+  },
+  {
+   "id": "v3",
+   "desc": "Compra 10/12",
+   "val": 60,
+   "type": "out",
+   "d": "2026-12-10",
+   "cat": "Lazer",
+   "card": "c2",
+   "paid": false
+  },
+  {
+   "id": "s1",
+   "desc": "Feira",
+   "val": 300,
+   "type": "out",
+   "d": "2026-09-14",
+   "cat": "Mercado",
+   "acc": "a1",
+   "paid": true
+  },
+  {
+   "id": "s2",
+   "desc": "Show",
+   "val": 600,
+   "type": "out",
+   "d": "2026-10-03",
+   "cat": "Lazer",
+   "acc": "a1",
+   "paid": true
+  },
+  {
+   "id": "s3",
+   "desc": "Ajuste de saldo",
+   "val": 50,
+   "type": "out",
+   "d": "2026-11-02",
+   "cat": "Ajuste",
+   "acc": "a2",
+   "paid": true
+  },
+  {
+   "id": "s4",
+   "desc": "Aporte Tesouro",
+   "val": 1000,
+   "type": "out",
+   "d": "2026-11-05",
+   "cat": "Investimentos",
+   "acc": "a1",
+   "paid": true
+  },
+  {
+   "id": "s5",
+   "desc": "Transferência p/ Beta",
+   "val": 200,
+   "type": "out",
+   "d": "2026-11-06",
+   "cat": "Transferência",
+   "acc": "a1",
+   "paid": true
+  }
+ ],
+ "rec": [
+  {
+   "id": "r1",
+   "d": "Aluguel fictício",
+   "v": 1500,
+   "t": "out",
+   "cat": "Contas Fixas",
+   "acc": "a1",
+   "start": "2026-06",
+   "end": "",
+   "day": 10,
+   "rule": "d"
+  },
+  {
+   "id": "r2",
+   "d": "Internet",
+   "v": 0,
+   "t": "out",
+   "cat": "Contas Fixas",
+   "acc": "a2",
+   "start": "2026-06",
+   "end": "",
+   "day": 20,
+   "rule": "d"
+  },
+  {
+   "id": "r3",
+   "d": "Streaming",
+   "v": 40,
+   "t": "out",
+   "cat": "Assinaturas",
+   "card": "c1",
+   "start": "2026-06",
+   "end": "",
+   "day": 7,
+   "rule": "d"
+  }
+ ],
+ "inst": [
+  {
+   "id": "i1",
+   "d": "TV parcelada",
+   "n": 6,
+   "start": "2026-10",
+   "base": 200,
+   "tot": 1200,
+   "cat": "Casa",
+   "card": "c1",
+   "day": 8,
+   "rule": "d"
+  }
+ ],
+ "pp": [
+  {
+   "id": "p1",
+   "n": "Pessoa Fictícia",
+   "tel": "11900000000"
+  }
+ ],
+ "dv": [
+  {
+   "id": "d1",
+   "k": "p",
+   "pid": "p1",
+   "d": "Empréstimo antigo",
+   "tot": 600,
+   "np": 3,
+   "dt": "2026-10-10",
+   "pl": [
+    {
+     "v": 200,
+     "d": "2026-10-10"
+    }
+   ]
+  }
+ ],
+ "goals": [
+  {
+   "id": "g1",
+   "n": "Reserva",
+   "tgt": 10000,
+   "sv": 2000
+  }
+ ],
+ "ast": [
+  {
+   "id": "b1",
+   "n": "Carro fictício",
+   "v": 30000
+  }
+ ],
+ "fp": [
+  {
+   "id": "f1",
+   "cid": "c1",
+   "m": "2026-12",
+   "v": 150,
+   "d": "2026-12-10",
+   "a": "a1",
+   "at": 1
+  },
+  {
+   "id": "f2",
+   "cid": "c1",
+   "m": "2026-12",
+   "v": 50,
+   "d": "2026-12-10",
+   "a": "a1",
+   "at": 2,
+   "it": "t52026-12"
+  }
+ ],
+ "mv": [],
+ "paid": {},
+ "ov": {},
+ "pl": {}
+}
