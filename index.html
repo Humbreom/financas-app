@@ -833,7 +833,7 @@ input.dt-abre{outline:2px solid var(--tx);outline-offset:2px}
 }
 
 /* confirmação "Registrado" */
-.mv-ok{position:fixed;left:50%;top:38%;z-index:1200;pointer-events:auto;cursor:default;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;translate:-50% -50%;display:grid;justify-items:center;gap:6px;min-width:200px;padding:18px 22px 16px;border-radius:24px;background:var(--hero,#0B2A31);color:var(--hero-tx,#F6F2EA);box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.08);font-variant-numeric:tabular-nums;text-align:center}
+.mv-ok{position:fixed;left:50%;top:38%;z-index:1200;pointer-events:none;cursor:default;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;translate:-50% -50%;display:grid;justify-items:center;gap:6px;min-width:200px;padding:18px 22px 16px;border-radius:24px;background:var(--hero,#0B2A31);color:var(--hero-tx,#F6F2EA);box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.08);font-variant-numeric:tabular-nums;text-align:center}
 .mv-ok .mv-pc{position:relative;width:92px;height:104px;display:grid;place-items:center}
 .mv-ok .mv-pc img,.mv-ok .mv-pc svg.mv-piece{width:84px;height:96px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .mv-ok .mv-aura{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,var(--mva,rgba(233,185,73,.55)) 0,transparent 62%)}
@@ -948,7 +948,7 @@ input.dt-abre{outline:2px solid var(--tx);outline-offset:2px}
 /* 7.5: tocar no cartão só fecha o cartão; ele some na hora mas continua segurando o toque até o fim (nada atrás é ativado) */
 .mv-ok.mv-gone{opacity:0!important;animation:none!important;transition:none!important}
 .mv-ok.mv-gone *{animation:none!important}
-.mv-ok::before{content:'';position:absolute;inset:-12px;border-radius:0}/* área de toque retangular e um pouco maior: canto arredondado também é do cartão */
+.mv-hit{position:fixed;z-index:1199;pointer-events:auto;background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 </style>
 </head><body>
 <nav id="nav"></nav>
@@ -2279,11 +2279,12 @@ const pieceFor=t=>{const c=cfg();if(c.img=='check')return '';if(c.img=='minha'){
 
 /* ---------- confirmação "Registrado" ---------- */
 const OK_MS=2000;let okEl=null,okT=[];
-const okBye=fast=>{const el=okEl;if(!el)return;okEl=null;okT.forEach(clearTimeout);okT=[];D.removeEventListener('pointerdown',okTap,true);D.removeEventListener('keydown',okTap,true);if(fast){el.remove();return}el.classList.add('mv-bye');setTimeout(()=>el.remove(),190)};
+const okBye=fast=>{const el=okEl;if(!el)return;const hit=el._hit;okEl=null;okT.forEach(clearTimeout);okT=[];D.removeEventListener('pointerdown',okTap,true);D.removeEventListener('keydown',okTap,true);if(fast){el.remove();if(hit)hit.remove();return}el.classList.add('mv-bye');setTimeout(()=>{el.remove();if(hit)hit.remove()},190)};
 /* Toque fora do cartão: fecha e o toque segue para onde foi (não bloqueia Desfazer nem o próximo lançamento).
    Toque no cartão: fecha e o toque morre ali. O cartão fica invisível no lugar até o clique sintetizado chegar nele mesmo. */
-const okTap=e=>{const el=okEl;if(el&&e&&e.type=='pointerdown'&&e.target&&el.contains(e.target)){e.preventDefault();e.stopPropagation();okEl=null;okT.forEach(clearTimeout);okT=[];D.removeEventListener('pointerdown',okTap,true);D.removeEventListener('keydown',okTap,true);el.classList.add('mv-gone');el.setAttribute('aria-hidden','true');
- const eat=ev=>{if(el.contains(ev.target)||ev.target===el){ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();if(ev.type=='click')setTimeout(kill,0);else if(ev.type=='pointerup'||ev.type=='touchend')setTimeout(kill,80)}};const kill=()=>{['click','pointerup','mouseup','touchend','dblclick','contextmenu'].forEach(t=>D.removeEventListener(t,eat,true));el.remove()};
+const own=(el,t)=>!!t&&(el.contains(t)||(el._hit&&(t===el._hit||el._hit.contains(t))));
+const okTap=e=>{const el=okEl;if(el&&e&&e.type=='pointerdown'&&own(el,e.target)){e.preventDefault();e.stopPropagation();okEl=null;okT.forEach(clearTimeout);okT=[];D.removeEventListener('pointerdown',okTap,true);D.removeEventListener('keydown',okTap,true);el.classList.add('mv-gone');el.setAttribute('aria-hidden','true');
+ const eat=ev=>{if(own(el,ev.target)){ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();if(ev.type=='click')setTimeout(kill,0);else if(ev.type=='pointerup'||ev.type=='touchend')setTimeout(kill,80)}};const kill=()=>{['click','pointerup','mouseup','touchend','dblclick','contextmenu'].forEach(t=>D.removeEventListener(t,eat,true));el.remove();if(el._hit)el._hit.remove()};
  ['click','pointerup','mouseup','touchend','dblclick','contextmenu'].forEach(t=>D.addEventListener(t,eat,true));setTimeout(kill,800);return}
  okBye(true)};
 const celebrate=({t,v,cat,desc})=>{okBye(true);const pc=pieceFor(t),rm=RM(),gold=t=='in';
@@ -2293,7 +2294,9 @@ const celebrate=({t,v,cat,desc})=>{okBye(true);const pc=pieceFor(t),rm=RM(),gold
  el.innerHTML=(pc?'<div class="mv-pc"><span class="mv-aura"></span>'+parts+pc+'</div><div class="mv-rg">'+CK.replace('mv-ck','mv-ck mv-sm')+'Registrado</div>':'<div class="mv-pc" style="height:auto;width:auto">'+CK+'</div><div class="mv-rg">Registrado</div>')
   +'<div class="mv-v '+(gold?'in':'out')+'">'+(gold?'+':'−')+'R$ '+fmtMoney(Math.round(v*100))+'</div>'+(cat||desc?'<div class="mv-k"><i style="background:'+(typeof catCol=='function'&&cat?catCol(cat):'var(--hero-mu)')+'"></i>'+esc(cat||desc)+'</div>':'');
  D.body.append(el);okEl=el;
- setTimeout(()=>{if(okEl===el){D.addEventListener('pointerdown',okTap,true);D.addEventListener('keydown',okTap,true)}},0);
+ /* 7.5: área de toque fixa, sem animação, no tamanho FINAL do cartão + 14px de cada lado (cobre cantos arredondados e o início da mola, quando o cartão ainda está menor) */
+ {const w=el.offsetWidth,h=el.offsetHeight,cx=innerWidth/2,cy=innerHeight*.38,m=14,hit=D.createElement('div');hit.className='mv-hit';hit.setAttribute('aria-hidden','true');hit.style.cssText='left:'+(cx-w/2-m)+'px;top:'+(cy-h/2-m)+'px;width:'+(w+2*m)+'px;height:'+(h+2*m)+'px';D.body.append(hit);el._hit=hit}
+ D.addEventListener('pointerdown',okTap,true);D.addEventListener('keydown',okTap,true);/* desde o 1º instante */
  okT.push(setTimeout(()=>okBye(false),OK_MS-(rm?150:180)));return el};/* fica 2 s no total (saída incluída); toque ou tecla fecha na hora */
 
 /* ---------- lançamento rápido ---------- */
@@ -2326,11 +2329,21 @@ if(typeof window.qsSave=='function'){const s0=window.qsSave;window.qsSave=functi
 /* formulário completo: Nova despesa / Nova entrada também confirmam */
 /* 7.5: formulário completo (Novo lançamento / + Despesa / + Entrada) mostra o mesmo aviso com Desfazer da folha rápida, 10 s.
    Desfazer volta exatamente o estado de antes de salvar (inclusive o pagamento feito junto), igual ao da folha. */
-const fullUndo=(snap,n)=>{const ts=S.ts,tt=$('ts');if(!tt)return;const o=n.t=='out',t=(S.tx||[]).find(x=>x.desc==n.desc&&+x.val==+n.v&&x.type==n.t&&!snap.includes('"id":"'+x.id+'"'))||{};
- window._fuU=()=>{if(S.ts!==ts){toast('Houve outra alteração depois; use Desfazer do menu.');return}const ob=JSON.parse(snap);ob.lock=S.lock;S=ob;mig();save();render();toast('Lançamento desfeito.')};
- const how=t.paid&&t.acc?(o?' e paga com ':' e recebida em ')+esc(accName(t.acc)):o?(t.card?' no cartão':' como pendente'):(t.paid?'':' a receber');
- tt.innerHTML=(o?'Despesa':'Entrada')+' salva'+how+': '+esc(n.desc||n.cat||'')+' '+R(n.v)+' <button class="b" style="min-height:44px" onclick="_fuU()">Desfazer</button>';tt.hidden=false;clearTimeout(window._tt);window._tt=setTimeout(()=>tt.hidden=true,10000)};
-const f1=form;form=function(t,f,ok){if(/^Nova (despesa|entrada)$/.test(t)&&typeof ok=='function'){const o0=ok;ok=function(){const b0=itemsNow(),snap=JSON.stringify(S);const r=o0.apply(this,arguments);try{const n=newItem(b0);if(n)setTimeout(()=>{if(!$('dl').open){try{fullUndo(snap,n)}catch(e){}celebrate(n)}},0)}catch(e){}return r}}const res=f1.call(this,t,f,ok);try{if(/^Nova (despesa|entrada)$/.test(t)&&matchMedia('(min-width:700px) and (pointer:fine)').matches)setTimeout(()=>{const F=$('fm'),v=F&&F.elements.val;if(v&&$('dl').open&&D.activeElement!==v)v.focus({preventScroll:true})},60)}catch(e){}return res};/* 7.5: no computador, Novo lançamento já abre com o cursor no valor */
+/* 7.5 (rev.): o pagamento/recebimento marcado no formulário completo é gravado alguns ms DEPOIS do salvar (A.baixa em seguida).
+   Por isso: o texto vem do que foi escolhido no formulário (estado real), e o Desfazer só "fecha" a referência depois que o
+   pagamento terminou e o estado parou de mudar. Tocar em Desfazer antes disso espera terminar e então desfaz tudo junto. */
+const fullUndo=(snap,n,fv)=>{const tt=$('ts');if(!tt)return;const o=n.t=='out',acc=fv.pac||'',card=o&&fv.card||'',rep=fv.rep=='s';
+ const how=acc?(o?' e paga com ':' e recebida em ')+esc(((S.acc||[]).find(a=>a.id==acc)||{n:acc}).n):o?(card?' no cartão':' como pendente'):' a receber';
+ const html=(o?'Despesa':'Entrada')+(rep?' recorrente':'')+' salva'+how+': '+esc(n.desc||n.cat||'')+' '+R(n.v)+' <button class="b" style="min-height:44px" onclick="_fuU()">Desfazer</button>';
+ let ts=null,ready=false,pend=false,last=S.ts,same=0,tries=0;
+ const doUndo=()=>{if(S.ts!==ts){toast('Houve outra alteração depois; use Desfazer do menu.');return}const ob=JSON.parse(snap);ob.lock=S.lock;S=ob;mig();save();render();toast('Lançamento desfeito.')};
+ window._fuU=()=>{if(ready)doUndo();else pend=true};
+ const show=()=>{tt.innerHTML=html;tt.hidden=false};show();clearTimeout(window._tt);const t0=Date.now();window._tt=setTimeout(()=>tt.hidden=true,10000);
+ const paidNow=()=>{if(!acc)return true;const x=(S.tx||[]).find(x=>x.desc==n.desc&&+x.val==+n.v&&x.type==n.t&&!snap.includes('"id":"'+x.id+'"'));return !x||rep||!!x.paid};
+ const poll=()=>{tries++;if(S.ts===last)same++;else{same=0;last=S.ts}
+  if((paidNow()&&same>=3)||tries>100){ts=S.ts;ready=true;if(!tt.querySelector('button[onclick="_fuU()"]')&&Date.now()-t0<10000){show()}/* o aviso do pagamento não apaga o do lançamento */if(pend){pend=false;doUndo()}return}setTimeout(poll,25)};
+ setTimeout(poll,25)};
+const f1=form;form=function(t,f,ok){if(/^Nova (despesa|entrada)$/.test(t)&&typeof ok=='function'){const o0=ok;ok=function(){const b0=itemsNow(),snap=JSON.stringify(S),F=$('fm'),fv={};try{['pac','card','rep'].forEach(k=>{const e=F&&F.elements[k];if(e)fv[k]=e.value})}catch(e){}const r=o0.apply(this,arguments);try{const n=newItem(b0);if(n){let k=0;const go=()=>{if($('dl').open&&k++<60)return setTimeout(go,25);/* pagamento junto abre e fecha o diálogo de baixa logo em seguida */if(!$('dl').open){try{fullUndo(snap,n,fv)}catch(e){}celebrate(n)}};setTimeout(go,0)}}catch(e){}return r}}const res=f1.call(this,t,f,ok);try{if(/^Nova (despesa|entrada)$/.test(t)&&matchMedia('(min-width:700px) and (pointer:fine)').matches)setTimeout(()=>{const F=$('fm'),v=F&&F.elements.val;if(v&&$('dl').open&&D.activeElement!==v)v.focus({preventScroll:true})},60)}catch(e){}return res};/* 7.5: no computador, Novo lançamento já abre com o cursor no valor */
 
 /* ---------- folha: arrastar para baixo fecha quando é seguro; com dados, pergunta ---------- */
 const confirmBar=d=>{if(d.querySelector('.mv-cf'))return;const h=d.querySelector('.qs-head');if(!h)return;h.insertAdjacentHTML('afterend','<div class="mv-cf" role="alertdialog" aria-label="Descartar lançamento"><span>Descartar este lançamento? O que você preencheu se perde.</span><button type="button" class="mv-keep">Continuar</button><button type="button" class="mv-drop">Descartar</button></div>');const b=d.querySelector('.mv-cf');b.querySelector('.mv-keep').onclick=()=>b.remove();b.querySelector('.mv-drop').onclick=()=>{b.remove();d.close()};shake(b);b.querySelector('.mv-keep').focus({preventScroll:true});d.scrollTop=0};
@@ -2371,6 +2384,8 @@ const setHtml=()=>{const c=cfg(),th=u=>u?'<img alt="" src="'+u.replace(/"/g,'')+
  +'<label class="mv-kbt"><input type="checkbox"'+(c.kb?' checked':'')+' onchange="mvSet(\'kb\',this.checked)"> Teclado numérico do app no lançamento rápido (prévia)</label></div>'};
 if(typeof A!='undefined'&&typeof A.look=='function'){const l0=A.look;A.look=A.theme=function(){const r=l0.apply(this,arguments);try{const fm=$('fm'),ft=fm&&fm.querySelector('.ds-apf');if(ft&&!fm.querySelector('.mv-set'))ft.insertAdjacentHTML('beforebegin',setHtml())}catch(e){}return r}}
 
+/* 7.5: no topo, "Novo lançamento" abre Nova entrada quando você está em Entradas (antes era sempre Nova despesa) */
+(()=>{const b=[...D.querySelectorAll('header button')].find(x=>/^Novo lançamento$/.test(x.textContent.trim()));if(b)b.setAttribute('onclick',"A.tx(V=='ent'?'in':'out')")})();
 window.MV={cfg,setCfg,celebrate,count,parse,RM,okEl:()=>okEl};
 pV=typeof V!='undefined'?V:null;pM=typeof M!='undefined'?M:null;
 })();
