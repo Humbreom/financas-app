@@ -849,7 +849,7 @@ input.dt-abre{outline:2px solid var(--tx);outline-offset:2px}
 .mv-ok .mv-k i{width:8px;height:8px;border-radius:50%;flex:none}
 @media (prefers-reduced-motion:no-preference){
  .mv-ok{animation:mvOkIn 300ms var(--mv-spring) both}
- .mv-ok .mv-pc{animation:mvPiece 420ms var(--mv-spring) both,mvFloat 700ms ease-in-out 300ms}
+ .mv-ok .mv-pc{animation:mvPiece 420ms var(--mv-spring) both,mvFloat 1400ms ease-in-out 420ms}
  .mv-ok .mv-aura{animation:mvAura 600ms ease-out both}
  .mv-ok .mv-p{animation:mvBurst 560ms var(--mv-out) both;animation-delay:80ms}
  .mv-ok .mv-ck circle{animation:mvDrawC 300ms 80ms var(--mv-out) both}
@@ -2273,8 +2273,8 @@ const CK='<svg class="mv-ck" viewBox="0 0 44 44" aria-hidden="true"><circle cx="
 const pieceFor=t=>{const c=cfg();if(c.img=='check')return '';if(c.img=='minha'){const u=t=='in'?c.inImg:c.outImg;return u?'<img alt="" src="'+u.replace(/"/g,'')+'">':''}return t=='in'?king():knight()};
 
 /* ---------- confirmação "Registrado" ---------- */
-let okEl=null,okT=[];
-const okBye=fast=>{const el=okEl;if(!el)return;okEl=null;okT.forEach(clearTimeout);okT=[];D.removeEventListener('pointerdown',okTap,true);if(fast){el.remove();return}el.classList.add('mv-bye');setTimeout(()=>el.remove(),190)};
+const OK_MS=2000;let okEl=null,okT=[];
+const okBye=fast=>{const el=okEl;if(!el)return;okEl=null;okT.forEach(clearTimeout);okT=[];D.removeEventListener('pointerdown',okTap,true);D.removeEventListener('keydown',okTap,true);if(fast){el.remove();return}el.classList.add('mv-bye');setTimeout(()=>el.remove(),190)};
 const okTap=()=>okBye(true);
 const celebrate=({t,v,cat,desc})=>{okBye(true);const pc=pieceFor(t),rm=RM(),gold=t=='in';
  const el=D.createElement('div');el.className='mv-ok';el.setAttribute('aria-hidden','true');el.dataset.t=t;
@@ -2283,8 +2283,8 @@ const celebrate=({t,v,cat,desc})=>{okBye(true);const pc=pieceFor(t),rm=RM(),gold
  el.innerHTML=(pc?'<div class="mv-pc"><span class="mv-aura"></span>'+parts+pc+'</div><div class="mv-rg">'+CK.replace('mv-ck','mv-ck mv-sm')+'Registrado</div>':'<div class="mv-pc" style="height:auto;width:auto">'+CK+'</div><div class="mv-rg">Registrado</div>')
   +'<div class="mv-v '+(gold?'in':'out')+'">'+(gold?'+':'−')+'R$ '+fmtMoney(Math.round(v*100))+'</div>'+(cat||desc?'<div class="mv-k"><i style="background:'+(typeof catCol=='function'&&cat?catCol(cat):'var(--hero-mu)')+'"></i>'+esc(cat||desc)+'</div>':'');
  D.body.append(el);okEl=el;
- setTimeout(()=>D.addEventListener('pointerdown',okTap,true),0);
- okT.push(setTimeout(()=>okBye(false),rm?520:520));return el};
+ setTimeout(()=>{if(okEl===el){D.addEventListener('pointerdown',okTap,true);D.addEventListener('keydown',okTap,true)}},0);
+ okT.push(setTimeout(()=>okBye(false),OK_MS-(rm?150:180)));return el};/* fica 2 s no total (saída incluída); toque ou tecla fecha na hora */
 
 /* ---------- lançamento rápido ---------- */
 const itemsNow=()=>new Set([...(S.tx||[]).map(x=>'t'+x.id),...(S.rec||[]).map(x=>'r'+x.id)]);
@@ -2301,8 +2301,8 @@ let lastT=null;
 if(typeof window.qsDraw=='function'){const q0=window.qsDraw;window.qsDraw=function(){const from=lastT;const r=q0.apply(this,arguments);try{const d=qs();if(d){const sp=d.querySelector('.qs-vl>span');if(sp&&!sp.querySelector('.mv-sum')){sp.insertAdjacentHTML('beforeend','<span class="mv-sum" aria-hidden="true"></span>');sumPaint()}
  if(cfg().kb){const vl=d.querySelector('.qs-vl'),i=$('qsv');if(vl&&!d.querySelector('.mv-kb')){vl.insertAdjacentHTML('afterend',kbHtml());const kb=d.querySelector('.mv-kb');kb.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});kb.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)mvKey(b.dataset.k)})}if(i)i.setAttribute('inputmode','none')}
  if(from&&from!==QS.t)segSlide(d,from);fillFrom(d)}lastT=QS.t}catch(e){}return r}}
-if(typeof window.qsV=='function'){const v0=window.qsV;window.qsV=function(i){const r=v0.apply(this,arguments);try{if(!RM())replay(i.closest('.qs-vw'),'mv-tick',170)}catch(e){}return r}}
-if(typeof window.qsCats=='function'){const c0=window.qsCats;window.qsCats=function(){const prev=window._mvCat;const r=c0.apply(this,arguments);try{const d=qs();window._mvCat=QS.cat;sumPaint();if(QS.cat&&QS.cat!==prev&&d&&!RM()){const c=[...d.querySelectorAll('.qs-c.on')].find(x=>x.dataset.v==QS.cat);const s=d.querySelector('.mv-sum'),si=s&&s.querySelector('i');if(c){replay(c,'mv-pop',280);fillFrom(d);const ci=c.querySelector('i');if(ci&&si){const a=ci.getBoundingClientRect(),b=si.getBoundingClientRect();if(a.width&&b.width){si.style.opacity='0';const f=D.createElement('span');f.className='mv-fly';f.style.cssText='left:'+a.left+'px;top:'+a.top+'px;background:'+getComputedStyle(ci).backgroundColor;d.append(f);reflow(f);f.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale(.8)';later(()=>{f.remove();si.style.opacity='';replay(s,'mv-land',260)},340)}}}}}catch(e){}return r}}
+if(typeof window.qsV=='function'){const v0=window.qsV;window.qsV=function(i){const r=v0.apply(this,arguments);try{const qe=$('qse');if(qe&&/valor/i.test(qe.textContent)&&/[1-9]/.test(String(QS.v||'')))qe.textContent='';if(!RM())replay(i.closest('.qs-vw'),'mv-tick',170)}catch(e){}return r}}
+if(typeof window.qsCats=='function'){const c0=window.qsCats;window.qsCats=function(){const prev=window._mvCat;const r=c0.apply(this,arguments);try{const qe=$('qse');if(qe&&QS.cat&&/categoria/i.test(qe.textContent))qe.textContent='';/* 7.5: aviso some ao escolher */const d=qs();window._mvCat=QS.cat;sumPaint();if(QS.cat&&QS.cat!==prev&&d&&!RM()){const c=[...d.querySelectorAll('.qs-c.on')].find(x=>x.dataset.v==QS.cat);const s=d.querySelector('.mv-sum'),si=s&&s.querySelector('i');if(c){replay(c,'mv-pop',280);fillFrom(d);const ci=c.querySelector('i');if(ci&&si){const a=ci.getBoundingClientRect(),b=si.getBoundingClientRect();if(a.width&&b.width){si.style.opacity='0';const f=D.createElement('span');f.className='mv-fly';f.style.cssText='left:'+a.left+'px;top:'+a.top+'px;background:'+getComputedStyle(ci).backgroundColor;d.append(f);reflow(f);f.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale(.8)';later(()=>{f.remove();si.style.opacity='';replay(s,'mv-land',260)},340)}}}}}catch(e){}return r}}
 /* 7.5: a folha de lançamento abre no topo, com a alça visível. Na 7.4 o showModal focava o 1º campo sem preventScroll e rolava ~72px.
    O diálogo recebe o foco inicial (autofocus nele mesmo) e o valor continua focado logo depois, sem rolar. */
 /* Abrindo no topo, a linha "Quando" não pode ficar cortada pelo rodapé (regra da 7.4): se ficar, a folha cresce para cima o
@@ -2314,7 +2314,7 @@ const fitQ=d=>{const q=d.querySelector('.qs-date'),f=d.querySelector('.qs-foot')
 if(typeof window.dsQuick=='function'){const q1=window.dsQuick;window.dsQuick=function(){lastT=null;window._mvCat='';const r=q1.apply(this,arguments);try{bindSheet()}catch(e){}return r}}
 if(typeof window.qsSave=='function'){const s0=window.qsSave;window.qsSave=function(){const b0=itemsNow(),e0=($('qse')||{}).textContent;const r=s0.apply(this,arguments);try{const d=qs(),n=newItem(b0);if(n&&!(d&&d.open))celebrate(n);else{const e=$('qse');if(e&&e.textContent){const t=e.textContent;shake(/valor/i.test(t)?d.querySelector('.qs-vw'):/categoria/i.test(t)?d.querySelector('.qs-g'):e)}}}catch(e){}return r}}
 /* formulário completo: Nova despesa / Nova entrada também confirmam */
-const f1=form;form=function(t,f,ok){if(/^Nova (despesa|entrada)$/.test(t)&&typeof ok=='function'){const o0=ok;ok=function(){const b0=itemsNow();const r=o0.apply(this,arguments);try{const n=newItem(b0);if(n)setTimeout(()=>{if(!$('dl').open)celebrate(n)},0)}catch(e){}return r}}return f1.call(this,t,f,ok)};
+const f1=form;form=function(t,f,ok){if(/^Nova (despesa|entrada)$/.test(t)&&typeof ok=='function'){const o0=ok;ok=function(){const b0=itemsNow();const r=o0.apply(this,arguments);try{const n=newItem(b0);if(n)setTimeout(()=>{if(!$('dl').open)celebrate(n)},0)}catch(e){}return r}}const res=f1.call(this,t,f,ok);try{if(/^Nova (despesa|entrada)$/.test(t)&&matchMedia('(min-width:700px) and (pointer:fine)').matches)setTimeout(()=>{const F=$('fm'),v=F&&F.elements.val;if(v&&$('dl').open&&D.activeElement!==v)v.focus({preventScroll:true})},60)}catch(e){}return res};/* 7.5: no computador, Novo lançamento já abre com o cursor no valor */
 
 /* ---------- folha: arrastar para baixo fecha quando é seguro; com dados, pergunta ---------- */
 const confirmBar=d=>{if(d.querySelector('.mv-cf'))return;const h=d.querySelector('.qs-head');if(!h)return;h.insertAdjacentHTML('afterend','<div class="mv-cf" role="alertdialog" aria-label="Descartar lançamento"><span>Descartar este lançamento? O que você preencheu se perde.</span><button type="button" class="mv-keep">Continuar</button><button type="button" class="mv-drop">Descartar</button></div>');const b=d.querySelector('.mv-cf');b.querySelector('.mv-keep').onclick=()=>b.remove();b.querySelector('.mv-drop').onclick=()=>{b.remove();d.close()};shake(b);b.querySelector('.mv-keep').focus({preventScroll:true});d.scrollTop=0};

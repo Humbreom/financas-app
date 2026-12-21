@@ -81,7 +81,7 @@
 .mv-ok .mv-k i{width:8px;height:8px;border-radius:50%;flex:none}
 @media (prefers-reduced-motion:no-preference){
  .mv-ok{animation:mvOkIn 300ms var(--mv-spring) both}
- .mv-ok .mv-pc{animation:mvPiece 420ms var(--mv-spring) both,mvFloat 700ms ease-in-out 300ms}
+ .mv-ok .mv-pc{animation:mvPiece 420ms var(--mv-spring) both,mvFloat 1400ms ease-in-out 420ms}
  .mv-ok .mv-aura{animation:mvAura 600ms ease-out both}
  .mv-ok .mv-p{animation:mvBurst 560ms var(--mv-out) both;animation-delay:80ms}
  .mv-ok .mv-ck circle{animation:mvDrawC 300ms 80ms var(--mv-out) both}
