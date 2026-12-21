@@ -2,8 +2,11 @@
 :root{--mv-f:150ms;--mv-m:240ms;--mv-l:350ms;--mv-spring:cubic-bezier(.2,1.25,.35,1);--mv-out:cubic-bezier(.2,.8,.2,1);--gold-1:#FFF1C1;--gold-2:#E9B949;--gold-3:#9C6B12;--silver-1:#FFFFFF;--silver-2:#C7D2D7;--silver-3:#6F7F87}
 
 /* contagem: o texto real continua no DOM (leitores, testes, cópia); só o desenho mostra a contagem por cima */
-.mv-c{position:relative;-webkit-text-fill-color:transparent}
-.mv-c::after{content:attr(data-mvv);content:attr(data-mvv) / "";position:absolute;inset:0;-webkit-text-fill-color:currentColor;white-space:nowrap;text-align:inherit;pointer-events:none}
+.mv-c{font-size:0!important;display:inline-block;white-space:nowrap;letter-spacing:normal}
+.mv-c::before{content:attr(data-mvi);content:attr(data-mvi) / "";font-size:var(--mvfs);white-space:pre}
+.mv-cp{position:relative;visibility:hidden}
+.mv-cp::before{content:attr(data-mvi);content:attr(data-mvi) / "";visibility:visible;position:absolute;inset:0;overflow:hidden;white-space:pre;text-align:inherit}
+.mv-c::after{content:attr(data-mvc);content:attr(data-mvc) / "";font-size:calc(var(--mvfs) * .72);opacity:.78;letter-spacing:0}
 
 /* toque: botões e pílulas encolhem 3% e voltam */
 @media (prefers-reduced-motion:no-preference){
@@ -58,7 +61,7 @@
 @media (prefers-reduced-motion:reduce){
  .qs[open],#dl[open]{animation:mvFade 150ms ease-out!important}
  .mv-ghost{display:none}
- .mv-c{-webkit-text-fill-color:inherit}.mv-c::after{content:none}
+
 }
 
 /* confirmação "Registrado" */

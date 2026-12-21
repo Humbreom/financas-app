@@ -770,8 +770,11 @@ input.dt-abre{outline:2px solid var(--tx);outline-offset:2px}
 :root{--mv-f:150ms;--mv-m:240ms;--mv-l:350ms;--mv-spring:cubic-bezier(.2,1.25,.35,1);--mv-out:cubic-bezier(.2,.8,.2,1);--gold-1:#FFF1C1;--gold-2:#E9B949;--gold-3:#9C6B12;--silver-1:#FFFFFF;--silver-2:#C7D2D7;--silver-3:#6F7F87}
 
 /* contagem: o texto real continua no DOM (leitores, testes, cópia); só o desenho mostra a contagem por cima */
-.mv-c{position:relative;-webkit-text-fill-color:transparent}
-.mv-c::after{content:attr(data-mvv);content:attr(data-mvv) / "";position:absolute;inset:0;-webkit-text-fill-color:currentColor;white-space:nowrap;text-align:inherit;pointer-events:none}
+.mv-c{font-size:0!important;display:inline-block;white-space:nowrap;letter-spacing:normal}
+.mv-c::before{content:attr(data-mvi);content:attr(data-mvi) / "";font-size:var(--mvfs);white-space:pre}
+.mv-cp{position:relative;visibility:hidden}
+.mv-cp::before{content:attr(data-mvi);content:attr(data-mvi) / "";visibility:visible;position:absolute;inset:0;overflow:hidden;white-space:pre;text-align:inherit}
+.mv-c::after{content:attr(data-mvc);content:attr(data-mvc) / "";font-size:calc(var(--mvfs) * .72);opacity:.78;letter-spacing:0}
 
 /* toque: botões e pílulas encolhem 3% e voltam */
 @media (prefers-reduced-motion:no-preference){
@@ -826,7 +829,7 @@ input.dt-abre{outline:2px solid var(--tx);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
  .qs[open],#dl[open]{animation:mvFade 150ms ease-out!important}
  .mv-ghost{display:none}
- .mv-c{-webkit-text-fill-color:inherit}.mv-c::after{content:none}
+
 }
 
 /* confirmação "Registrado" */
@@ -2189,9 +2192,22 @@ const parse=t=>{t=String(t||'');let m=t.match(MONEY);if(m)return {k:'m',v:(+m[2]
 const fmtMoney=c=>{const a=Math.abs(Math.round(c));return Math.floor(a/100).toLocaleString('pt-BR')+','+String(a%100).padStart(2,'0')};
 const shown=(t,k,v)=>k=='m'?t.replace(MONEY,(s,sg,i,d)=>s.replace(i+','+d,fmtMoney(v))):t.replace(PCT,Math.round(v)+'%');
 const plain=el=>[...el.childNodes].every(n=>n.nodeType==3);
-const count=(el,from,dur)=>{if(RM()||!el||!plain(el))return;const t=el.textContent,p=parse(t);if(!p||from==null||Math.abs(from-p.v)<(p.k=='m'?1:1))return;if(p.k=='m'&&(from<0)!=(p.v<0)&&from!==0)return;
- const t0=performance.now(),go=now=>{if(!el.isConnected)return;const x=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-x,3),v=from+(p.v-from)*e;if(x<1){el.setAttribute('data-mvv',shown(t,p.k,p.k=='m'?Math.round(v):v));requestAnimationFrame(go)}else{el.classList.remove('mv-c');el.removeAttribute('data-mvv')}};
- el.setAttribute('data-mvv',shown(t,p.k,from));el.classList.add('mv-c');requestAnimationFrame(go)};
+/* Contagem (7.5): só a parte inteira conta; os centavos já são os finais desde o 1º quadro.
+   Desenho em linha (sem sobreposição possível): o texto real fica com fonte 0 e os pseudo-elementos ocupam o mesmo lugar,
+   com a largura final reservada. O texto do DOM nunca muda. */
+const INT=/\d[\d.]*/;
+const split=tg=>{const ct=tg.querySelector&&tg.querySelector(':scope>.ct');const full=tg.textContent;if(ct)return {r:full.slice(0,full.length-ct.textContent.length),c:ct.textContent};
+ if(tg.classList&&tg.classList.contains('mz')){const m=full.match(/^(.*?)(,\d{2})$/);if(m)return {r:m[1],c:m[2]}}return {r:full,c:''}};
+const FROZ=['margin-top','margin-right','margin-bottom','margin-left','padding-top','padding-right','padding-bottom','padding-left'];
+const unc=tg=>{if(!tg)return;if(tg._mvSt!=null){tg.setAttribute('style',tg._mvSt);if(!tg._mvSt)tg.removeAttribute('style');tg._mvSt=null}tg.classList.remove('mv-c','mv-cp');tg.removeAttribute('data-mvi');tg.removeAttribute('data-mvc');tg.style.removeProperty('--mvfs');tg.style.removeProperty('min-width');tg.style.removeProperty('min-height')};
+const count=(el,from,dur)=>{if(RM()||!el||from==null)return;const p=parse(el.textContent);if(!p)return;
+ const to=p.k=='m'?Math.trunc(Math.abs(p.v)/100):p.v,fr=p.k=='m'?Math.trunc(Math.abs(from)/100):from;
+ if(p.k=='m'&&from!==0&&(from<0)!=(p.v<0))return;if(fr===to)return;
+ let tg=null,t0=null;
+ const paint=v=>{const n=el.querySelector('.mz')||el;if(n!==tg){unc(tg);tg=n;const cs=getComputedStyle(tg),r=tg.getBoundingClientRect();tg._mvSt=tg.getAttribute('style')||'';if(p.k=='m'){FROZ.forEach(k=>tg.style.setProperty(k,cs.getPropertyValue(k)));/* margens em em não somem com a fonte 0 */tg.style.setProperty('--mvfs',cs.fontSize);tg.style.minWidth=r.width+'px';if(cs.display=='block')tg.style.minHeight=r.height+'px';tg.classList.add('mv-c')}else tg.classList.add('mv-cp')/* percentual: texto real invisível no lugar, desenho preso à caixa dele (não sai nem sobrepõe) */}
+  const s=split(tg),txt=s.r.replace(INT,p.k=='m'?Math.round(v).toLocaleString('pt-BR'):String(Math.round(v)));tg.setAttribute('data-mvi',txt);tg.setAttribute('data-mvc',s.c)};
+ const go=now=>{if(!el.isConnected){unc(tg);return}if(t0==null)t0=now;const x=Math.min(1,(now-t0)/dur);if(x>=1){unc(tg);return}const e=1-Math.pow(1-x,3);paint(fr+(to-fr)*e);requestAnimationFrame(go)};
+ queueMicrotask(()=>{if(!el.isConnected)return;paint(fr);requestAnimationFrame(go)})};
 const OPEN_N='.ds-hero .big,.ds-t .v,.gr-p,.ds-health b,.cc-big,.pt-liq b,.pq-n b';
 const CHG_N=OPEN_N+',.lx-foot b,.foot>span>b,.lx-h>b,.ct-h .v,.mt-h b,.tot b';
 const numKey=(el,i)=>i;
@@ -2287,6 +2303,14 @@ if(typeof window.qsDraw=='function'){const q0=window.qsDraw;window.qsDraw=functi
  if(from&&from!==QS.t)segSlide(d,from);fillFrom(d)}lastT=QS.t}catch(e){}return r}}
 if(typeof window.qsV=='function'){const v0=window.qsV;window.qsV=function(i){const r=v0.apply(this,arguments);try{if(!RM())replay(i.closest('.qs-vw'),'mv-tick',170)}catch(e){}return r}}
 if(typeof window.qsCats=='function'){const c0=window.qsCats;window.qsCats=function(){const prev=window._mvCat;const r=c0.apply(this,arguments);try{const d=qs();window._mvCat=QS.cat;sumPaint();if(QS.cat&&QS.cat!==prev&&d&&!RM()){const c=[...d.querySelectorAll('.qs-c.on')].find(x=>x.dataset.v==QS.cat);const s=d.querySelector('.mv-sum'),si=s&&s.querySelector('i');if(c){replay(c,'mv-pop',280);fillFrom(d);const ci=c.querySelector('i');if(ci&&si){const a=ci.getBoundingClientRect(),b=si.getBoundingClientRect();if(a.width&&b.width){si.style.opacity='0';const f=D.createElement('span');f.className='mv-fly';f.style.cssText='left:'+a.left+'px;top:'+a.top+'px;background:'+getComputedStyle(ci).backgroundColor;d.append(f);reflow(f);f.style.transform='translate('+(b.left-a.left)+'px,'+(b.top-a.top)+'px) scale(.8)';later(()=>{f.remove();si.style.opacity='';replay(s,'mv-land',260)},340)}}}}}catch(e){}return r}}
+/* 7.5: a folha de lançamento abre no topo, com a alça visível. Na 7.4 o showModal focava o 1º campo sem preventScroll e rolava ~72px.
+   O diálogo recebe o foco inicial (autofocus nele mesmo) e o valor continua focado logo depois, sem rolar. */
+/* Abrindo no topo, a linha "Quando" não pode ficar cortada pelo rodapé (regra da 7.4): se ficar, a folha cresce para cima o
+   bastante para mostrá-la inteira; sem espaço em cima (mín. 16px), encolhe até ela ficar inteira atrás do rodapé. */
+const fitQ=d=>{const q=d.querySelector('.qs-date'),f=d.querySelector('.qs-foot');if(!q||!f)return;const row=q.closest('.qs-l')||q,dr=d.getBoundingClientRect(),rr=row.getBoundingClientRect(),fr=f.getBoundingClientRect();
+ const rt=rr.top-dr.top,rb=rr.bottom-dr.top,ft=fr.top-dr.top;if(!(rt<ft-.5&&rb>ft+.5))return;const h=d.offsetHeight,topNow=innerHeight-h,grow=rb-ft+2;
+ if(topNow-grow>=16)d.style.setProperty('max-height',(h+grow)+'px','important');else d.style.setProperty('max-height',(h-(ft-rt)-2)+'px','important')};
+(()=>{const P=HTMLDialogElement.prototype,sm=P.showModal;P.showModal=function(){if(this.id!=='qs')return sm.apply(this,arguments);this.setAttribute('autofocus','');if(!this.hasAttribute('tabindex'))this.tabIndex=-1;const r=sm.apply(this,arguments);const d=this;d.style.removeProperty('max-height');const top=()=>{if(d.open){d.scrollTop=0;fitQ(d)}};top();requestAnimationFrame(top);setTimeout(top,0);if(!d._mvFit){d._mvFit=1;d.addEventListener('close',()=>d.style.removeProperty('max-height'))}setTimeout(()=>{top();const i=$('qsv'),a=D.activeElement;if(i&&d.open&&(a===d||!d.contains(a)))i.focus({preventScroll:true})},90);return r}})();
 if(typeof window.dsQuick=='function'){const q1=window.dsQuick;window.dsQuick=function(){lastT=null;window._mvCat='';const r=q1.apply(this,arguments);try{bindSheet()}catch(e){}return r}}
 if(typeof window.qsSave=='function'){const s0=window.qsSave;window.qsSave=function(){const b0=itemsNow(),e0=($('qse')||{}).textContent;const r=s0.apply(this,arguments);try{const d=qs(),n=newItem(b0);if(n&&!(d&&d.open))celebrate(n);else{const e=$('qse');if(e&&e.textContent){const t=e.textContent;shake(/valor/i.test(t)?d.querySelector('.qs-vw'):/categoria/i.test(t)?d.querySelector('.qs-g'):e)}}}catch(e){}return r}}
 /* formulário completo: Nova despesa / Nova entrada também confirmam */
