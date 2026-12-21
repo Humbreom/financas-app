@@ -14,6 +14,7 @@ s=re.sub(r'(<style id="mv-css">\n).*?(</style>)',lambda m:m.group(1)+mc+m.group(
 s=re.sub(r'(<script id="mv-js">\n).*?(</script>)',lambda m:m.group(1)+mj+m.group(2),s,flags=re.S)
 # bloco f8 (bancos/cartões, foto, sons): estilo depois do mv-css, script por último
 fc=open('ds/f8.css',encoding='utf-8').read();fj=open('ds/f8.js',encoding='utf-8').read()
+import base64;fj=fj.replace('@@SOM_ENTRADA@@',base64.b64encode(open('ds/som-entrada.mp3','rb').read()).decode())
 if '<style id="f8-css">' not in s:
     i=s.index('</style>',s.index('<style id="mv-css">'))+len('</style>');s=s[:i]+'<style id="f8-css">\n</style>'+s[i:]
 if '<script id="f8-js">' not in s:
