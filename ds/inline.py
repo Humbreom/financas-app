@@ -12,4 +12,12 @@ if '<script id="mv-js">' not in s:
     i=s.rindex('</body>');s=s[:i]+'<script id="mv-js">\n</script>\n'+s[i:]
 s=re.sub(r'(<style id="mv-css">\n).*?(</style>)',lambda m:m.group(1)+mc+m.group(2),s,flags=re.S)
 s=re.sub(r'(<script id="mv-js">\n).*?(</script>)',lambda m:m.group(1)+mj+m.group(2),s,flags=re.S)
+# bloco f8 (bancos/cartões, foto, sons): estilo depois do mv-css, script por último
+fc=open('ds/f8.css',encoding='utf-8').read();fj=open('ds/f8.js',encoding='utf-8').read()
+if '<style id="f8-css">' not in s:
+    i=s.index('</style>',s.index('<style id="mv-css">'))+len('</style>');s=s[:i]+'<style id="f8-css">\n</style>'+s[i:]
+if '<script id="f8-js">' not in s:
+    i=s.rindex('</body>');s=s[:i]+'<script id="f8-js">\n</script>\n'+s[i:]
+s=re.sub(r'(<style id="f8-css">\n).*?(</style>)',lambda m:m.group(1)+fc+m.group(2),s,flags=re.S)
+s=re.sub(r'(<script id="f8-js">\n).*?(</script>)',lambda m:m.group(1)+fj+m.group(2),s,flags=re.S)
 open(p,'w',encoding='utf-8').write(s);print('inline ok')

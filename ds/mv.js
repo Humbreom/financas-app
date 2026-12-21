@@ -110,7 +110,7 @@ const okTap=e=>{const el=okEl;if(el&&e&&e.type=='pointerdown'&&own(el,e.target))
  const eat=ev=>{if(own(el,ev.target)){ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();if(ev.type=='click')setTimeout(kill,0);else if(ev.type=='pointerup'||ev.type=='touchend')setTimeout(kill,80)}};const kill=()=>{['click','pointerup','mouseup','touchend','dblclick','contextmenu'].forEach(t=>D.removeEventListener(t,eat,true));el.remove();if(el._hit)el._hit.remove()};
  ['click','pointerup','mouseup','touchend','dblclick','contextmenu'].forEach(t=>D.addEventListener(t,eat,true));setTimeout(kill,800);return}
  okBye(true)};
-const celebrate=({t,v,cat,desc})=>{okBye(true);const pc=pieceFor(t),rm=RM(),gold=t=='in';
+const celebrate=({t,v,cat,desc,who})=>{okBye(true);if(window.f8Snd)f8Snd(t,1);const pc=(window.f8Face&&f8Face(who,t))||pieceFor(t),rm=RM(),gold=t=='in';
  const el=D.createElement('div');el.className='mv-ok';el.setAttribute('aria-hidden','true');el.dataset.t=t;
  el.style.setProperty('--mva',gold?'rgba(233,185,73,.55)':'rgba(214,226,232,.45)');el.style.setProperty('--mvpc',gold?'#F3C94F':'#DDE6EA');
  let parts='';if(!rm&&pc)for(let k=0;k<10;k++){const a=k/10*Math.PI*2+(k%2?.2:0),r=46+(k%3)*10;parts+='<i class="mv-p" style="--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r)+'px"></i>'}
@@ -124,7 +124,8 @@ const celebrate=({t,v,cat,desc})=>{okBye(true);const pc=pieceFor(t),rm=RM(),gold
 
 /* ---------- lançamento rápido ---------- */
 const itemsNow=()=>new Set([...(S.tx||[]).map(x=>'t'+x.id),...(S.rec||[]).map(x=>'r'+x.id)]);
-const newItem=b0=>{const t=(S.tx||[]).find(x=>!b0.has('t'+x.id));if(t)return {t:t.type,v:+t.val,cat:t.cat,desc:t.desc};const r=(S.rec||[]).find(x=>!b0.has('r'+x.id));if(r)return {t:r.t,v:+r.v,cat:r.cat,desc:r.d};return null};
+const whoOf=x=>x.who||((x.sp||[]).length==1?x.sp[0].p:'');
+const newItem=b0=>{const t=(S.tx||[]).find(x=>!b0.has('t'+x.id));if(t)return {t:t.type,v:+t.val,cat:t.cat,desc:t.desc,who:whoOf(t)};const r=(S.rec||[]).find(x=>!b0.has('r'+x.id));if(r)return {t:r.t,v:+r.v,cat:r.cat,desc:r.d,who:whoOf(r)};return null};
 const qs=()=>D.getElementById('qs');
 const qsSafe=()=>!String(QS.v||'').replace(/[^\d]/g,'').replace(/^0+/,'')&&!String(QS.desc||'').trim()&&!(QS.cat&&!QS.auto);
 const sumHtml=()=>QS.cat?'<i style="background:'+(typeof catCol=='function'?catCol(QS.cat):'var(--mu)')+'"></i>'+esc(QS.cat):'';
