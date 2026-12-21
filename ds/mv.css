@@ -1,0 +1,183 @@
+/* ===== Interações modernas (bloco mv). Só aparência e movimento: nada aqui muda valor, data, conta ou status. ===== */
+:root{--mv-f:150ms;--mv-m:240ms;--mv-l:350ms;--mv-spring:cubic-bezier(.2,1.25,.35,1);--mv-out:cubic-bezier(.2,.8,.2,1);--gold-1:#FFF1C1;--gold-2:#E9B949;--gold-3:#9C6B12;--silver-1:#FFFFFF;--silver-2:#C7D2D7;--silver-3:#6F7F87}
+
+/* contagem: o texto real continua no DOM (leitores, testes, cópia); só o desenho mostra a contagem por cima */
+.mv-c{font-size:0!important;display:inline-block;white-space:nowrap;letter-spacing:normal}
+.mv-c::before{content:attr(data-mvi);content:attr(data-mvi) / "";font-size:var(--mvfs);white-space:pre}
+.mv-cp{position:relative;visibility:hidden}
+.mv-cp::before{content:attr(data-mvi);content:attr(data-mvi) / "";visibility:visible;position:absolute;inset:0;overflow:hidden;white-space:pre;text-align:inherit}
+.mv-c::after{content:attr(data-mvc);content:attr(data-mvc) / "";font-size:calc(var(--mvfs) * .72);opacity:.78;letter-spacing:0}
+
+/* toque: botões e pílulas encolhem 3% e voltam */
+@media (prefers-reduced-motion:no-preference){
+ button,.chip,.qs-c,.b,.fx-b,.lx-m,.cd,summary{transition:transform var(--mv-f) var(--mv-out),background-color var(--mv-m) var(--mv-out),color var(--mv-m) var(--mv-out)}
+ button:active:not(:disabled),.chip:active,.cd:active,summary:active{transform:scale(.97)}
+ .lx-m:active{transform:scale(.99)}
+ #fab.mv-spin{animation:mvSpin var(--mv-l) var(--mv-spring)}
+ #ts:not([hidden]){animation:mvToast var(--mv-m) var(--mv-out)}
+ /* folhas e diálogos sobem de baixo; fundo escurece suave (translate não briga com transform:none!important) */
+ .qs[open]{animation:mvSheet 300ms var(--mv-spring)!important}
+ #dl[open]{animation:mvSheet 280ms var(--mv-spring)}
+ .qs[open]::backdrop,#dl[open]::backdrop{animation:mvFade var(--mv-m) ease-out}
+ .qs.mv-drag{animation:none!important;transition:none;user-select:none;-webkit-user-select:none}
+ .qs.mv-back{transition:translate 220ms var(--mv-spring)}
+ .qs.mv-away{transition:translate 200ms var(--mv-out);translate:0 100%}
+ /* Despesa/Entrada: o destaque desliza */
+ .qs-seg{position:relative;isolation:isolate}
+ .qs-seg.mv-sl::before{content:'';position:absolute;top:3px;bottom:3px;left:var(--mvx);width:var(--mvw);background:var(--tx);border-radius:999px;z-index:-1;transition:left var(--mv-m) var(--mv-spring),width var(--mv-m) var(--mv-spring)}
+ .qs-seg.mv-sl button.on{background:transparent!important;transition:color var(--mv-m)}
+ /* valor grande: leve escala a cada dígito */
+ .qs-vw.mv-tick input{animation:mvTick 160ms var(--mv-out)}
+ /* categoria escolhida pulsa e sobe para o resumo */
+ .qs-c.mv-pop{animation:mvPop 260ms var(--mv-spring)}
+ .mv-fly{position:fixed;z-index:1000;width:12px;height:12px;border-radius:50%;pointer-events:none;transition:transform 340ms cubic-bezier(.3,.7,.2,1),opacity 340ms}
+ .mv-sum.mv-land{animation:mvPop 240ms var(--mv-spring)}
+ /* opções escolhidas preenchem a partir do toque */
+ .qs-c{background-image:radial-gradient(circle at var(--mvpx,50%) var(--mvpy,50%),var(--mvfill,transparent) 0,var(--mvfill,transparent) var(--mvr,0%),transparent var(--mvr,0%));background-repeat:no-repeat}
+ .qs-c.mv-fill{animation:mvFill 260ms var(--mv-out)}
+ /* listas */
+ .lx-r.mv-in{animation:mvRowIn 260ms var(--mv-out) both}
+ .lx-r.mv-paid .lx-d{background:linear-gradient(currentColor,currentColor) 0 55%/0 1.5px no-repeat;animation:mvStrike 340ms var(--mv-out) both}
+ .lx-r.mv-paid .lx-ck svg path{stroke-dasharray:24;animation:mvDraw 300ms 60ms var(--mv-out) both}
+ .lx-r.mv-paid .lx-ck::before{animation:mvPop 260ms var(--mv-spring)}
+ .mv-ghost{position:absolute;z-index:3;pointer-events:none;overflow:hidden;animation:mvGone 240ms var(--mv-out) forwards;background:var(--pn)}
+ .mv-shift{transition:transform 240ms var(--mv-out)}
+ details.mv-dt>:not(summary){animation:mvOpen 240ms var(--mv-out)}
+ details.mv-closing>:not(summary){animation:mvClose 180ms var(--mv-out) forwards}
+ /* gráficos: uma vez ao abrir */
+ .mv-gy{transform-origin:50% 100%;transform-box:fill-box;animation:mvGrowY 340ms var(--mv-out) both;animation-delay:var(--mvd,0ms)}
+ .mv-gx{transform-origin:0 50%;transform-box:fill-box;animation:mvGrowX 340ms var(--mv-out) both;animation-delay:var(--mvd,0ms)}
+ .mv-lit{animation:mvLit 260ms var(--mv-out) both;animation-delay:var(--mvd,0ms)}
+ .mv-fade{animation:mvFade 300ms ease-out both}
+ .mv-win{animation:mvWin 700ms var(--mv-out)}
+ /* erro: tremida curta só no campo errado */
+ .mv-shake{animation:mvShake 280ms cubic-bezier(.36,.07,.19,.97)}
+ /* aba ativa desliza */
+ .mv-tab{position:absolute;z-index:-1;pointer-events:none;border-radius:999px;background:var(--lime);transition:left var(--mv-m) var(--mv-spring),top var(--mv-m) var(--mv-spring),width var(--mv-m) var(--mv-spring),height var(--mv-m) var(--mv-spring)}
+ #nav.mv-navs button.on i{background:transparent!important;transition:none}
+ .qs-c.on.mv-fill{background-color:var(--pn2);--mvfill:var(--tx)}
+ .qs-c.mv-pop.mv-fill{animation:mvPop 260ms var(--mv-spring),mvFill 260ms var(--mv-out)}
+}
+@media (prefers-reduced-motion:reduce){
+ .qs[open],#dl[open]{animation:mvFade 150ms ease-out!important}
+ .mv-ghost{display:none}
+
+}
+
+/* confirmação "Registrado" */
+.mv-ok{position:fixed;left:50%;top:38%;z-index:1200;pointer-events:none;cursor:default;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;translate:-50% -50%;display:grid;justify-items:center;gap:6px;min-width:200px;padding:18px 22px 16px;border-radius:24px;background:var(--hero,#0B2A31);color:var(--hero-tx,#F6F2EA);box-shadow:0 20px 60px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.08);font-variant-numeric:tabular-nums;text-align:center}
+.mv-ok .mv-pc{position:relative;width:92px;height:104px;display:grid;place-items:center}
+.mv-ok .mv-pc img,.mv-ok .mv-pc svg.mv-piece{width:84px;height:96px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.mv-ok .mv-aura{position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,var(--mva,rgba(233,185,73,.55)) 0,transparent 62%)}
+.mv-ok .mv-p{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--mvpc,#E9B949)}
+.mv-ok .mv-ck{width:40px;height:40px}
+.mv-ck circle{fill:none;stroke:var(--mvk,#B9EE5A);stroke-width:3;stroke-dasharray:120;stroke-dashoffset:0}
+.mv-ck path{fill:none;stroke:var(--mvk,#B9EE5A);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30}
+.mv-ok .mv-rg{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--hero-mu,#B7CDD0)}
+.mv-ok .mv-rg svg{width:18px;height:18px}
+.mv-ok .mv-v{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.mv-ok .mv-v.in{color:var(--hero-ok,#B9EE5A)}.mv-ok .mv-v.out{color:var(--hero-bad,#FF9C84)}
+.mv-ok .mv-k{font-size:13px;color:var(--hero-mu,#B7CDD0);display:flex;align-items:center;gap:6px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-ok .mv-k i{width:8px;height:8px;border-radius:50%;flex:none}
+@media (prefers-reduced-motion:no-preference){
+ .mv-ok{animation:mvOkIn 300ms var(--mv-spring) both}
+ .mv-ok .mv-pc{animation:mvPiece 420ms var(--mv-spring) both,mvFloat 1400ms ease-in-out 420ms}
+ .mv-ok .mv-aura{animation:mvAura 600ms ease-out both}
+ .mv-ok .mv-p{animation:mvBurst 560ms var(--mv-out) both;animation-delay:80ms}
+ .mv-ok .mv-ck circle{animation:mvDrawC 300ms 80ms var(--mv-out) both}
+ .mv-ok .mv-ck path,.mv-ok .mv-rg path{animation:mvDraw 220ms 280ms var(--mv-out) both}
+ .mv-ok .mv-v,.mv-ok .mv-k{animation:mvRise 240ms 140ms var(--mv-out) both}
+ .mv-ok.mv-bye{animation:mvOkOut 180ms var(--mv-out) forwards}
+}
+@media (prefers-reduced-motion:reduce){
+ .mv-ok{animation:mvFade 150ms ease-out both}.mv-ok .mv-p,.mv-ok .mv-aura{display:none}
+ .mv-ok.mv-bye{animation:mvFadeOut 150ms ease-out forwards}
+}
+
+/* teclado numérico do app (opcional, prévia) */
+.mv-kb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 2px}
+.mv-kb button{all:unset;box-sizing:border-box;height:48px;display:grid;place-items:center;border-radius:14px;background:var(--pn2);color:var(--tx);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.mv-kb button:active{background:var(--bd)}
+.mv-kb button.mv-bk{font-size:18px}
+.qs-head,.qs-grab{user-select:none;-webkit-user-select:none;touch-action:none}
+.qs.mv-drag,.qs.mv-drag *{user-select:none!important;-webkit-user-select:none!important}
+.mv-sum{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--tx);max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-sum i{width:8px;height:8px;border-radius:50%;flex:none}
+.qs-vl>span:first-child{display:flex;align-items:center;gap:8px}
+
+/* arrastar para fechar com dados: confirmar */
+.mv-cf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 16px 0;padding:10px 12px;border-radius:14px;background:var(--pn2);font-size:13px;font-weight:700}
+.mv-cf span{flex:1 1 100%}
+.mv-cf button{flex:1}
+.mv-cf button{all:unset;cursor:pointer;min-height:40px;padding:0 14px;border-radius:999px;font-weight:800;font-size:13px}
+.mv-cf .mv-keep{background:var(--tx);color:var(--pn)}
+.mv-cf .mv-drop{color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
+
+/* estado vazio com ilustração simples */
+.mv-empty{display:block;margin:6px auto 4px;width:64px;height:48px;color:var(--mu);opacity:.75}
+/* carregando: esqueleto no formato da tela enquanto o primeiro desenho não chega */
+#v:empty{min-height:60vh;background:
+ linear-gradient(var(--pn2,#DFE9EC) 0 0) 16px 16px/calc(100% - 32px) 120px,
+ linear-gradient(var(--pn2,#DFE9EC) 0 0) 16px 152px/calc(50% - 22px) 72px,
+ linear-gradient(var(--pn2,#DFE9EC) 0 0) calc(50% + 6px) 152px/calc(50% - 22px) 72px,
+ linear-gradient(var(--pn2,#DFE9EC) 0 0) 16px 240px/calc(100% - 32px) 44px,
+ linear-gradient(var(--pn2,#DFE9EC) 0 0) 16px 292px/calc(100% - 32px) 44px,
+ linear-gradient(var(--pn2,#DFE9EC) 0 0) 16px 344px/calc(100% - 32px) 44px;background-repeat:no-repeat;border-radius:16px}
+@media (prefers-reduced-motion:no-preference){#v:empty{animation:mvPulse 1.1s ease-in-out infinite alternate}}
+
+/* checkbox com check desenhando */
+.qs-ck input[type=checkbox],#fm input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0 6px 0 0;border-radius:7px;border:2px solid var(--mu);display:inline-grid;place-items:center;vertical-align:-5px;background:none;cursor:pointer;transition:background-color var(--mv-f),border-color var(--mv-f)}
+.qs-ck input[type=checkbox]:checked,#fm input[type=checkbox]:checked{background:var(--tx);border-color:var(--tx)}
+.qs-ck input[type=checkbox]:checked::after,#fm input[type=checkbox]:checked::after{content:'';width:10px;height:5px;border:solid var(--pn);border-width:0 0 2.5px 2.5px;rotate:-45deg;translate:0 -1px;clip-path:inset(0 100% 0 0);animation:mvCk 200ms var(--mv-out) forwards}
+@media (prefers-reduced-motion:reduce){.qs-ck input[type=checkbox]:checked::after,#fm input[type=checkbox]:checked::after{animation:none;clip-path:none}}
+
+/* aparência: escolha da imagem ao salvar */
+.mv-set{margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}
+.mv-set b{display:block;font-size:14px;margin-bottom:4px}
+.mv-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.mv-opts button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:14px;border:1.5px solid var(--bd);font-size:12px;font-weight:700;text-align:center}
+.mv-opts button[aria-pressed=true]{border-color:var(--tx);background:var(--pn2)}
+.mv-opts .mv-th{display:flex;gap:2px;height:40px;align-items:center}
+.mv-opts .mv-th svg,.mv-opts .mv-th img{width:30px;height:36px;object-fit:contain}
+.mv-up{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mv-up label{display:grid;gap:4px;font-size:12px;font-weight:700;cursor:pointer}
+.mv-up input{font-size:12px;max-width:100%}
+.mv-opts .mv-ck{width:30px;height:30px;color:var(--tx)}
+.mv-opts .mv-ck circle,.mv-opts .mv-ck path{stroke:currentColor}
+#fm .mv-kbt,.mv-kbt{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:13px;margin-top:8px;cursor:pointer}
+
+@keyframes mvSheet{from{translate:0 100%}to{translate:0 0}}
+@keyframes mvFade{from{opacity:0}to{opacity:1}}
+@keyframes mvFadeOut{to{opacity:0}}
+@keyframes mvToast{from{translate:0 12px;opacity:.4}to{translate:0 0;opacity:1}}
+@keyframes mvSpin{0%{rotate:0deg;scale:1}50%{scale:.9}100%{rotate:90deg;scale:1}}
+@keyframes mvTick{0%{scale:1}40%{scale:1.035}100%{scale:1}}
+@keyframes mvPop{0%{scale:1}40%{scale:1.08}100%{scale:1}}
+@keyframes mvFill{from{--mvr:0%}to{--mvr:150%}}
+@keyframes mvRowIn{from{opacity:0;translate:-14px 0}to{opacity:1;translate:0 0}}
+@keyframes mvStrike{0%{background-size:0 1.5px}60%{background-size:100% 1.5px;opacity:1}100%{background-size:100% 1.5px;background-image:linear-gradient(transparent,transparent)}}
+@keyframes mvDraw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes mvDrawC{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+@keyframes mvGone{0%{opacity:1}100%{opacity:0;height:0;translate:12px 0}}
+@keyframes mvOpen{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+@keyframes mvClose{to{opacity:0;translate:0 -6px}}
+@keyframes mvGrowY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes mvGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mvLit{from{opacity:.15;scale:.9}to{opacity:1;scale:1}}
+@keyframes mvWin{0%{box-shadow:0 0 0 0 rgba(200,240,49,0)}35%{box-shadow:0 0 0 6px rgba(200,240,49,.45)}100%{box-shadow:0 0 0 14px rgba(200,240,49,0)}}
+@keyframes mvShake{0%,100%{translate:0 0}20%{translate:-6px 0}40%{translate:5px 0}60%{translate:-3px 0}80%{translate:2px 0}}
+@keyframes mvPulse{from{opacity:.55}to{opacity:1}}
+@keyframes mvCk{to{clip-path:inset(0 0 0 0)}}
+@keyframes mvOkIn{from{opacity:0;scale:.86}to{opacity:1;scale:1}}
+@keyframes mvOkOut{to{opacity:0;scale:.96;translate:-50% -56%}}
+@keyframes mvPiece{0%{scale:.3;opacity:0;translate:0 18px}60%{scale:1.1;opacity:1;translate:0 -4px}100%{scale:1;translate:0 0}}
+@keyframes mvFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes mvAura{0%{opacity:0;scale:.5}40%{opacity:1;scale:1.05}100%{opacity:.7;scale:1}}
+@keyframes mvBurst{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+@keyframes mvRise{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@property --mvr{syntax:'<percentage>';inherits:false;initial-value:0%}
+
+/* 7.5: tocar no cartão só fecha o cartão; ele some na hora mas continua segurando o toque até o fim (nada atrás é ativado) */
+.mv-ok.mv-gone{opacity:0!important;animation:none!important;transition:none!important}
+.mv-ok.mv-gone *{animation:none!important}
+.mv-hit{position:fixed;z-index:1199;pointer-events:auto;background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
