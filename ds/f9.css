@@ -46,7 +46,7 @@ html[data-ds] .ac-k .pa .pg{flex:1;font-size:14px;font-weight:700}html[data-ds] 
 html[data-ds] :is(.ax,.ac-k) :is(.z0,.zero){color:inherit!important}
 html[data-ds] .dg.f9-fit{align-items:stretch!important}
 .ds-extn{margin-bottom:14px}.ct-nt{font-size:13px;color:var(--mu);margin-top:6px;line-height:1.4}
-.ct-more summary{list-style:none}.ct-more summary::-webkit-details-marker{display:none}.ct-more summary span::after{content:'';display:inline-block;width:7px;height:7px;margin-left:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}.ct-more[open] summary span::after{transform:rotate(225deg)}
+.ct-more summary{list-style:none}.ct-more summary::-webkit-details-marker{display:none}.ct-more summary>span:first-child::after{content:'';display:inline-block;width:7px;height:7px;margin-left:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}.ct-more[open] summary>span:first-child::after{transform:rotate(225deg)}
 @media(min-width:900px){.ax{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,480px);column-gap:28px;align-items:start;padding:20px 24px}.ax-t{grid-column:1/-1}.ax-l{grid-column:1}.ax-s{grid-column:1;font-size:46px}.ax-g{grid-column:2;grid-row:2/4;margin-top:16px}.ax-a{grid-column:2;grid-row:4}}
 /* camada dos botões e blocos: escurece sob texto branco e clareia sob texto preto, então o contraste só aumenta */
 .ax,.ac-k{--f8o:color-mix(in srgb,var(--tx) 9%,transparent)}:is(.ax,.ac-k).f8-sk{--f8o:rgba(0,0,0,.2)}:is(.ax,.ac-k).f8-dk{--f8o:rgba(255,255,255,.28)}
