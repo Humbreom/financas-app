@@ -203,9 +203,9 @@ window.mvDemo=t=>celebrate({t,v:120,cat:'',desc:'Exemplo'});
 const setHtml=()=>{const c=cfg(),th=u=>u?'<img alt="" src="'+u.replace(/"/g,'')+'">':CK.replace('mv-ck','mv-ck');
  const opt=(k,l,ic)=>'<button type="button" aria-pressed="'+(c.img==k)+'" onclick="mvSet(\'img\',\''+k+'\')"><span class="mv-th">'+ic+'</span>'+l+'</button>';
  return '<div class="mv-set"><b>Ao salvar um lançamento</b><p class="mu" style="margin:0;font-size:12px">Entrada mostra a primeira imagem; saída, a segunda. Fica salvo só neste aparelho.</p><div class="mv-opts">'+opt('xadrez','Peças de xadrez',king()+knight())+opt('check','Só o check',CK)+opt('minha','Minhas imagens',th(c.inImg)+th(c.outImg))+'</div>'
- +(c.img=='minha'?'<div class="mv-up"><label>Entrada<input type="file" accept="image/*" onchange="mvUp(\'inImg\',this)"></label><label>Saída<input type="file" accept="image/*" onchange="mvUp(\'outImg\',this)"></label></div><p class="mu" style="font-size:12px;margin:4px 0 0">Sem imagem escolhida, aparece o check.</p>':'')
+ +(c.img=='minha'?f9Imgs(c):'')
  +'<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="b g2" onclick="mvDemo(\'in\')">Ver entrada</button><button type="button" class="b g2" onclick="mvDemo(\'out\')">Ver saída</button></div>'
- +'<label class="mv-kbt"><input type="checkbox"'+(c.kb?' checked':'')+' onchange="mvSet(\'kb\',this.checked)"> Teclado numérico do app no lançamento rápido (prévia)</label></div>'};
+ +'</div>'/* o teclado do app tem bloco próprio (f8.js) */};
 if(typeof A!='undefined'&&typeof A.look=='function'){const l0=A.look;A.look=A.theme=function(){const r=l0.apply(this,arguments);try{const fm=$('fm'),ft=fm&&fm.querySelector('.ds-apf');if(ft&&!fm.querySelector('.mv-set'))ft.insertAdjacentHTML('beforebegin',setHtml())}catch(e){}return r}}
 
 /* 7.5: no topo, "Novo lançamento" abre Nova entrada quando você está em Entradas (antes era sempre Nova despesa) */

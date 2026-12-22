@@ -1,0 +1,11 @@
+// Painel "Gastos por categoria": total geral = Despesas do mês, ao centavo, pela fatura que FECHA no mês, com todas as categorias (não só as 6 maiores). Dados fictícios.
+const {chromium}=require('playwright'),{open}=require('./harness');const FILE=process.argv[2]||'index.html';
+(async()=>{const browser=await chromium.launch();let ok=0,bad=0;const T=(n,r)=>{if(r===true){ok++;console.log('  ok  ',n)}else{bad++;console.log('  FALHA',n,'→',JSON.stringify(r).slice(0,500))}};
+const {ctx,page:p}=await open({file:FILE,browser,fixture:'tests/fixture-previa.json',time:'2026-12-21T12:00:00-03:00'});
+await p.evaluate(()=>{['Pets','Saúde','Viagem','Livros'].forEach((c,i)=>{S.cats.push({n:c,lim:0,col:'#26c6da'});S.tx.push({id:'x'+i,desc:'Gasto '+c,val:11.11+i,type:'out',d:'2026-12-02',cat:c,acc:'a1',paid:true})});
+ /* fixa e parcelada no cartão que fecha dia 25: a de 28/12 é da fatura de janeiro; a de 28/11, de dezembro */
+ S.rec.push({id:'rk',d:'Clube',v:33.33,t:'out',cat:'Assinaturas',card:'c2',start:'2026-12',end:'2026-12',day:28,rule:'d'},{id:'rj',d:'Clube nov',v:22.22,t:'out',cat:'Assinaturas',card:'c2',start:'2026-11',end:'2026-11',day:28,rule:'d'});save();render()});
+const L=m=>p.evaluate(m=>{M=m;V='dash';render();const n=s=>Math.round(+s.replace(/[^\d,]/g,'').replace(',','.')*100);const c=[...document.querySelectorAll('.dg>.c')].find(x=>/Gastos por categoria/.test(x.textContent));const r=[...c.querySelectorAll('.ct-r')].map(e=>[e.querySelector('.n').textContent.trim(),n(e.querySelector('.v').textContent.replace(/^\s*\d+%/,'')),parseInt(e.querySelector('small').textContent)]);const t=c.querySelector('.ct-tot');return{r,soma:r.reduce((s,x)=>s+x[1],0),tot:t&&n(t.textContent),dc:Math.round(finMes(m).dcT*100),pc:r.reduce((s,x)=>s+x[2],0),ass:(r.find(x=>x[0]=='Assinaturas')||[])[1]}},m);
+const d=await L('2026-12');T('todas as categorias somam as Despesas de dez',d.soma==d.dc||d);T('total geral aparece e é igual às Despesas do mês',d.tot===d.dc||d);T('Assinaturas de dez = 40,00 + 22,22 (compra de 28/12 é de jan)',d.ass==6222||d);T('percentuais sobre o total geral (soma ~100)',Math.abs(d.pc-100)<=5||d);
+const j=await L('2027-01');T('jan: soma e total batem',j.soma==j.dc&&j.tot===j.dc||j);
+await ctx.close();await browser.close();console.log(`\n${ok} ok, ${bad} falha(s)`);process.exit(bad?1:0)})();
