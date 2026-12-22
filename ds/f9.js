@@ -4,11 +4,14 @@
 /* ---------- ir para ---------- */
 const limpa=(f,k,x)=>{Object.keys(FDEF[k]).forEach(n=>f[n]=Array.isArray(FDEF[k][n])?[]:FDEF[k][n]);Object.assign(f,x)};
 const topo=()=>scrollTo(0,0),pisca=e=>{if(!e)return;e.scrollIntoView({block:'center'});e.classList.remove('f9-fl');void e.offsetWidth;e.classList.add('f9-fl')};
+let CTD=null;
 window.f9Go=(k,a)=>{let e=null;
  if(k=='receber'){limpa(FI,'FI',{s:'pend'});V='ent'}
  else if(k=='pagar'||k=='item'){limpa(FD,'FD',{o:'all',s:'pend'});V='desp'}
  else if(k=='desp'){limpa(FD,'FD',{o:'all'});V='desp'}
  else if(k=='cat'){limpa(FD,'FD',{o:'all',cs:[a]});V='desp'}
+ else if(k=='catd'){CTD={n:a,de:V=='catd'?(CTD||{}).de||'desp':V,y:scrollY,m:'',t:0};V='catd'}
+ else if(k=='mes'){const [m,n,d]=JSON.parse(a);limpa(FD,'FD',{o:'all',cs:[n]});M=m;V='desp';a=d;k='item'}
  else if(k=='card')V='cart';
  else V=k;
  render();topo();
@@ -28,7 +31,7 @@ const painel=()=>{if(V!='dash')return;const h=q('#v .ds-hero');if(h){
   alvo(q('.big',h),'pat',null,'Saldo hoje nas contas: '+TX(q('.big',h))+'. Abrir contas');alvo(q('.ds-health',h),'desp',null,TX(q('.ds-health',h))+'. Abrir Despesas');
   [['in','receber','Abrir Entradas a receber'],['out','pagar','Abrir Despesas pendentes'],['res','rel','Abrir Relatório'],['fim','prev','Abrir Previsão']].forEach(([c,g,l])=>{const t=q('.ds-t.'+c,h);if(t)alvo(t,g,null,TX(q('.l',t))+': '+TX(q('.v',t))+'. '+l)})}
  const l=dwl2();qa('#v .dg>.c[data-wi]').forEach(c=>{const w=l[+c.dataset.wi],p=w&&PN[w.id],t=q('h3',c);if(p&&t&&!DE)alvo(t,p[0],null,TX(t)+'. Abrir '+p[1])});
- if(!DE)qa('#v .dg [data-go]:not([data-f9])').forEach(e=>alvo(e,e.dataset.go,e.dataset.ga,TX(e)+(e.dataset.go=='cat'?'. Ver estes lançamentos':e.dataset.go=='card'?'. Abrir o cartão':'. Ver em Despesas')));
+ if(!DE)qa('#v .dg [data-go]:not([data-f9])').forEach(e=>alvo(e,e.dataset.go,e.dataset.ga,TX(e)+(e.dataset.go=='catd'?'. Abrir o detalhe da categoria':e.dataset.go=='card'?'. Abrir o cartão':'. Ver em Despesas')));
  qa('#v .dg .row[onclick^="A.ex("]').forEach(e=>alvo(e,'',null,TX(e)+'. Abrir a conta'))};
 
 /* ---------- painéis que se adaptam: cada linha ocupa a largura toda, sem buraco. O tamanho escolhido em Personalizar é a base e não é alterado ---------- */
@@ -37,8 +40,10 @@ window.f9Fit=()=>{const g=q('#v .dg');if(!g)return;const L=[...g.children].filte
  L.forEach(c=>{const m=/\bs([1-4])\b/.exec(c.className),n=T[m?+m[1]:1];if(s+n>12)fecha();ln.push([c,n]);s+=n});fecha()};
 new ResizeObserver(()=>{try{f9Fit()}catch(e){}}).observe($('v'));
 
-/* ---------- categorias em Despesas/Entradas: tocar filtra; mostra o escolhido e o total geral ---------- */
-const cats=()=>{if(V!='desp'&&V!='ent')return;qa('#v div[onclick^="toggC("]').forEach(e=>{if(e.dataset.f9)return;const n=(e.getAttribute('onclick').match(/toggC\('([^']*)'/)||[])[1]||'',on=!!q('input:checked',e);alvo(e,'',null,TX(q('.row',e)||e)+(on?'. Escolhida: tocar para tirar':'. Tocar para ver só esta categoria'));e.setAttribute('aria-pressed',on);e.classList.add('f9-cat');e.classList.toggle('on',on);const b=q('input',e);if(b){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}});
+/* ---------- categorias em Despesas: tocar na linha abre o detalhe; a caixinha filtra a lista ---------- */
+const nCat=e=>(e.getAttribute('onclick').match(/toggC\('([^']*)'/)||[])[1]||'';
+D.addEventListener('click',e=>{const t=e.target,l=t.closest&&t.closest('#v .f9-cat');if(!l||t.closest('button')||t.matches('input'))return;e.preventDefault();e.stopPropagation();if(t.closest('.f9-ck'))toggC(nCat(l));else f9Go('catd',nCat(l))},true);
+const cats=()=>{if(V!='desp')return;qa('#v div[onclick^="toggC("]').forEach(e=>{if(e.dataset.f9)return;const n=nCat(e),on=!!q('input:checked',e);alvo(e,'',null,n+': '+TX(q('.row>span:last-child',e))+'. Abrir o detalhe da categoria');e.classList.add('f9-cat');e.classList.toggle('on',on);const b=q('input',e);if(b){b.setAttribute('aria-label','Filtrar a lista por '+n);const w=D.createElement('span');w.className='f9-ck';b.before(w);w.append(b)}});
  const v=q('#v .f9-ver');if(v&&!v.dataset.f9){v.dataset.f9=1;v.onclick=()=>{const l=q('#v .lx-r')||q('#v .c');if(l)scrollTo({top:Math.max(0,l.getBoundingClientRect().top+scrollY-120),behavior:'smooth'})}}};
 
 /* ---------- contas ---------- */
@@ -71,6 +76,35 @@ window.f9Imgs=c=>'<div class="f8-tls">'+[['inImg','Entrada'],['outImg','Saída']
 /* Aparência redesenha a cada escolha: mantém a posição da rolagem */
 {const l=A.look;A.look=A.theme=function(){const d=$('dl'),y=d.open&&/^Aparência/.test(TX($('fm')))?d.scrollTop:0;const r=l.apply(this,arguments);if(y)d.scrollTop=y;return r}}
 
-const p0=window.dsPost;window.dsPost=function(){const r=p0.apply(this,arguments);try{painel();cats();contas();f9Fit()}catch(e){console.error(e)}return r};
+/* ---------- detalhe da categoria: total dela em todo o período, evolução mês a mês e lançamentos ----------
+   Soma o mesmo valor de Despesas (vEf), cartão pela fatura que FECHA no mês. Parcela de dívida atrasada reaparece no mês atual como lembrete: aqui conta uma vez só, no mês em que venceu. */
+window.f9CatDados=n=>{const cat=i=>(i.cat||'Outros')==n;let a=CUR;const v=m=>{if(m&&/^\d{4}-\d{2}/.test(m)&&m.slice(0,7)<a)a=m.slice(0,7)};(S.tx||[]).forEach(t=>v(t.d));(S.rec||[]).concat(S.inst||[]).forEach(t=>v(t.start));(S.dv||[]).forEach(d=>v(d.dt||d.cd));
+ const ja=new Set(),pega=m=>itemsF(m).filter(i=>i.type=='out'&&cat(i)).filter(i=>{if(i.src!='dv')return true;if(ja.has(i.id))return false;ja.add(i.id);return true}),so=l=>Math.round(l.reduce((s,i)=>s+vEf(i),0)*100)/100;let ms=[];for(let m=a;m<=CUR;m=nm(m,1)){const l=pega(m);if(l.length||ms.length)ms.push({m,l,t:so(l)})}
+ while(ms.length&&!ms[0].l.length)ms.shift();
+ let fim=CUR;(S.inst||[]).forEach(p=>{const u=nm(p.start,(+p.n||1)+1);if(u>fim)fim=u});(S.dv||[]).forEach(d=>{const u=nm((d.dt||d.cd||CUR).slice(0,7),+d.np||1);if(u>fim)fim=u});(S.tx||[]).forEach(t=>{const u=nm(t.d.slice(0,7),1);if(u>fim)fim=u});
+ const dep=[];for(let m=nm(CUR,1),k=0;m<=fim&&k<240;m=nm(m,1),k++){const l=pega(m).filter(i=>i.src!='rec');if(l.length)dep.push({m,l,t:so(l)})}
+ const T=Math.round(ms.reduce((s,x)=>s+x.t,0)*100)/100;return{n,ms,dep,T,q:ms.reduce((s,x)=>s+x.l.length,0),med:ms.length?T/ms.length:0,max:ms.reduce((b,x)=>!b||x.t>b.t?x:b,null),dT:Math.round(dep.reduce((s,x)=>s+x.t,0)*100)/100}};
+window.f9CatM=m=>{CTD.m=CTD.m==m?'':m;CTD.t=0;const y=scrollY,b=q('.cd-b'),x=b?b.scrollLeft:0;render();scrollTo(0,y);const c=q('.cd-b');if(c)c.scrollLeft=x};
+window.f9CatT=()=>{CTD.t=1;const y=scrollY;render();scrollTo(0,y)};
+window.f9CatV=()=>{const y=CTD.y;V=CTD.de;render();scrollTo(0,y)};
+const curto=v=>v>=100000?Math.round(v/1000)+' mil':v>=10000?(v/1000).toFixed(1).replace('.',',')+' mil':Math.round(v).toLocaleString('pt-BR');
+VW.catd=()=>{if(!CTD)return VW.desp();const d=f9CatDados(CTD.n),n=CTD.n,at=d.ms[d.ms.length-1],c=(S.cats||[]).find(x=>x.n==n),SVGV='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+ const top=Math.max(1,...d.ms.map(x=>x.t)),sel=d.ms.find(x=>x.m==CTD.m)||null,vis=(sel?[sel]:d.ms.slice().reverse()).filter(x=>x.l.length),k=d.ms.indexOf(sel||at),ant=k>0?d.ms[k-1]:null,ref=sel||at,df=ref&&ant?ref.t-ant.t:0;
+ let sobra=CTD.t?1e9:60;const li=i=>{const cd=S.cards.find(x=>x.id==i.card),ac=S.acc.find(x=>x.id==i.acc);return[i.d.slice(8)+'/'+i.d.slice(5,7)+'/'+i.d.slice(2,4),cd?cd.n:ac?ac.n:'',cd?'na fatura':i.paid?'pago':'pendente'].filter(Boolean).join(' · ')};
+ return'<section class="ax cd-h" style="--c:'+esc(catCol(n))+'" aria-label="Categoria '+esc(n)+'"><div class="ax-t"><button type="button" class="ax-b" aria-label="Voltar para '+(CTD.de=='dash'?'o Painel':'Despesas')+'" onclick="f9CatV()">'+SVGV+'</button><i class="cd-p" aria-hidden="true"></i><div class="ax-n"><b>'+esc(n)+'</b><small>Categoria</small></div></div>'
+ +'<div class="ax-l">Total geral de '+esc(n)+'</div><div class="ax-s">'+R(d.T)+'</div><div class="cd-s">'+(d.ms.length?(d.ms.length>1?'De '+fmtM(d.ms[0].m)+' a '+fmtM(at.m):'Em '+fmtM(at.m))+' · '+d.q+(d.q==1?' lançamento':' lançamentos'):'Nenhum gasto até '+fmtM(CUR))+'</div>'
+ +(d.ms.length?'<div class="ax-g cd-g"><div><span>Média por mês</span><b>'+R(d.med)+'</b></div><div><span>Maior mês · '+fmtM(d.max.m)+'</span><b>'+R(d.max.t)+'</b></div><div><span>'+fmtM(CUR)+'</span><b>'+R(at.t)+'</b></div>'+(c&&c.lim?'<div><span>Limite por mês</span><b>'+R(c.lim)+'</b></div>':'')+'</div>':'')+'</section>'
+ +(d.ms.length?'<div class="c ax-m"><h3>Evolução mês a mês</h3><div class="cd-b" role="group" aria-label="Gasto por mês em '+esc(n)+'" style="--c:'+esc(catCol(n))+'">'+d.ms.map(x=>'<button type="button" class="cd-m" aria-pressed="'+(sel===x)+'" aria-label="'+fmtM(x.m)+': '+R(x.t).replace(/<[^>]+>/g,'')+'" onclick="f9CatM(\''+x.m+'\')"><span class="cd-n">'+curto(x.t)+'</span><span class="cd-t">'+(x.t>.004?'<i style="height:'+(x.t/top*100).toFixed(1)+'%"></i>':'')+'</span><em>'+fmtM(x.m)+'</em></button>').join('')+'</div>'
+ +'<div class="cd-r" aria-live="polite"><b>'+fmtM(ref.m)+'</b><span>'+R(ref.t)+'</span>'+(ant?'<span class="'+(df>.004?'bad':df<-.004?'ok':'mu')+'">'+(Math.abs(df)<.005?'igual a '+fmtM(ant.m):R(Math.abs(df))+(df>0?' a mais que ':' a menos que ')+fmtM(ant.m))+'</span>':'')+'</div><p class="mu f8-nt"><span class="cd-dica" hidden>Arraste o gráfico para o lado para ver os meses anteriores. </span>Toque num mês para ver só os lançamentos dele. Compra no cartão conta no mês em que a fatura fecha.</p></div>':'')
+ +'<div class="c ax-m cd-l"><h3>Lançamentos'+(sel?' de '+fmtM(sel.m):'')+(sel?'<button type="button" class="b g2" onclick="f9CatM(\''+sel.m+'\')">Ver todos</button>':'')+'</h3>'
+ +(vis.map(x=>{if(sobra<=0)return'';const l=x.l.slice().sort((a,b)=>b.d.localeCompare(a.d));sobra-=l.length;return'<div class="cd-mh"><span>'+fmtM(x.m)+'</span><b>'+R(x.t)+'</b></div>'+l.map(i=>'<div class="mvx" data-go="mes" data-ga="'+esc(JSON.stringify([x.m,n,i.desc]))+'"><div><b>'+esc(i.desc)+'</b><small>'+esc(li(i))+'</small></div><div class="mvx-v"><b>'+R(vEf(i))+'</b></div></div>').join('')}).join('')||'<p class="mu">Nenhum lançamento nesta categoria.</p>')
+ +(sobra<=0&&vis.reduce((s,x)=>s+x.l.length,0)>qtd(vis)?'<button type="button" class="b g2 cd-tt" onclick="f9CatT()">Mostrar todos os '+vis.reduce((s,x)=>s+x.l.length,0)+' lançamentos</button>':'')+'</div>'
+ +(d.dep.length?'<div class="c ax-m"><h3>Já lançado para depois de '+fmtM(CUR)+'<b>'+R(d.dT)+'</b></h3><p class="mu f8-nt">Parcelas e compras que caem nos próximos meses. Não entram no total geral acima. Gastos fixos futuros não são somados.</p>'+d.dep.map(x=>'<div class="row"><span>'+fmtM(x.m)+'</span><b>'+R(x.t)+'</b></div>').join('')+'</div>':'')
+ +'<button type="button" class="b g2 cd-f" data-go="cat" data-ga="'+esc(n)+'">Ver em Despesas de '+fmtM(M)+'</button>'};
+/* quantos lançamentos cabem na 1ª leva (meses inteiros até passar de 60) */
+const qtd=v=>{let s=60,c=0;for(const x of v){if(s<=0)break;s-=x.l.length;c+=x.l.length}return c};
+const catd=()=>{if(V!='catd')return;const b=q('.cd-b');if(b&&!b.dataset.f9){b.dataset.f9=1;b.scrollLeft=b.scrollWidth}const dc=q('.cd-dica');if(dc&&b){const h=b.scrollWidth<=b.clientWidth+1;if(dc.hidden!=h)dc.hidden=h}qa('#v .mvx[data-go]').forEach(e=>alvo(e,e.dataset.go,e.dataset.ga,TX(e)+'. Abrir no mês dele'));const n=qa('#nav button').find(x=>/V='desp'/.test(x.getAttribute('onclick')||''));if(n&&!n.classList.contains('on'))n.classList.add('on')};
+
+const p0=window.dsPost;window.dsPost=function(){const r=p0.apply(this,arguments);try{catd();painel();cats();contas();f9Fit()}catch(e){console.error(e)}return r};
 try{render()}catch(e){}
 })();
