@@ -2,7 +2,10 @@
 const fs=require('fs'),path=require('path'),R=p=>path.join(__dirname,'..',p);
 const src=fs.readFileSync(path.join(__dirname,'build-previa-mv.js'),'utf8');
 const fx=JSON.parse(fs.readFileSync(R('tests/fixture-previa.json'),'utf8'));
-Object.assign(fx.cards[0],{bank:'santander',brand:'Visa',fin4:'0000'});Object.assign(fx.cards[1],{bank:'nubank',brand:'Mastercard',fin4:'1111'});fx.acc[0].bank='itau';fx.acc[1].bank='caixa';
+Object.assign(fx.cards[0],{bank:'santander',brand:'Visa',fin4:'0000'});Object.assign(fx.cards[1],{bank:'nubank',brand:'Mastercard',fin4:'1111'});fx.acc[0].bank='itau';fx.acc[1].bank='caixa';fx.acc[2].bank='santander';fx.acc[3].bank='nubank';
+/* extrato fictício ligado aos lançamentos já pagos */
+[['t1','a1',6000,'2026-12-05','Salário fictício','rec'],['t2','a1',1000,'2026-12-06','Resgate de investimento','rec'],['t4','a1',-400,'2026-12-04','Mercado do mês','pag'],['t7','a1',-500,'2026-12-07','Aporte reserva','pag'],['t10','a1',-180.3,'2026-12-15','Conta de luz','pag'],['t3','a2',50,'2026-12-06','Ajuste de saldo','rec'],['t8','a2',-30,'2026-12-09','Ajuste de saldo','pag']].forEach(([t,a,v,d,n,k],i)=>fx.mv.push({id:'mv'+i,a,v,d,n,t:k,r:'p:'+t+'2026-12'}));
+[['Pets',35],['Saúde',55],['Viagem',75]].forEach(([c,v],i)=>{fx.cats.push({n:c,lim:0,col:['#ff9f43','#2fcf8a','#4b7bec'][i]});fx.tx.push({id:'n'+i,desc:'Gasto '+c,val:v,type:'out',d:'2026-12-18',cat:c,acc:'a1',paid:false})});
 /* faturas antigas pagas, para a de dezembro ficar em evidência */
 [['c1','2026-07',40],['c1','2026-08',40],['c1','2026-09',40],['c1','2026-10',40],['c1','2026-11',240],['c2','2026-11',150]].forEach(([cid,m,v],i)=>fx.fp.push({id:'z'+i,cid,m,v,d:m+'-28',a:'a1',at:3+i}));
 fx.tx.push({id:'v9',desc:'Compra 28/12 (depois de fechar)',val:70,type:'out',d:'2026-12-28',cat:'Lazer',card:'c2',paid:false});

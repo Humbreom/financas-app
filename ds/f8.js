@@ -13,10 +13,14 @@ window.f8Seal=seal;
 const fin=c=>/^\d{4}$/.test(c.fin4||'')?c.fin4:'';
 window.f8Fin=c=>fin(c)?' ·· '+fin(c):'';
 window.fin4=s=>{const d=String(s||'').replace(/\D/g,'');return d.length>=4?d.slice(-4):''};/* se colarem o número inteiro, só os 4 últimos ficam */
-/* cor do banco escurecida até o branco ter contraste AA com folga em qualquer ponto do degradê */
+/* cor fiel do banco: a cor não é escurecida para caber texto branco; quem muda é o TEXTO (branco ou preto), sempre com contraste AA (4,5) nos dois pontos do degradê */
 const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]},lum=c=>{const f=c.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*f[0]+.7152*f[1]+.0722*f[2]},css=c=>'rgb('+c.map(Math.round).join(',')+')';
-const skin=n=>{const b=bankOf(n);if(!b)return null;let c=rgb(b[2]);while(1.05/(lum(c)+.05)<5.8)c=c.map(v=>v*.95);return{a:css(c),b:css(c.map(v=>v*.52)),tx:{nubank:'arco',santander:'onda',itau:'grade',caixa:'corte',bradesco:'onda',bb:'corte',inter:'arco',c6:'linhas'}[b[0]]||['arco','onda','grade','corte','linhas'][b[0].charCodeAt(0)%5],n:b[1]}};
+window.f8SkinHex=h=>{const c=rgb(/^#[0-9a-f]{6}$/i.test(h)?h:'#6b6b8a'),w=1.05/(lum(c)+.05)>=4.5;let a=c;if(!w)while((lum(a)+.05)/.05<4.6)a=a.map(v=>v+(255-v)*.04);return{a:css(a),b:css(w?a.map(v=>v*.74):a.map(v=>v+(255-v)*.16)),i:w?'#ffffff':'#000000',dk:!w}};
+const TEX={nubank:'arco',santander:'onda',itau:'arco',caixa:'corte',bradesco:'onda',bb:'corte',inter:'arco',c6:'linhas'},ACC={caixa:'#F7941E'};
+const skin=n=>{const b=bankOf(n);if(!b)return null;return Object.assign(f8SkinHex(b[2]),{tx:TEX[b[0]]||['arco','onda','grade','corte','linhas'][b[0].charCodeAt(0)%5],n:b[1],ac:ACC[b[0]]||''})};
 window.f8Skin=skin;
+/* selo com inicial: letra que contrasta com a cor */
+BANKS.forEach(b=>{const L=x=>lum(rgb(x.length==4?'#'+[...x.slice(1)].map(y=>y+y).join(''):x)),p=L(b[2]),t=L(b[3]);if((Math.max(p,t)+.05)/(Math.min(p,t)+.05)<4.5)b[3]=f8SkinHex(b[2]).i});
 const BRAND=['Visa','Mastercard','Elo','American Express','Hipercard','Outra'];
 window.f8Brands=()=>[['','—']].concat(BRAND.map(x=>[x,x]));
 const POP=['nubank','santander','itau','caixa','bradesco','bb','inter','c6','mp','picpay'];
@@ -27,7 +31,7 @@ const small=(f,z)=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new I
 window.f8Up=async inp=>{const f=inp.files&&inp.files[0],k=keyOf(fk());if(!f)return;if(!k){toast('Escolha o banco antes da imagem.');return}try{const o=ls('finBancoImg',{});o[k]=await small(f,128);put('finBancoImg',o)}catch(e){toast('Não consegui ler essa imagem.')}inp.value='';f8Prev()};
 window.f8Rm=()=>{const o=ls('finBancoImg',{});delete o[keyOf(fk())];put('finBancoImg',o);f8Prev()};
 /* cartão visual: usado na aba Cartões e na prévia do cadastro */
-const paint=(card,c)=>{const s=skin(c.bank||c.n);card.classList.remove('f8-arco','f8-onda','f8-grade','f8-corte','f8-linhas');card.classList.toggle('f8-sk',!!s);if(s){card.style.setProperty('--f8a',s.a);card.style.setProperty('--f8b',s.b);card.classList.add('f8-'+s.tx)}
+const paint=(card,c)=>{const s=skin(c.bank||c.n);card.classList.remove('f8-arco','f8-onda','f8-grade','f8-corte','f8-linhas');card.classList.toggle('f8-sk',!!s);card.classList.toggle('f8-dk',!!(s&&s.dk));card.classList.toggle('f8-ac',!!(s&&s.ac));if(s){card.style.setProperty('--f8i',s.i);card.style.setProperty('--f8x',s.ac||'transparent');card.style.setProperty('--f8a',s.a);card.style.setProperty('--f8b',s.b);card.classList.add('f8-'+s.tx)}
  const ch=card.querySelector('.cc-chip');if(ch&&(s||safe(ls('finBancoImg',{})[keyOf(c.bank||c.n)]))){const t=D.createElement('span');t.innerHTML=seal(c);const e=t.firstElementChild;e.classList.add('f8-lg');ch.replaceWith(e)}
  let l=card.querySelector('.f8-id');const f=fin(c),tx=(s?'<span>'+esc(s.n)+'</span>':'')+(c.brand?'<span>'+esc(c.brand)+'</span>':'')+(f?'<span aria-label="final '+f+'">•••• '+f+'</span>':'');if(tx&&!l){l=D.createElement('div');l.className='f8-id';card.querySelector('.cc-top').after(l)}if(l)l.innerHTML=tx};
 window.f8Prev=()=>{const h=$('f8pv');const rm=$('f8rm');if(rm)rm.hidden=!ls('finBancoImg',{})[keyOf(fk())];if(!h)return;const F=$('fm').elements,c={bank:F.bank.value,n:F.n.value||'Meu cartão',brand:F.brand.value,fin4:fin4(F.fin4.value)};h.innerHTML='<div class="cc-card"><div class="cc-top"><span class="cc-chip"></span><span class="cc-n">'+esc(c.n)+'</span></div><div class="cc-meta"><span>Fecha dia <b>'+esc(F.close.value||'—')+'</b></span><span>Vence dia <b>'+esc(F.due.value||'—')+'</b></span></div></div>';paint(h.firstElementChild,c)};

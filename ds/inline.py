@@ -21,4 +21,12 @@ if '<script id="f8-js">' not in s:
     i=s.rindex('</body>');s=s[:i]+'<script id="f8-js">\n</script>\n'+s[i:]
 s=re.sub(r'(<style id="f8-css">\n).*?(</style>)',lambda m:m.group(1)+fc+m.group(2),s,flags=re.S)
 s=re.sub(r'(<script id="f8-js">\n).*?(</script>)',lambda m:m.group(1)+fj+m.group(2),s,flags=re.S)
+# bloco f9 (contas, Painel clicável, painéis adaptáveis): por último
+gc=open('ds/f9.css',encoding='utf-8').read();gj=open('ds/f9.js',encoding='utf-8').read()
+if '<style id="f9-css">' not in s:
+    i=s.index('</style>',s.index('<style id="f8-css">'))+len('</style>');s=s[:i]+'<style id="f9-css">\n</style>'+s[i:]
+if '<script id="f9-js">' not in s:
+    i=s.rindex('</body>');s=s[:i]+'<script id="f9-js">\n</script>\n'+s[i:]
+s=re.sub(r'(<style id="f9-css">\n).*?(</style>)',lambda m:m.group(1)+gc+m.group(2),s,flags=re.S)
+s=re.sub(r'(<script id="f9-js">\n).*?(</script>)',lambda m:m.group(1)+gj+m.group(2),s,flags=re.S)
 open(p,'w',encoding='utf-8').write(s);print('inline ok')
