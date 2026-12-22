@@ -42,7 +42,7 @@ const p0=window.dsPost;window.dsPost=function(){const r=p0.apply(this,arguments)
 const af=A.fat;A.fat=function(cid){const r=af.apply(this,arguments);try{const c=S.cards.find(x=>x.id==cid),h=$('fm').querySelector(':scope>b');if(c&&h&&!$('fm').querySelector('.f8-who'))h.insertAdjacentHTML('afterend','<div class="f8-who">'+seal(c)+'<span>'+esc(c.n)+esc(f8Fin(c))+'</span></div>')}catch(e){}return r};
 
 /* ---------- lançamento rápido: em qual fatura a compra entra ---------- */
-window.f8Fat=(cid,d)=>{const c=S.cards.find(x=>x.id==cid);if(!c||!d)return'';const f=+d.slice(8)>+c.close?nm(d.slice(0,7),1):d.slice(0,7),ld=new Date(+f.slice(0,4),+f.slice(5),0).getDate(),v=dueD(c,f),p=x=>String(x).padStart(2,'0');return'Entra na fatura de <b>'+fmtM(f)+'</b> · fecha '+p(Math.min(+c.close,ld))+'/'+f.slice(5)+' · vence '+v.slice(8)+'/'+v.slice(5,7)};
+window.f8Fat=(cid,d)=>{const c=S.cards.find(x=>x.id==cid);if(!c||!d)return'';const f=cicloM(d,c),ld=new Date(+f.slice(0,4),+f.slice(5),0).getDate(),v=dueD(c,f),p=x=>String(x).padStart(2,'0');return'Entra na fatura de <b>'+fmtM(f)+'</b> · fecha '+p(Math.min(+c.close,ld))+'/'+f.slice(5)+' · vence '+v.slice(8)+'/'+v.slice(5,7)};
 
 /* ---------- foto da pessoa na confirmação ---------- */
 const fotos=()=>ls('finFotos',{});
