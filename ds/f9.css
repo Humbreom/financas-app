@@ -3,7 +3,7 @@ html[data-ds]{--hero-bad:#FF7070}html[data-ds][data-mode=c]{--bad:#C2121F!import
 html[data-ds] .ds-t:has(.v.bad):not(.fim){background:#081D23}
 .f9-t{cursor:pointer;-webkit-tap-highlight-color:transparent}.f9-t:focus-visible{outline:3px solid var(--tx);outline-offset:2px;border-radius:12px}.ds-hero .f9-t:focus-visible{outline-color:var(--lime)}
 .ds-hero .big.f9-t{width:max-content;max-width:100%}
-.ds-t.f9-t{position:relative;padding-right:24px}.ds-t.f9-t::after,.ds-health.f9-t::after{content:'';position:absolute;right:12px;top:16px;width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}.ds-health.f9-t{position:relative;padding-right:28px}.ds-health.f9-t::after{top:calc(50% - 4px);color:var(--hero-mu)}
+.ds-t.f9-t{position:relative}.ds-t.f9-t .l{padding-right:14px}/* recuo só no rótulo: o valor usa a caixa inteira */.ds-t.f9-t::after,.ds-health.f9-t::after{content:'';position:absolute;right:12px;top:16px;width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}.ds-health.f9-t{position:relative;padding-right:28px}.ds-health.f9-t::after{top:calc(50% - 4px);color:var(--hero-mu)}
 .dg h3.f9-t{min-height:44px;margin:-8px 0 0!important;justify-content:flex-start!important;gap:8px}.dg h3.f9-t::after{content:'';width:7px;height:7px;border:solid var(--mu);border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
 .dg .row.f9-t,.dg .ct-r.f9-t,.dg [data-go=card].f9-t{border-radius:10px}
 @media(hover:hover){.dg .row.f9-t:hover,.dg .ct-r.f9-t:hover,.dg [data-go=card].f9-t:hover,.f9-cat:hover{background:color-mix(in srgb,var(--tx) 6%,transparent)}.ds-t.f9-t:hover,.ds-health.f9-t:hover{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}}
