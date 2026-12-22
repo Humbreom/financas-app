@@ -29,4 +29,17 @@ if '<script id="f9-js">' not in s:
     i=s.rindex('</body>');s=s[:i]+'<script id="f9-js">\n</script>\n'+s[i:]
 s=re.sub(r'(<style id="f9-css">\n).*?(</style>)',lambda m:m.group(1)+gc+m.group(2),s,flags=re.S)
 s=re.sub(r'(<script id="f9-js">\n).*?(</script>)',lambda m:m.group(1)+gj+m.group(2),s,flags=re.S)
+# bloco f10 (importação do banco): por último
+xc=open('ds/f10.css',encoding='utf-8').read();xj=open('ds/f10.js',encoding='utf-8').read()
+if '<style id="f10-css">' not in s:
+    i=s.index('</style>',s.index('<style id="f9-css">'))+len('</style>');s=s[:i]+'<style id="f10-css">\n</style>'+s[i:]
+if '<script id="f10-js">' not in s:
+    i=s.rindex('</body>');s=s[:i]+'<script id="f10-js">\n</script>\n'+s[i:]
+s=re.sub(r'(<style id="f10-css">\n).*?(</style>)',lambda m:m.group(1)+xc+m.group(2),s,flags=re.S)
+s=re.sub(r'(<script id="f10-js">\n).*?(</script>)',lambda m:m.group(1)+xj+m.group(2),s,flags=re.S)
+# bloco f11 (compra no dia do fechamento): por último
+xj=open('ds/f11.js',encoding='utf-8').read()
+if '<script id="f11-js">' not in s:
+    i=s.rindex('</body>');s=s[:i]+'<script id="f11-js">\n</script>\n'+s[i:]
+s=re.sub(r'(<script id="f11-js">\n).*?(</script>)',lambda m:m.group(1)+xj+m.group(2),s,flags=re.S)
 open(p,'w',encoding='utf-8').write(s);print('inline ok')
