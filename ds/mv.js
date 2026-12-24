@@ -36,7 +36,7 @@ const count=(el,from,dur)=>{if(RM()||!el||from==null)return;const p=parse(el.tex
   const s=split(tg),txt=s.r.replace(INT,p.k=='m'?Math.round(v).toLocaleString('pt-BR'):String(Math.round(v)));tg.setAttribute('data-mvi',txt);tg.setAttribute('data-mvc',s.c)};
  const go=now=>{if(!el.isConnected){unc(tg);return}if(t0==null)t0=now;const x=Math.min(1,(now-t0)/dur);if(x>=1){unc(tg);return}const e=1-Math.pow(1-x,3);paint(fr+(to-fr)*e);requestAnimationFrame(go)};
  queueMicrotask(()=>{if(!el.isConnected)return;paint(fr);requestAnimationFrame(go)})};
-const OPEN_N='.ds-hero .big,.ds-t .v,.gr-p,.ds-health b,.cc-big,.pt-liq b,.pq-n b';
+const OPEN_N='.ds-hero .big,.ds-t .v,.gr-p,.ds-health b,.cc-big,.pt-liq b,.pq-n b,.pn-n,.pn-rb b,.pn-T';
 const CHG_N=OPEN_N+',.lx-foot b,.foot>span>b,.lx-h>b,.ct-h .v,.mt-h b,.tot b';
 const numKey=(el,i)=>i;
 const numSnap=()=>{const o=[];D.querySelectorAll('#v :is('+CHG_N+')').forEach(el=>{const p=parse(el.textContent);o.push(p?{s:sel(el),v:p.v}:null)});return o};
