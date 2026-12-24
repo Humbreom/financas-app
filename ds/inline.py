@@ -42,4 +42,18 @@ xj=open('ds/f11.js',encoding='utf-8').read()
 if '<script id="f11-js">' not in s:
     i=s.rindex('</body>');s=s[:i]+'<script id="f11-js">\n</script>\n'+s[i:]
 s=re.sub(r'(<script id="f11-js">\n).*?(</script>)',lambda m:m.group(1)+xj+m.group(2),s,flags=re.S)
+# bloco v9 (visual único): só estilo, sempre por último
+import base64
+vc=open('ds/v9.css',encoding='utf-8').read().replace('@@JAKARTA@@',base64.b64encode(open('ds/jakarta-latin.woff2','rb').read()).decode())
+if '<style id="v9-css">' not in s:
+    i=s.index('</style>',s.index('<style id="f10-css">'))+len('</style>');s=s[:i]+'<style id="v9-css">\n</style>'+s[i:]
+s=re.sub(r'(<style id="v9-css">\n).*?(</style>)',lambda m:m.group(1)+vc+m.group(2),s,flags=re.S)
+# Painel-modelo
+for k,tag,ext in (('pn','style','css'),('pn','script','js'),('pn2','script','js')):
+    body=open('ds/'+k+'.'+ext,encoding='utf-8').read();o='<%s id="%s-%s">'%(tag,k,ext);f='</%s>'%tag
+    if o not in s:
+        if ext=='css': i=s.index('</style>',s.index('<style id="v9-css">'))+8
+        else: i=s.rindex('</body>')
+        s=s[:i]+o+'\n'+f+s[i:]
+    a=s.index(o)+len(o);b=s.index(f,a);s=s[:a]+'\n'+body+s[b:]
 open(p,'w',encoding='utf-8').write(s);print('inline ok')

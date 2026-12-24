@@ -1,0 +1,138 @@
+/* Bloco v9 (24/12/2026): visual único. Só aparência: nenhum cálculo, texto ou ação muda aqui.
+   Fonte: Plus Jakarta Sans, SIL Open Font License 1.1 (ds/jakarta-OFL.txt), embutida para ser igual no iPhone e no computador. */
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,@@JAKARTA@@) format('woff2')}
+html[data-ds]{--gap:12px;--mint:#8FE6B5;--ln:color-mix(in srgb,var(--bd) 80%,transparent)}
+/* paleta: branco e grafite neutros, verde-limão como assinatura. Sem azul-petróleo nas superfícies. */
+html[data-ds][data-mode=c]{--bg:#F5F6F0!important;--pn:#FFFFFF!important;--pn2:#EEF0E7!important;--bd:#DCDFD1!important;--tx:#171A13!important;--mu:#53594A!important;--ac:#171A13!important;--ok:#3C6A08!important;--bad:#BE2F30!important;--on-lime:#171A13;--hero:#C8F031;--hero-2:#FFFFFF;--hero-tx:#171A13;--hero-mu:#3D4431;--hero-ok:#355F05;--hero-bad:#B3282A}
+html[data-ds][data-mode=e]{--bg:#0E100C!important;--pn:#191C16!important;--pn2:#262A20!important;--bd:#363B2E!important;--tx:#F5F6EE!important;--mu:#BEC3B2!important;--ok:#B4E35C!important;--bad:#FF8078!important;--on-lime:#171A13;--hero:#1E2219;--hero-2:#2B3024;--hero-tx:#F5F6EE;--hero-mu:#CBD0BF;--hero-ok:#C8F031;--hero-bad:#FF8078}
+html[data-ds] .ds-hero{--hero-mu:#3D4431}html[data-ds][data-mode=e] .ds-hero{--hero-mu:#CBD0BF}
+html[data-ds] :is(button,input,select,textarea){font-family:var(--f-ui)!important}
+
+/* superfícies: um cartão só, mesma folga entre todos */
+html[data-ds] .c{border-radius:var(--r-l)!important}
+html[data-ds][data-mode=c] .c,html[data-ds][data-mode=c] .mpill,html[data-ds][data-mode=c] .sc2{box-shadow:0 1px 2px rgba(23,26,19,.05),0 6px 20px -14px rgba(23,26,19,.22)!important}
+html[data-ds][data-mode=e] .c{box-shadow:inset 0 0 0 1px rgba(255,255,255,.035)!important}
+html[data-ds] #v>.c+.c,html[data-ds] #v>.g+.c,html[data-ds] #v>.c+.g,html[data-ds] #v>.ds-hero+.c,html[data-ds] #v>.ds-hero+.g{margin-top:var(--gap)!important}
+html[data-ds] #v .c>h3:first-child{font-size:17px!important;font-weight:750;letter-spacing:-.015em;line-height:1.25}
+html[data-ds] .dg .row{border-radius:0!important;border-bottom:1px solid var(--ln)!important;padding:9px 0}
+html[data-ds] .dg .row:last-child{border-bottom:0!important}
+
+/* resumo: limão com blocos brancos no claro; grafite com número limão no escuro */
+html[data-ds] .ds-hero{background:var(--hero)!important}
+html[data-ds][data-mode=e] .ds-hero{box-shadow:inset 0 0 0 1px rgba(200,240,49,.22)}
+html[data-ds][data-mode=e] .ds-hero .big:not(.neg),html[data-ds][data-mode=e] .ds-hero .big:not(.neg) .mz{color:var(--lime)!important}
+html[data-ds] .ds-t:has(.v.bad):not(.fim){background:var(--hero-2)}
+html[data-ds][data-mode=c] .ds-t.fim:not(.neg){background:#171A13;color:#F5F6EE}
+html[data-ds][data-mode=c] .ds-t.fim:not(.neg) :is(.l,.s),html[data-ds][data-mode=c] .ds-t.fim:not(.neg)::after{color:#DDE1D2!important}
+html[data-ds][data-mode=c] .ds-t.fim:not(.neg) .v,html[data-ds][data-mode=c] .ds-t.fim:not(.neg) .v *{color:#C8F031!important}
+html[data-ds][data-mode=c] .ds-t.fim.neg,html[data-ds][data-mode=c] .ds-t.fim.neg *{color:#FFF!important}
+html[data-ds] .ds-hero .big{letter-spacing:-.045em;font-weight:800}
+html[data-ds] .ds-t{border-radius:18px}
+html[data-ds] .ds-t .v{letter-spacing:-.025em}
+html[data-ds] .ds-t .s{line-height:1.4}
+
+/* ação principal em limão; dentro do resumo limão ela fica grafite */
+html[data-ds] .b:not(.g2):not(.pg):not(.lim){background:var(--lime)!important;color:var(--on-lime)!important;box-shadow:inset 0 0 0 1px rgba(23,26,19,.14)!important}
+html[data-ds][data-mode=c] .ds-hero .b:not(.g2):not(.pg){background:#171A13!important;color:#F5F6EE!important}
+
+/* cartão de crédito sem imagem do banco */
+html[data-ds] .cc-card:not(.f8-sk){background:var(--cc)!important;color:var(--tx);box-shadow:inset 0 0 0 1px var(--ccb)}
+html[data-ds][data-mode=c]{--cc:linear-gradient(135deg,#F3FBD3,#E4F6A0);--ccb:rgba(23,26,19,.10)}html[data-ds][data-mode=e]{--cc:linear-gradient(135deg,#262B1F,#1E2219);--ccb:rgba(200,240,49,.24)}
+html[data-ds] .cc-card:not(.f8-sk) :is(.cc-l,.cc-row,.cc-meta){color:var(--hero-mu)}
+html[data-ds] .cc-card:not(.f8-sk) :is(.cc-row b:not(.bad),.cc-meta b,.cc-big .mz,.cc-big span){color:var(--tx)!important}
+html[data-ds] .cc-card:not(.f8-sk) .cc-row :is(.bad,.bad .mz){color:var(--hero-bad)!important}
+html[data-ds] .cc-card:not(.f8-sk) .cc-st{background:var(--tx);color:var(--bg)}
+html[data-ds] .cc-card:not(.f8-sk) .cc-pb{background:color-mix(in srgb,var(--tx) 14%,transparent)}
+html[data-ds][data-mode=c] .cc-card:not(.f8-sk) .cc-pb i{background:#171A13}
+html[data-ds] .cc-card:not(.f8-sk)::after{border-color:rgba(200,240,49,.30)}
+html[data-ds][data-mode=e] .cc-card:not(.f8-sk)::after{border-color:rgba(200,240,49,.10)}
+
+/* confirmação com rei e cavalo: grafite, para o ouro e a prata brilharem */
+html[data-ds] .mv-ok{--hero:#171A13;--hero-2:#2B3024;--hero-tx:#F5F6EE;--hero-mu:#CBD0BF;--hero-ok:#C8F031;--hero-bad:#FF8078}
+
+/* botões: uma altura, uma forma */
+html[data-ds] #v .b:not(.lim),html[data-ds] #v .pg{min-height:44px!important;padding:0 16px!important;font-weight:700!important;font-size:13.5px!important;letter-spacing:-.005em}
+html[data-ds] #v .pg{min-width:72px}
+html[data-ds] .b.g2,html[data-ds] .chip{border:0!important}
+html[data-ds] #v .chip{min-height:44px;padding:0 14px;font-weight:650;font-size:13px;background:var(--pn2)!important;color:var(--tx)!important}
+html[data-ds] #v .chip.on{background:var(--tx)!important;color:var(--bg)!important}
+html[data-ds] :is(button,summary,[role=button]):focus-visible{outline:3px solid var(--tx)!important;outline-offset:2px}
+html[data-ds] #v .c a:not(.b){color:var(--tx);font-weight:700;text-underline-offset:3px}
+
+/* siglas das contas: a mesma cor escolhida, escurecida até a letra branca ficar legível */
+html[data-ds] .ic[style*="hsl("]{background-image:linear-gradient(rgba(10,12,8,.34),rgba(10,12,8,.34))!important}
+
+/* botão claro fora de cartão fica branco, senão some no fundo */
+html[data-ds] header .b.g2,html[data-ds] #v>:not(.c):not(.ds-hero):not(.g):not(.dg)>.b.g2,html[data-ds] #v>.b.g2{background:var(--pn)!important;color:var(--tx)!important}
+html[data-ds][data-mode=c] header .b.g2,html[data-ds][data-mode=c] #v>:not(.c):not(.ds-hero):not(.g):not(.dg)>.b.g2{box-shadow:inset 0 0 0 1px var(--bd)!important}
+
+/* mês */
+html[data-ds] .mpill{padding:2px!important}
+html[data-ds] .mlab{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px;height:44px;padding:0 16px!important;line-height:1!important;font-family:var(--f-ui)}
+html[data-ds] .mlab .mm{font-size:15px!important;font-weight:750;line-height:1!important;color:var(--tx)}
+html[data-ds] .mlab .yy{font-size:13px!important;font-weight:600;line-height:1!important;letter-spacing:0!important;color:var(--mu);margin:0!important}
+
+/* busca, filtros e campos */
+html[data-ds] .ftg,html[data-ds] .ftg.act{border:0!important;border-radius:999px!important;background:var(--pn2)!important;color:var(--tx)!important;font-weight:700;font-size:13px}
+html[data-ds] .ftg.act{box-shadow:inset 0 0 0 1.5px var(--tx)}
+html[data-ds] #v .fbar :is(input,select){border-radius:999px;border:0;background-color:var(--pn2)}
+html[data-ds] #v :is(input,textarea)::placeholder{color:var(--mu);opacity:1}
+html[data-ds] .fclrw:empty{display:none}
+
+html[data-ds] #v .fbar .seg{border:0!important;border-radius:999px;background:var(--pn2);padding:3px}
+html[data-ds] #v .fbar .sg{border-radius:999px;background:transparent!important;color:var(--mu)!important;font-weight:650}
+html[data-ds] #v .fbar .sg.on{background:var(--pn)!important;color:var(--tx)!important}
+html[data-ds] #v .fbar .seg:not(.ds-dflt) .sg.on{background:var(--tx)!important;color:var(--bg)!important}
+
+/* listas */
+html[data-ds] .lx-h{padding-top:14px;letter-spacing:.03em}
+html[data-ds] .lx-r{border-bottom-color:var(--ln)}
+html[data-ds] .lx-so select{font-size:13.5px!important}
+html[data-ds] .lx-so{margin-top:-14px}
+html[data-ds] .lx-card{overflow:clip}
+html[data-ds] table.tx td{border-color:var(--ln)}
+
+/* previsão: "com variáveis" quebra em vez de passar por cima das saídas */
+html[data-ds] .pj-r{align-items:start;border-top-color:var(--ln)}
+html[data-ds] .pj-r .mz,html[data-ds] .pj-f b{white-space:nowrap}
+
+/* calendário */
+html[data-ds] .cg{gap:5px}
+html[data-ds] .cd{border:0!important;border-radius:14px;padding:7px 5px 6px;align-items:center;text-align:center;font-weight:650;min-height:58px;outline:0;background:color-mix(in srgb,var(--pn2) 62%,var(--pn))}
+html[data-ds] .cd b{font-size:13px;font-weight:700}
+html[data-ds] .cd span{max-width:100%;white-space:nowrap;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+html[data-ds] .cd.l{box-shadow:inset 0 0 0 1.5px var(--bad)}
+html[data-ds] .cd.t{box-shadow:inset 0 0 0 2px var(--tx)}
+html[data-ds] .cd.s{background:var(--tx)!important;color:var(--bg)!important}
+html[data-ds] .cd.s :is(b,span){color:var(--bg)!important}
+
+/* menu do computador */
+@media(min-width:701px){
+ html[data-ds] #nav{border-top:0!important;padding:22px 14px;gap:4px;border-right:1px solid var(--ln)!important}
+ html[data-ds] #nav button{border:0!important;box-shadow:none!important;border-radius:14px!important;min-height:46px;font-size:14.5px;padding:0 10px}
+ html[data-ds] #nav button:hover{background:color-mix(in srgb,var(--pn2) 60%,transparent)!important}
+ html[data-ds] #nav button.on{background:var(--pn2)!important}
+ html[data-ds] #nav button i{width:38px;height:30px;flex:none}
+ html[data-ds] header>div:last-child{font-size:0;gap:6px;flex-wrap:nowrap}
+ html[data-ds] header>div:last-child>.b{min-height:42px;padding:0 13px;white-space:nowrap;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+ html[data-ds] header>div:last-child>.b:nth-of-type(n+4):not(.keep){display:none}
+ html[data-ds] header>div:last-child>.b svg{margin:0;vertical-align:middle}
+}
+/* celular: cabeçalho mais baixo, dinheiro aparece antes */
+@media(max-width:700px){
+ html[data-ds] #st{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;display:block!important;font-size:11.5px!important;line-height:18px}
+ html[data-ds] #st::before{display:inline-block;margin-right:6px;vertical-align:1px}
+ html[data-ds]:not([data-v=dash]) header h1 .totw{height:30px}
+ html[data-ds] .fbar:not(.open){grid-template-columns:minmax(0,1fr) auto 48px!important}
+ html[data-ds] .fbar:not(.open)>:is(label.fsearch,.ftg,label.fcalc){grid-column:auto!important}
+ html[data-ds] .ftg{padding:0 16px!important}
+ html[data-ds] .chip{white-space:nowrap}
+ html[data-ds] #nav button{font-size:10.5px;letter-spacing:-.01em}
+ .pj-r{grid-template-columns:52px max-content minmax(0,1fr)!important;gap:8px!important}
+ html[data-ds] .pj-cv{white-space:normal!important;line-height:1.35}
+}
+@media(max-width:400px){html[data-ds] .ds-t .v{font-size:19px}}
+@media(max-width:379px){html[data-ds] .ds-t .v{font-size:17.5px}html[data-ds] #v .b:not(.lim),html[data-ds] #v .pg{padding:0 13px!important}html[data-ds] #nav button{font-size:9.8px!important;letter-spacing:-.025em!important}html[data-ds] .cg{gap:3px}html[data-ds] .cd{padding:7px 1px 6px}html[data-ds] .cd span{font-size:10.5px}}
+@media print{html[data-ds] .c{box-shadow:none!important}}
+/* lápis e lixeira pequenos: área de toque maior sem mudar o desenho */
+@media(max-width:700px){html[data-ds] #v :is(.c,.g) button.x{position:relative}html[data-ds] #v :is(.c,.g) button.x::after{content:'';position:absolute;inset:-10px -4px}}

@@ -15,7 +15,7 @@ await t('Painel, Despesas e Relatório usam o mesmo total de saídas',E(`const m
 await t('resultado do mês = entradas − saídas (mesma base do resumo)',E(`const f=finMes('2026-12'),L=items('2026-12');return eq(f.res,sum(L,'in')-sum(L,'out'))||{res:f.res,resumo:sum(L,'in')-sum(L,'out')}`));
 await t('resgate e ajuste não inflam receitas do mês',E(`const f=finMes('2026-12');return f.rcT!=null&&eq(f.rcT,6000)||{receitas:f.rcT,entradas:f.eT}`));
 await t('aporte, ajuste e dívida não inflam despesas de consumo',E(`const f=finMes('2026-12');return f.dcT!=null&&eq(f.dcT,3470.30-500-30-200)||{consumo:f.dcT,saidas:f.sT}`));
-await t('gastos por categoria não mostram investimento',E(`V='dash';render();const h=document.getElementById('v').innerText;const i=h.indexOf('Gastos por categoria');const seg=h.slice(i,i+600);return i>=0&&!/Investimentos/.test(seg)||seg.slice(0,200)`));
+await t('gastos por categoria não mostram investimento',E(`V='dash';render();const h=document.getElementById('v').innerText;const i=h.indexOf('Para onde foi');const seg=h.slice(i,i+600);return i>=0&&!/Investimentos/.test(seg)||seg.slice(0,200)`));
 await t('patrimônio = contas + bens',E(`return eq(accT()+astT(),6580+30000)`));
 await t('meta: guardado ≤ alvo e lida do cadastro',E(`const g=S.goals[0];return g.sv<=g.tgt`));
 await t('saldo previsto no fim do mês = saldo + a entrar − a sair',E(`const f=finMes('2026-12');return eq(f.fim,f.sal+f.ag+f.eP-f.sA)`));
