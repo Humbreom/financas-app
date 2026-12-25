@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),{open}=require('./harness');
 (async()=>{const browser=await chromium.launch();let ok=0,bad=0;const T=(n,r)=>{if(r===true){ok++;console.log('  ok  ',n)}else{bad++;console.log('  FALHA',n,'→',JSON.stringify(r))}};
 for(const dk of [0,1])for(const w of [360,390,430]){const {ctx,page}=await open({width:w,dark:dk,browser});const tag=`${w}px ${dk?'escuro':'claro'}`;
- await page.evaluate(()=>{V='dash';render();scrollTo(0,0)});await page.waitForTimeout(150);
+ await page.evaluate(()=>{S.dw=['pagar','fluxo','cats','cartoes','contas','metas'].map(id=>({id,s:id=='fluxo'?3:1}));V='dash';render();scrollTo(0,0)});await page.waitForTimeout(150);
  const r=await page.evaluate(()=>{const nt=document.getElementById('nav').getBoundingClientRect().top,b=s=>{const e=document.querySelector(s);return e?e.getBoundingClientRect().bottom:1e9};
   return {sw:document.documentElement.scrollWidth-innerWidth,al:b('.pn-p .pn-tg'),big:b('.pn-big'),tiles:Math.max(...[...document.querySelectorAll('.pn-s .pn-r')].map(e=>e.getBoundingClientRect().bottom)),nt}});
  T(`${tag}: sem rolagem horizontal`,r.sw<=0||r);

@@ -4,7 +4,7 @@
 /* ---------- ir para ---------- */
 const limpa=(f,k,x)=>{Object.keys(FDEF[k]).forEach(n=>f[n]=Array.isArray(FDEF[k][n])?[]:FDEF[k][n]);Object.assign(f,x)};
 const topo=()=>scrollTo(0,0),pisca=e=>{if(!e)return;e.scrollIntoView({block:'center'});e.classList.remove('f9-fl');void e.offsetWidth;e.classList.add('f9-fl')};
-let CTD=null;
+let CTD=null;window.f9Ctd=v=>v===undefined?CTD:(CTD=v);
 window.f9Go=(k,a)=>{let e=null;
  if(k=='receber'){limpa(FI,'FI',{s:'pend'});V='ent'}
  else if(k=='pagar'||k=='item'){limpa(FD,'FD',{o:'all',s:'pend'});V='desp'}
@@ -65,7 +65,7 @@ window.f9Ext=(a,o)=>{const k=S.bkc===0?{cls:'',st:'',n:f9Conta(a).n}:f9Conta(a),
  +'<div class="ax-a"><button type="button" onclick="A.trf()">Transferir</button><button type="button" onclick="A.bal(\''+a.id+'\')">Editar conta</button></div></section>'
  +'<div class="c ax-m"><h3>Movimentações<span><select aria-label="Período" onchange="EXM=+this.value;render()"><option value="1"'+(o.mes?' selected':'')+'>Só '+fmtM(M)+'</option><option value="0"'+(o.mes?'':' selected')+'>Tudo</option></select></span></h3>'
  +(o.sh.map(x=>'<div class="mvx"><div><b>'+esc(x.n||KN[x.t]||'Movimentação')+'</b><small>'+[dt(x.d),KN[x.t]].filter(Boolean).join(' · ')+'</small></div><div class="mvx-v"><b class="'+(x.v<0?'bad':'ok')+'">'+sg(x.v)+'</b><small>saldo '+(x.bal<0?'−':'')+R(Math.abs(x.bal))+'</small></div>'+(['trf','aj','meta'].includes(x.t)?'<button class="x" aria-label="Desfazer '+esc(x.n||KN[x.t]||'')+'" onclick="A.mvDel(\''+x.id+'\')">🗑</button>':'')+'</div>').join('')||'<p class="mu">Nenhuma movimentação registrada.</p>')
- +(o.mes?'':'<p class="mu" style="font-size:13px">Saldo antes dos registros: '+R(o.op)+'</p>')+'</div>'
+ +(o.mes?'':'<p class="mu" style="font-size:14px">Saldo antes dos registros: '+R(o.op)+'</p>')+'</div>'
  +(o.up.length?'<div class="c ax-m"><h3>A receber nesta conta em '+fmtM(M)+'</h3>'+o.up.map(i=>'<div class="row"><span>'+i.d.slice(8)+'/'+i.d.slice(5,7)+' · '+esc(i.desc)+'</span><b>'+R(i.val)+'</b></div>').join('')+'</div>':'')};
 window.f9Cor=a=>{const b=BANKS.find(x=>x[0]==a.bank&&x[0]!='other'),c=a.col||(b&&b[2])||'#820ad1';return'<details class="c ax-c"><summary>Cor desta conta</summary><label><input type="checkbox"'+(S.bkc!==0?' checked':'')+' onchange="S.bkc=this.checked?1:0;save();render()"> Usar a cor do banco nas telas de conta</label><label>Escolher outra cor <input type="color" value="'+esc(c)+'" onchange="A.bcol(\''+a.id+'\',this.value)"></label>'+(a.col?'<button type="button" class="b g2" onclick="A.bcol(\''+a.id+'\',\'\')">Voltar à cor do banco</button>':'')+'</details>'};
 
