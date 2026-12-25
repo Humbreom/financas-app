@@ -6,6 +6,8 @@ s=re.sub(r'(<style id="ds-css">\n).*?(</style>)',lambda m:m.group(1)+css+m.group
 s=re.sub(r'(<script id="ds-js">\n).*?(</script>)',lambda m:m.group(1)+js+m.group(2),s,flags=re.S)
 # bloco mv (interações): estilo depois do ds-css, script por último
 mc=open('ds/mv.css',encoding='utf-8').read();mj=open('ds/mv.js',encoding='utf-8').read()
+import base64
+for k,a in (('@@PECA_REI@@','rei'),('@@PECA_CAVALO@@','cavalo')):mj=mj.replace(k,base64.b64encode(open('ds/peca-'+a+'.webp','rb').read()).decode())
 if '<style id="mv-css">' not in s:
     i=s.index('</style>',s.index('<style id="ds-css">'))+len('</style>');s=s[:i]+'<style id="mv-css">\n</style>'+s[i:]
 if '<script id="mv-js">' not in s:
@@ -49,7 +51,7 @@ if '<style id="v9-css">' not in s:
     i=s.index('</style>',s.index('<style id="f10-css">'))+len('</style>');s=s[:i]+'<style id="v9-css">\n</style>'+s[i:]
 s=re.sub(r'(<style id="v9-css">\n).*?(</style>)',lambda m:m.group(1)+vc+m.group(2),s,flags=re.S)
 # Painel-modelo
-for k,tag,ext in (('pn','style','css'),('pn','script','js'),('pn2','script','js'),('dia','script','js')):
+for k,tag,ext in (('pn','style','css'),('pn','script','js'),('pn2','script','js'),('aud','script','js'),('dia','script','js')):
     body=open('ds/'+k+'.'+ext,encoding='utf-8').read();o='<%s id="%s-%s">'%(tag,k,ext);f='</%s>'%tag
     if o not in s:
         if ext=='css': i=s.index('</style>',s.index('<style id="v9-css">'))+8
