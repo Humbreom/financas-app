@@ -88,7 +88,7 @@ let pV=null,pM=null;const last={};
 const _r=render;render=function(){let pre=null;try{pre={V:pV,M:pM,rows:rowSnap(),nums:numSnap(),nav:navRect()};pre.rows.forEach(o=>{if(o.vt+o.h>0&&o.vt<innerHeight)o.cs=look(o.el)})}catch(e){}
  const res=_r.apply(this,arguments);
  try{const opened=pre.V!==V,typing=Date.now()-lastInput<300,same=!opened&&pre.M===M;
-  if(opened){navSlide(pre.nav);charts();if(!RM())D.querySelectorAll('#v :is('+OPEN_N+')').forEach(el=>{const p=parse(el.textContent);if(p&&el.getBoundingClientRect().top<innerHeight)count(el,0,350)});wins()}
+  if(opened){navSlide(pre.nav);charts();/* Fila 2: ao abrir, o valor certo aparece de imediato; nada conta a partir de zero */wins()}
   else if(!typing){const now=[...D.querySelectorAll('#v :is('+CHG_N+')')];now.forEach((el,i)=>{const o=pre.nums[i],p=parse(el.textContent);if(o&&p&&o.s==sel(el)&&o.v!==p.v)count(el,o.v,300)});if(same)lists(pre.rows);wins()}
   empties()}catch(e){}
  pV=V;pM=M;return res};
