@@ -181,3 +181,30 @@
 .mv-ok.mv-gone{opacity:0!important;animation:none!important;transition:none!important}
 .mv-ok.mv-gone *{animation:none!important}
 .mv-hit{position:fixed;z-index:1199;pointer-events:auto;background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+
+/* 7.10: confirmação grande, 4 s. O tamanho da peça (--mvph) e do valor é calculado para nunca cobrir o Desfazer */
+.mv-ok{box-sizing:border-box;width:min(calc(100vw - 28px),460px);gap:10px;padding:22px 20px 16px;border-radius:32px;justify-items:stretch}
+.mv-ok>*{justify-self:center}
+.mv-ok .mv-pc{width:calc(var(--mvph,200px)*.9);height:var(--mvph,200px)}
+.mv-ok .mv-pc img,.mv-ok .mv-pc svg.mv-piece{width:auto;height:100%;max-width:100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.mv-ok .mv-pc img.f8-face{width:calc(var(--mvph,200px)*.86)!important;height:calc(var(--mvph,200px)*.86)!important}
+.mv-ok .mv-aura{inset:-12%}.mv-ok .mv-p{width:9px;height:9px;margin:-4.5px}
+.mv-ok .mv-pc>.mv-ck{width:min(120px,var(--mvph,120px));height:min(120px,var(--mvph,120px))}
+.mv-ok .mv-rg{font-size:16px;gap:8px}.mv-ok .mv-rg svg{width:24px;height:24px}
+.mv-ok .mv-v{justify-self:stretch;font-size:58px;line-height:1.05;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;padding:2px 0}
+.mv-ok .mv-k{font-size:18px;font-weight:650;color:var(--hero-tx,#F6F2EA);max-width:100%;gap:9px}.mv-ok .mv-k i{width:12px;height:12px}
+.mv-tm{width:100%;height:5px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:6px}.mv-tm i{display:block;height:100%;border-radius:9px;background:var(--mvpc,#E9B949);transform-origin:0 50%}
+.mv-tq{font-size:14px;font-weight:600;color:var(--hero-mu,#B7CDD0)}
+.mv-ok.mv-lado{width:min(calc(100vw - 28px),580px);grid-template-columns:auto minmax(0,1fr);column-gap:18px;row-gap:4px;padding:14px 20px;border-radius:26px;align-content:center}.mv-lado .mv-pc{grid-row:1/span 5;align-self:center}.mv-lado>:not(.mv-pc){grid-column:2}
+@media (prefers-reduced-motion:no-preference){
+ .mv-tm i{animation:mvTm var(--mvms,4s) linear both}
+ .mv-ok[data-t=in] .mv-pc{animation:mvRei 900ms var(--mv-out) both,mvFloat 1500ms ease-in-out 900ms 2}
+ .mv-ok[data-t=out] .mv-pc{animation:mvCav 900ms var(--mv-out) both,mvFloat 1500ms ease-in-out 900ms 2}
+ .mv-ok .mv-p{animation-duration:900ms;animation-delay:420ms}
+ .mv-ok .mv-v{animation:mvValor 520ms 260ms var(--mv-spring) both}
+}
+@keyframes mvTm{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes mvValor{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+/* rei: cresce, passa um pouco e assenta · cavalo: anda em L, como no xadrez */
+@keyframes mvRei{0%{scale:.35;opacity:0;translate:0 40px;rotate:-8deg}45%{scale:1.1;opacity:1;translate:0 -10px;rotate:4deg}72%{scale:.98;rotate:-2deg;translate:0 0}100%{scale:1;rotate:0deg;translate:0 0}}
+@keyframes mvCav{0%{scale:.7;opacity:0;translate:-34% 62%;rotate:-10deg}20%{opacity:1}55%{scale:1.08;translate:-34% -8%;rotate:-6deg}85%{scale:1.03;translate:3% -4%;rotate:4deg}100%{scale:1;translate:0 0;rotate:0deg}}

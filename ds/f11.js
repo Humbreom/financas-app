@@ -1,6 +1,6 @@
 /* ===== Bloco f11 (22/12/2026): compra no dia do fechamento vai para a próxima fatura. =====
    Só Nubank, de 25/11/2026 em diante, e só depois de confirmar. A regra fica no cartão (fx, fxk, fxt); nenhum lançamento é alterado. */
-(()=>{const INI='2026-11-25',C=v=>Math.round(v*100),limpa=()=>{for(const k in AC)delete AC[k]},copia=o=>JSON.parse(JSON.stringify(o));let msg='';
+(()=>{const INI='2026-11-25',C=v=>Math.round(v*100),limpa=()=>{for(const k in AC)delete AC[k];MMEM.z()},copia=o=>JSON.parse(JSON.stringify(o));let msg='';
 const nus=()=>S.cards.filter(c=>c.bank=='nubank'),dm=d=>d.slice(8)+'/'+d.slice(5,7),q1=(n,a,b)=>n+' '+(n==1?a:b);
 const H=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
 const meses=()=>{const o=[];for(let m='2026-10';m<=nm(H(),2);m=nm(m,1))o.push(m);return o};

@@ -1,6 +1,6 @@
 /* ===== Interações modernas (bloco mv) =====
    Regra de ouro: aqui só se lê o estado. Nenhuma função deste bloco escreve em S, muda valor, data, conta ou status.
-   Toda animação é curta (150–350 ms; confirmação de salvar até 700 ms), pode ser interrompida e nunca bloqueia salvar, pagar ou desfazer.
+   Toda animação é curta (150–350 ms; confirmação de salvar fica 4 s, some no primeiro toque ou tecla), pode ser interrompida e nunca bloqueia salvar, pagar ou desfazer.
    "Reduzir movimento" do aparelho: sem partículas, sem contagem, só opacidade. */
 (()=>{const H=document.documentElement,D=document;
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
@@ -101,11 +101,12 @@ const CK='<svg class="mv-ck" viewBox="0 0 44 44" aria-hidden="true"><circle cx="
 const pieceFor=t=>{const c=cfg();if(c.img=='check')return '';if(c.img=='minha'){const u=t=='in'?c.inImg:c.outImg;return u?'<img alt="" src="'+u.replace(/"/g,'')+'">':''}return t=='in'?king():knight()};
 
 /* ---------- confirmação "Registrado" ---------- */
-const OK_MS=2000;let okEl=null,okT=[];
+const OK_MS=4000;let okEl=null,okT=[];
 const okBye=fast=>{const el=okEl;if(!el)return;const hit=el._hit;okEl=null;okT.forEach(clearTimeout);okT=[];D.removeEventListener('pointerdown',okTap,true);D.removeEventListener('keydown',okTap,true);if(fast){el.remove();if(hit)hit.remove();return}el.classList.add('mv-bye');setTimeout(()=>{el.remove();if(hit)hit.remove()},190)};
 /* Toque fora do cartão: fecha e o toque segue para onde foi (não bloqueia Desfazer nem o próximo lançamento).
    Toque no cartão: fecha e o toque morre ali. O cartão fica invisível no lugar até o clique sintetizado chegar nele mesmo. */
 const own=(el,t)=>!!t&&(el.contains(t)||(el._hit&&(t===el._hit||el._hit.contains(t))));
+addEventListener('resize',()=>{if(okEl&&okEl._pos)okEl._pos()});
 const okTap=e=>{const el=okEl;if(el&&e&&e.type=='pointerdown'&&own(el,e.target)){e.preventDefault();e.stopPropagation();okEl=null;okT.forEach(clearTimeout);okT=[];D.removeEventListener('pointerdown',okTap,true);D.removeEventListener('keydown',okTap,true);el.classList.add('mv-gone');el.setAttribute('aria-hidden','true');
  const eat=ev=>{if(own(el,ev.target)){ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();if(ev.type=='click')setTimeout(kill,0);else if(ev.type=='pointerup'||ev.type=='touchend')setTimeout(kill,80)}};const kill=()=>{['click','pointerup','mouseup','touchend','dblclick','contextmenu'].forEach(t=>D.removeEventListener(t,eat,true));el.remove();if(el._hit)el._hit.remove()};
  ['click','pointerup','mouseup','touchend','dblclick','contextmenu'].forEach(t=>D.addEventListener(t,eat,true));setTimeout(kill,800);return}
@@ -113,14 +114,21 @@ const okTap=e=>{const el=okEl;if(el&&e&&e.type=='pointerdown'&&own(el,e.target))
 const celebrate=({t,v,cat,desc,who})=>{okBye(true);if(window.f8Snd)f8Snd(t,1);const pc=(window.f8Face&&f8Face(who,t))||pieceFor(t),rm=RM(),gold=t=='in';
  const el=D.createElement('div');el.className='mv-ok';el.setAttribute('aria-hidden','true');el.dataset.t=t;
  el.style.setProperty('--mva',gold?'rgba(233,185,73,.55)':'rgba(214,226,232,.45)');el.style.setProperty('--mvpc',gold?'#F3C94F':'#DDE6EA');
- let parts='';if(!rm&&pc)for(let k=0;k<10;k++){const a=k/10*Math.PI*2+(k%2?.2:0),r=46+(k%3)*10;parts+='<i class="mv-p" style="--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r)+'px"></i>'}
+ let parts='';if(!rm&&pc)for(let k=0;k<14;k++){const a=k/14*Math.PI*2+(k%2?.2:0),r=96+(k%3)*22;parts+='<i class="mv-p" style="--dx:'+Math.round(Math.cos(a)*r)+'px;--dy:'+Math.round(Math.sin(a)*r)+'px"></i>'}
  el.innerHTML=(pc?'<div class="mv-pc"><span class="mv-aura"></span>'+parts+pc+'</div><div class="mv-rg">'+CK.replace('mv-ck','mv-ck mv-sm')+'Registrado</div>':'<div class="mv-pc" style="height:auto;width:auto">'+CK+'</div><div class="mv-rg">Registrado</div>')
-  +'<div class="mv-v '+(gold?'in':'out')+'">'+(gold?'+':'−')+'R$ '+fmtMoney(Math.round(v*100))+'</div>'+(cat||desc?'<div class="mv-k"><i style="background:'+(typeof catCol=='function'&&cat?catCol(cat):'var(--hero-mu)')+'"></i>'+esc(cat||desc)+'</div>':'');
- D.body.append(el);okEl=el;
+  +'<div class="mv-v '+(gold?'in':'out')+'">'+(gold?'+':'−')+'R$ '+fmtMoney(Math.round(v*100))+'</div>'+(cat||desc?'<div class="mv-k"><i style="background:'+(typeof catCol=='function'&&cat?catCol(cat):'var(--hero-mu)')+'"></i>'+esc(cat||desc)+'</div>':'')
+  +'<div class="mv-tm"><i></i></div><div class="mv-tq">Toque para fechar</div>';
+ el.style.setProperty('--mvms',OK_MS+'ms');D.body.append(el);okEl=el;
  /* 7.5: área de toque fixa, sem animação, no tamanho FINAL do cartão + 14px de cada lado (cobre cantos arredondados e o início da mola, quando o cartão ainda está menor) */
- {const w=el.offsetWidth,h=el.offsetHeight,cx=innerWidth/2,cy=innerHeight*.38,m=14,hit=D.createElement('div');hit.className='mv-hit';hit.setAttribute('aria-hidden','true');hit.style.cssText='left:'+(cx-w/2-m)+'px;top:'+(cy-h/2-m)+'px;width:'+(w+2*m)+'px;height:'+(h+2*m)+'px';D.body.append(hit);el._hit=hit}
+ /* Cartão grande: ocupa o espaço livre ACIMA da barra do Desfazer (nunca por cima dela); valor longo diminui até caber inteiro. Refeito se a tela mudar (girar, teclado fechando). */
+ {const hit=D.createElement('div');hit.className='mv-hit';hit.setAttribute('aria-hidden','true');D.body.append(hit);el._hit=hit;
+ el._pos=()=>{if(okEl!==el)return;const m=14,vh=innerHeight,ts=$('ts'),tr=ts&&!ts.hidden&&ts.getBoundingClientRect(),nr=$('nav')&&$('nav').getBoundingClientRect(),nav=nr&&nr.top>vh/2?vh-nr.top:0,fim=Math.min(tr&&tr.height&&ts.offsetTop>vh/2?ts.offsetTop:vh,vh-nav-64)-m,liv=fim-m;
+  const V=el.querySelector('.mv-v'),alto=()=>el.offsetHeight>liv;let ph,fs;const cab=()=>el.style.setProperty('--mvph',Math.round(ph)+'px'),tenta=lado=>{el.classList.toggle('mv-lado',lado);ph=lado?Math.min(170,liv-28):Math.min(230,liv*.45);cab();fs=innerWidth>=700&&!lado?68:58;V.style.fontSize=fs+'px';while(fs>18&&V.scrollWidth>V.clientWidth)V.style.fontSize=(--fs)+'px';V.style.fontSize=(--fs)+'px';while(ph>(lado?44:96)&&alto()){ph-=6;cab()}while(fs>24&&alto())V.style.fontSize=(--fs)+'px'};
+  tenta(false);if(alto())tenta(true);/* tela deitada: peça ao lado do valor */
+  const w=el.offsetWidth,h=el.offsetHeight,cy=Math.max(m+h/2,Math.min(fim-h/2,vh*.42));el.style.top=cy+'px';hit.style.cssText='left:'+(innerWidth/2-w/2-m)+'px;top:'+(cy-h/2-m)+'px;width:'+(w+2*m)+'px;height:'+Math.min(h+2*m,fim+m-(cy-h/2-m))+'px'};
+ el._pos();requestAnimationFrame(el._pos);const ts=$('ts');if(ts){const mo=new MutationObserver(()=>okEl===el?el._pos():mo.disconnect());mo.observe(ts,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}/* o aviso pode crescer ou chegar um instante depois */}
  D.addEventListener('pointerdown',okTap,true);D.addEventListener('keydown',okTap,true);/* desde o 1º instante */
- okT.push(setTimeout(()=>okBye(false),OK_MS-(rm?150:180)));return el};/* fica 2 s no total (saída incluída); toque ou tecla fecha na hora */
+ okT.push(setTimeout(()=>okBye(false),OK_MS-(rm?150:180)));return el};/* fica 4 s no total (saída incluída); toque ou tecla fecha na hora */
 
 /* ---------- lançamento rápido ---------- */
 const itemsNow=()=>new Set([...(S.tx||[]).map(x=>'t'+x.id),...(S.rec||[]).map(x=>'r'+x.id)]);

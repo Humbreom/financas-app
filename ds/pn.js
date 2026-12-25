@@ -1,8 +1,5 @@
 /* ===== Painel-modelo (24/12): dashboard interativo. Só lê os cálculos que já existem (items, itemsF, inv, fFalta, fAtr, finMes). Não grava nada e não paga nada. ===== */
-/* memória de um desenho só: dentro de uma chamada, a mesma conta (mês, fatura) é feita uma vez. Ao terminar, tudo é esquecido, então nunca mostra valor velho. */
-const PNM={m:null,g(k,f){if(!this.m)return f();if(!this.m.has(k))this.m.set(k,f());return this.m.get(k)},w(f){return function(){const t=!PNM.m;if(t)PNM.m=new Map();try{return f.apply(this,arguments)}finally{if(t)PNM.m=null}}}};
-const PNO={items:m=>PNM.g('i'+m,()=>items(m)),itemsF:m=>PNM.g('f'+m,()=>itemsF(m)),inv:(c,m)=>PNM.g('v'+c.id+m,()=>inv(c,m)),fFalta:(c,m)=>PNM.g('l'+c.id+m,()=>fFalta(c,m)),fAtr:c=>PNM.g('a'+c.id,()=>fAtr(c)),finMes:m=>PNM.g('m'+m,()=>finMes(m)),cUsed:c=>PNM.g('u'+c.id,()=>cUsed(c)),cash90:()=>PNM.g('c',()=>cash90()),tipoRows:n=>PNM.g('t'+n+M,()=>tipoRows(n))};
-(()=>{const {items,itemsF,inv,fFalta,fAtr,finMes,cUsed,cash90,tipoRows}=PNO;let K='gasto',P='mes',D=null,DM=null,AB='',CT='',CX=null;
+(()=>{let K='gasto',P='mes',D=null,DM=null,AB='',CT='',CX=null;
 const dd=n=>String(n).padStart(2,'0'),r2=v=>Math.round(v*100)/100,dias=m=>new Date(+m.slice(0,4),+m.slice(5),0).getDate(),NM=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],nome=m=>NM[+m.slice(5)-1],dm=d=>d.slice(8)+'/'+d.slice(5,7),NB='\u00a0';
 const sg=(v,p)=>Math.abs(v)<.005?R(0):(v<0?'−':p?'+':'')+R(Math.abs(v)),pl=(n,a,b)=>n+' '+(n==1?a:b);
 const aberto=(i,m)=>i.paid?0:r2(Math.max(0,i.val-((S.pl||{})[i.id+m]||[]).reduce((s,x)=>s+x.v,0)));
@@ -14,7 +11,7 @@ const ANT=(l,v)=>l.reduce((s,x)=>s+x.v,0);
 
 /* ---------- calendário de calor ---------- */
 /* items(m) traz a compra do cartão no mês da fatura, com a data original: aqui vale a data de verdade, uma vez só */
-const doMes=m=>{const u=new Map();[-1,0,1,2].forEach(q=>items(nm(m,q)).forEach(i=>{if(i.d.slice(0,7)==m)u.set(i.src+'|'+i.id+'|'+i.d+'|'+i.desc,i)}));return[...u.values()]};
+const doMes=m=>{const u=new Map();[-1,0,1,2].forEach(q=>itR(nm(m,q)).forEach(i=>{if(i.d.slice(0,7)==m)u.set(i.src+'|'+i.id+'|'+i.d+'|'+i.desc,i)}));return[...u.values()]};
 let EX=false;window.pnEx=()=>{EX=!EX;troca('.pn-heat',heat(),'.pn-ex')};
 window.pnDias=(m,k)=>{const o={},p=(d,n,v,c,x)=>{if(Math.abs(v)<.005)return;const e=o[d]=o[d]||{t:0,l:[]};e.t=r2(e.t+v);e.l.push({n,v,c,x})};
  if(k=='pagar'){contas(m).forEach(x=>p(+x.d.slice(8),x.n,x.v,x.i.cat,x.d<td()));(S.cards||[]).forEach(c=>[-2,-1,0,1].forEach(q=>{const f=nm(m,q),d=dueD(c,f);if(d.slice(0,7)==m)p(+d.slice(8),'Fatura '+c.n,falta(c,f),'Cartão',d<td())}))}
@@ -61,7 +58,7 @@ const topo=velho=>{const {f,B}=pnBase(),pc=f.rcT>0?Math.round(f.dcT/f.rcT*100):n
 
 /* ---------- próximo passo: regras fixas, sem adivinhação ---------- */
 window.pnPassos=()=>{const o=[],h=td();if(M!==CUR){return[{k:'hoje',t:'Você está vendo '+nome(M),d:'O próximo passo usa sempre o mês atual.',w:[],a:'Voltar para '+nome(CUR),f:"pnMes('"+CUR+"')"}]}
- const f=finMes(M),s=f.sal,lim=new Date(Date.parse(h)+7*864e5).toISOString().slice(0,10),tudo=[...contas(M),...faturas(M),...antigas()].sort((a,b)=>a.d.localeCompare(b.d)),at=tudo.filter(x=>x.d<h),pr=tudo.filter(x=>x.d>=h&&x.d<=lim),TA=r2(ANT(at)),TP=r2(ANT(pr));
+ const f=finMes(M),s=f.sal,lim=new Date(Date.parse(h)+7*864e5).toISOString().slice(0,10),pd=(a,b)=>a.d.localeCompare(b.d),tudo=[...contas(M),...faturas(M),...antigas()].sort(pd),at=atrasados().sort(pd),pr=tudo.filter(x=>x.d>=h&&x.d<=lim),TA=r2(ANT(at)),TP=r2(ANT(pr));
  if(at.length){const cabe=s>=TA;o.push({k:'atraso',t:cabe?'Quite '+(at.length==1?'a conta atrasada':'as '+at.length+' atrasadas'):'Comece pela atrasada mais antiga',d:cabe?'São '+R(TA)+'. O saldo de hoje cobre e ficam '+R(r2(s-TA))+'.':'As atrasadas somam '+R(TA)+' e o saldo de hoje é '+sg(s)+'. A mais antiga é '+at[0].n+', '+R(at[0].v)+'.',w:[...at.map(x=>[x.n+' · venceu '+dm(x.d),x.v]),['Saldo hoje nas contas',s]],r:'Regra: o que já venceu vem antes de tudo.',a:'Ver atrasadas',g:'pagar'})}
  if(f.fim<0)o.push({k:'falta',t:'Faltam '+R(-f.fim)+' para fechar o mês',d:'O que ainda vai sair é maior que o saldo mais o que vai entrar.',w:[['Saldo hoje',s],['Ainda vai entrar',f.eP],['Ainda vai sair',-f.sA]],r:'Regra: saldo no fim do mês abaixo de zero.',a:'Abrir previsão',g:'prev'});
  const sem=items(M).filter(i=>i.type=='out'&&i.src=='rec'&&!i.paid&&!i.card&&Math.abs(i.val)<.005);if(sem.length)o.push({k:'valor',t:'Informe o valor de '+sem.map(i=>i.desc).join(' e '),d:'Sem o valor, o saldo no fim do mês fica maior do que deveria.',w:sem.map(i=>[i.desc+' · vence '+dm(i.d),0]),r:'Regra: conta que se repete e está sem valor neste mês.',a:'Completar valor',g:'item',ga:sem[0].desc});
@@ -98,5 +95,5 @@ window.pnDia=d=>{D=d;troca('.pn-heat',heat(),'.pn-d[aria-pressed=true]')};window
 window.pnAbre=k=>{AB=AB==k?'':k;troca('.pn-s',topo(dsHero(M)),k=='sal'?'.pn-big':'.pn-r.'+k+' .pn-rb')};window.pnPq=()=>{PW=!PW;troca('.pn-p',passo(),'.pn-pa [aria-expanded]')};window.pnCat=b=>{const x=pnCats(M)[+b.dataset.i],n=x&&x.n,ba=b.closest('.pn-bar');CT=CT==n?'':n;troca('.pn-k',cats(),(ba?'.pn-bar':'.pn-cr')+' [data-i="'+b.dataset.i+'"]')};
 const d0=VW.dash;VW.dash=()=>{const x=d0(),i=x.indexOf('<section class="ds-hero"');const nv=!(i<0||(typeof DE!='undefined'&&DE));document.documentElement.dataset.pd=nv?'1':'';if(!nv)return x;const j=x.indexOf('</section>',i)+10;
  return'<div class="pn-t"><div class="pn-c1">'+topo(x.slice(i,j))+passo()+'</div><div class="pn-c2">'+heat()+'</div><div class="pn-c3">'+curva()+cats()+'</div></div><div class="pn-rest">'+x.slice(j)+'</div>'};
-['pnDias','pnBase','pnPassos','pnCurva','pnCats','pnDia','pnModo','pnPer','pnAbre','pnPq','pnCat','pnCorre','pnEx'].forEach(k=>window[k]=PNM.w(window[k]));VW.dash=PNM.w(VW.dash);
+['pnDias','pnBase','pnPassos','pnCurva','pnCats','pnDia','pnModo','pnPer','pnAbre','pnPq','pnCat','pnCorre','pnEx'].forEach(k=>window[k]=MMEM.w(window[k]));VW.dash=MMEM.w(VW.dash);
 })();
