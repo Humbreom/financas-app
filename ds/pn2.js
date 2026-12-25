@@ -1,5 +1,5 @@
 /* ===== Demais telas no padrão do Painel (24/12). Só leitura: usa os cálculos do app (finMes, items, inv, cicloM, projM, cash90, patAt, tipoRows, dvTot). Nada é gravado aqui. ===== */
-(()=>{const {items,itemsF,inv,fFalta,fAtr,finMes,cUsed,cash90,tipoRows}=PNO;const {dd,r2,nome,dm,NB,sg,pl,aberto,contas,falta,faturas,antigas,ANT,tons,curto,ESC,SETA,base,heat,cats}=PN,REG={},ST={};
+(()=>{const {dd,r2,nome,dm,NB,sg,pl,aberto,contas,falta,faturas,antigas,ANT,tons,curto,ESC,SETA,base,heat,cats}=PN,REG={},ST={};
 document.documentElement.dataset.pn='1';
 const bl=(id,f)=>{REG[id]=f;return'<div class="pb" data-pb="'+id+'">'+f()+'</div>'};
 window.pnU=(id,k,v)=>{const q=id+'.'+k;ST[q]=ST[q]===v&&k=='ab'?'':v;const e=document.querySelector('[data-pb="'+id+'"]');if(!e||!REG[id])return;const a=document.activeElement&&document.activeElement.dataset.fk;e.innerHTML=REG[id]();if(window.dsPost)dsPost();const f=a&&[...e.querySelectorAll('[data-fk]')].find(x=>x.dataset.fk==a);if(f)f.focus({preventScroll:true})};
@@ -68,5 +68,9 @@ VW.prev=()=>{let x=sem(o0.prev(),/^(Situação de|Fluxo de caixa|Compromissos do
 
 /* ---------- Pessoas e dívidas ---------- */
 VW.pes=()=>{const x=o0.pes(),i=x.indexOf('</section>')+10;return'<div class="pn-t pn-pes"><div class="pn-c1">'+topo('pes',()=>{const t=dvTot(),P=S.pp||[],D=S.dv||[],re=P.map(p=>({n:p.n,v:r2(D.filter(d=>d.pid==p.id&&d.k=='r').reduce((a,d)=>a+dvFalta(d),0)+Math.max(0,pOpen(p,M)))})).filter(y=>y.v>.004),dv=D.filter(d=>d.k=='p').map(d=>({n:d.d+(P.find(p=>p.id==d.pid)?' · '+P.find(p=>p.id==d.pid).n:''),v:r2(dvFalta(d))})).filter(y=>y.v>.004);return{t:'Saldo com pessoas',e:fmtM(M),big:r2(t.r-t.p),rows:[{k:'re',s:'+',n:'Me devem',v:t.r,c:t.r>.004?'ok':'',b:{l:re,t:t.r,go:'pes',gl:'Ver pessoas',vz:'Ninguém deve.'}},{k:'dv',s:'−',n:'Eu devo',v:t.p,c:t.p>.004?'bad':'',b:{l:dv,t:t.p,go:'pes',gl:'Ver dívidas',vz:'Nada a pagar.'}}]}})+'</div><div class="pn-c2"><div class="pn-ls">'+x.slice(i)+'</div></div></div>'};
-['pnPago','pnCiclo','pnParc','pnU','pnX'].forEach(k=>window[k]=PNM.w(window[k]));Object.keys(o0).forEach(k=>VW[k]=PNM.w(VW[k]));
+['pnPago','pnCiclo','pnParc','pnU','pnX'].forEach(k=>window[k]=MMEM.w(window[k]));Object.keys(o0).forEach(k=>VW[k]=MMEM.w(VW[k]));
+/* o desenho inteiro usa a mesma memória */
+{const f0=finMes;finMes=function(m){return MMEM.q('m'+m,()=>f0(m),f=>({...f,fora:{...f.fora}}))}}
+
+{const r0=render;render=MMEM.w(function(){const x=r0.apply(this,arguments);document.documentElement.toggleAttribute('data-ps',!!document.querySelector('.pn-s'));return x})}if(window.dsPost)window.dsPost=MMEM.w(window.dsPost);
 })();

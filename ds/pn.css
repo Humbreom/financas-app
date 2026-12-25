@@ -102,10 +102,10 @@ html[data-ds] .pn-t .pn-ls .cc-card{min-height:0}
 .pn-rel .pn-c2,.pn-prev .pn-c2,.pn-parc .pn-c2{gap:14px}
 @media(max-width:999px){.pn-c2>.pn-ls{order:0}}
 @media(min-width:1000px){.pn-c3.um{grid-template-columns:minmax(0,1fr)}.pn-ent,.pn-desp,.pn-cart,.pn-pes,.pn-cal,.pn-meta,.pn-parc,.pn-pat,.pn-prev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.pn-cal{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.pn-rel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .pn-t:not(.pn-cal):not(.pn-rel):not(:has(.pn-c3:not(.um))) .pn-c1{position:static}
+
  html[data-ds] .pn-t .pn-ls .g{grid-template-columns:minmax(0,1fr)!important}html[data-ds] .pn-t .pn-ls .g>*{grid-column:auto!important}
  .pn-c1 .pn-heat .pn-d{height:46px!important;min-height:46px!important}.pn-cal .pn-heat .pn-d{height:66px!important}}
-html[data-pn]:has(.pn-s) header .totw{display:none!important}
+html[data-pn][data-ps] header .totw{display:none!important}
 html[data-ds] .pn-ls>div:not(.c)>.b.g2{background:var(--pn)!important;box-shadow:inset 0 0 0 1px var(--bd)!important}
 html[data-ds][data-mode=c] .pn-sb .b{background:#171A13!important;color:#F5F6EE!important}html[data-ds] .pn-sb{display:flex;flex-wrap:wrap;gap:8px;padding:10px 2px 2px}
 html[data-ds] #v .pn-pat .pn-ls h3{flex-wrap:wrap;gap:8px}html[data-ds] #v .pn-pat .pn-ls h3 .b{white-space:nowrap}
@@ -139,7 +139,7 @@ html[data-ds][data-mode=e] .pn-heat[data-k=entra]{--t1:#16351F;--t2:#1F5A34;--t3
 html[data-ds][data-mode=e] .pn-heat[data-k=pagar]{--t1:#3B1F1C;--t2:#6A2D29;--t3:#F08F86;--t4:#FF9F96;--t5:#FFC4BD;--k1:#F5F3FA;--k2:#F5F3FA;--k3:#1B0707;--k4:#1B0707;--k5:#1B0707}
 html[data-ds][data-mode=e] .pn-r.fim .pn-rb{color:#160B2E}html[data-ds][data-mode=e] .pn-r.fim .pn-rb i,html[data-ds][data-mode=e] .pn-r.fim .pn-rb b,html[data-ds][data-mode=e] .pn-r.fim .pn-rb b *{color:#160B2E!important}html[data-ds][data-mode=e] .pn-r.fim .pn-rb b.bad,html[data-ds][data-mode=e] .pn-r.fim .pn-rb b.bad *{color:#7A0F14!important}
 html[data-ds][data-mode=e] #v .pn-ra input{accent-color:var(--lime)}
-html[data-pn]:not(:has(.pn-s)) header{margin-bottom:18px!important}
+html[data-pn]:not([data-ps]) header{margin-bottom:18px!important}
 html[data-ds][data-mode=e] .cc-ld,html[data-ds][data-mode=e] .cc-ld *,html[data-ds][data-mode=e][data-v=desp] .lx-card .foot .ok,html[data-ds][data-mode=e][data-v=desp] .lx-card .foot .ok *{color:var(--tx)!important}
 html[data-ds][data-mode=e] [data-go=card] .ok,html[data-ds][data-mode=e] [data-go=card] .ok *,html[data-ds][data-mode=e][data-v=catd] .foot .ok,html[data-ds][data-mode=e][data-v=catd] .foot .ok *{color:var(--tx)!important}
 html[data-ds][data-mode=e] :is([data-go=card],.mt-r) [style*="var(--ok)"]{background:var(--lime)!important}html[data-ds][data-mode=e] .gr circle[stroke="var(--ok)"],html[data-ds][data-mode=e] .gr circle[style*="var(--ok)"]{stroke:var(--lime)!important}
@@ -214,3 +214,9 @@ html[data-ds][data-mode=e] :is(.pn-big,.pn-r.fim .pn-rb,.cc-card) .ct{opacity:.9
 html[data-ds][data-mode=c] .pn-fl .pn-pb{height:12px;background:#E3E6D8;box-shadow:inset 0 0 0 1px #A9AF98}html[data-ds][data-mode=c] .pn-fl .pn-pb i:not(.hot){box-shadow:inset 0 0 0 1.5px #3F4A1E}
 html[data-ds][data-mode=c] .pn-go{text-decoration-color:#6F920B}
 html[data-ds][data-mode=e] .pav{background:#7F4CF0!important;color:#FFFFFF!important}
+
+/* 7.10: Entradas no escuro. Roxo forte = o que está escolhido; verde só como sinal pequeno de dinheiro que entrou; calor em verde apagado */
+html[data-ds][data-mode=e] .pn-heat[data-k=entra]{--t1:#1E3932;--t2:#234539;--t3:#295140;--t4:#305E49;--t5:#386C53;--k1:#F5F2FB;--k2:#F5F2FB;--k3:#F5F2FB;--k4:#F5F2FB;--k5:#F5F2FB}
+html[data-ds][data-mode=e] .pn-heat[data-k=entra] .pn-d[aria-pressed=true]{background:#7F4CF0;color:#fff!important;box-shadow:0 0 0 2.5px var(--pn),0 0 0 5px #B99BFF}
+html[data-ds][data-mode=e][data-v=ent] .pn-s .pn-rb b.ok,html[data-ds][data-mode=e][data-v=ent] .pn-s .pn-rb b.ok *{color:var(--tx)!important}html[data-ds][data-mode=e][data-v=ent] .pn-s .pn-rb:has(b.ok)>i{color:var(--ok)!important}
+html[data-ds][data-mode=e][data-v=ent] .lx-ck.on::before{background:#22382F!important;border-color:#5FB98A!important}html[data-ds][data-mode=e][data-v=ent] .lx-ck.on svg{color:#8FE3B4!important}
