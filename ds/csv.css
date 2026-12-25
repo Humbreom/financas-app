@@ -1,0 +1,10 @@
+/* Fila 1: importar CSV com prévia */
+.cs-l .cs-m{flex-basis:100%;margin:2px 0;font-size:14px}.cs-q{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;align-items:flex-end}.cs-q .cs-c{flex:1 1 220px}.cs-o{min-height:44px}
+.cs-o[aria-pressed=true]{background:var(--hero)!important;color:var(--hero-tx)!important;font-weight:700}
+.cs-c{flex-basis:100%;font-size:14px;max-width:520px;margin:4px 0 0}.cs-c select{width:100%;min-height:44px;font-size:16px;margin-top:4px}
+.cs-s{margin-top:14px;border-top:1px solid var(--bd);padding-top:8px}.cs-s>div{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.cs-s b{font-variant-numeric:tabular-nums;white-space:nowrap}.cs-s .t{border-top:1px solid var(--bd);font-weight:700}
+html[data-ds] #csok[disabled]{background:var(--pn2)!important;color:var(--mu)!important;border-color:var(--bd)!important;opacity:1!important;box-shadow:none!important}.cs-l.off :is(.ibx-n,.ibx-v){opacity:1!important;color:var(--mu)}
+/* Fila 3: backup */
+.bk-t{width:100%;border-collapse:collapse;margin:10px 0}.bk-t th,.bk-t td{padding:9px 4px;border-top:1px solid var(--bd);text-align:right;font-variant-numeric:tabular-nums;font-size:14px}.bk-t th{color:var(--mu);font-weight:600}.bk-t th:first-child,.bk-t td:first-child{text-align:left;font-variant-numeric:normal}.bk-t .df{font-weight:800}.bk-d{display:block;font-size:14px;color:var(--mu);font-weight:500}
+/* Fila 4: conferir avisos */
+.av-t{flex-basis:100%;margin:4px 0;padding:10px 12px;border-radius:12px;background:var(--pn2);font-size:14px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}.av-n{flex-basis:100%;margin:2px 0;font-size:14px}.cs-c input{width:100%;min-height:44px;font-size:16px;margin-top:4px}

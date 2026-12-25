@@ -37,7 +37,7 @@ let seg=0,pend=0;document.addEventListener('click',e=>{if(e.target.closest&&e.ta
 const solta=()=>{if(!seg)return;seg=0;if(pend){pend=0;render()}};document.addEventListener('click',solta);
 const r0=render;render=function(){if(seg&&!window.event)seg=0;/* o toque já acabou */if(seg){pend=1;return}return r0.apply(this,arguments)};
 /* ---------- M10: nome da tela no topo e volta de verdade ---------- */
-const TIT=Object.assign(Object.fromEntries(NAV.map(n=>[n[0],n[2]])),{cal:'Calendário',impb:'Importar do banco',regf:'Dia do fechamento'}),top_=document.createElement('div');top_.id='autt';top_.hidden=true;$('v').before(top_);
+const TIT=Object.assign(Object.fromEntries(NAV.map(n=>[n[0],n[2]])),{cal:'Calendário',impb:'Importar do banco',regf:'Dia do fechamento',csvp:'Importar CSV',avis:'Conferir avisos'}),top_=document.createElement('div');top_.id='autt';top_.hidden=true;$('v').before(top_);
 const P=[];let n=-1,vindo=false;const guarda=()=>({V,ex:typeof EXA!='undefined'?EXA:'',ct:f9Ctd(),y:scrollY}),pode=f=>{try{f();return true}catch(e){return false}};
 const volta=()=>{if(n>0&&P[n-1]){if(!hist)ir(n-1);else history.back()}else{V='dash';render();scrollTo(0,0)}};window.auVolta=volta;let hist=true;
 const ir=i=>{const p=P[i];if(!p)return;if(P[n])P[n]={...P[n],y:P[n].y};n=i;vindo=true;V=p.V;if(typeof EXA!='undefined')EXA=p.ex;if(p.ct)f9Ctd(p.ct);try{render()}finally{vindo=false}const y=p.y;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>{if(n===i&&Math.abs(scrollY-y)<120)scrollTo(0,y)},90)};
