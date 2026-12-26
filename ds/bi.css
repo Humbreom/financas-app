@@ -1,3 +1,32 @@
+/* Botões inteligentes por tela, pela imagem de referência de 25/12. Usa as cores do app: limão no claro, roxo no escuro. */
+.bi{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.bi button,.bi-ct button,.bi-mk button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bi button:focus-visible,.bi-ct button:focus-visible,.bi-mk button:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
+.bi button:active,.bi-ct button:active,.bi-mk button:active{transform:scale(.985)}
+.bi-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bi-2 button{display:flex;flex-direction:column;gap:2px;min-height:132px;padding:16px;border-radius:24px;background:var(--pn);color:var(--tx);box-shadow:inset 0 0 0 1px var(--bd)}
+.bi-2 button svg{margin-bottom:auto}.bi-2 span{font-size:16px;font-weight:750;margin-top:12px}.bi-2 b{font-size:22px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}.bi-2 small{font-size:12px;font-weight:600;opacity:.86}
+html[data-ds] .bi-2 .ja,html[data-ds] .bi-2 .ja *{color:var(--on-lime)}.bi-2 .ja{background:var(--lime);box-shadow:none}
+.bi-2 button[aria-expanded=true]{box-shadow:inset 0 0 0 2.5px var(--tx)}
+.bi-ab{background:var(--pn);border-radius:24px;padding:4px 14px 12px}
+.bi .bi-l{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto 20px;align-items:center;gap:12px;width:100%;min-height:72px;padding:12px 14px;border-radius:22px;background:var(--pn);color:var(--tx)}
+.bi .bi-l i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pn2);color:var(--tx);font-style:normal}
+.bi-l>span{display:flex;flex-direction:column;gap:2px;min-width:0}.bi-l b{font-size:16px;font-weight:750;line-height:1.25}.bi-l small{font-size:14px;font-weight:550;color:var(--mu);line-height:1.35;overflow-wrap:anywhere}
+.bi-l strong{font-size:16px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.bi .bi-l.at i{background:color-mix(in srgb,var(--bad) 14%,var(--pn));color:var(--bad)}.bi-l.at strong{color:var(--bad)}
+.bi .bi-l.al{background:color-mix(in srgb,#E9A93C 17%,var(--pn))}.bi .bi-l.al i{background:color-mix(in srgb,#E9A93C 34%,var(--pn))}html[data-ds] .bi .bi-l.al small{color:var(--tx)}
+.bi .bi-l.pr{background:var(--lime);min-height:80px;border-radius:24px}html[data-ds] .bi-l.pr,html[data-ds] .bi-l.pr *{color:var(--on-lime)}.bi .bi-l.pr i{background:color-mix(in srgb,var(--on-lime) 13%,transparent)}.bi-l.pr b{font-size:18px;font-weight:800}.bi-l.pr small{font-size:14px;font-weight:650}
+.bi-l .pn-ch{transform:rotate(-90deg)}.bi-l[aria-expanded=true] .pn-ch{transform:none}
+.pn-cart.bi-t .pn-sb{display:none!important}
+.bi-ct button.ln,.bi-mk button{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto;column-gap:12px;align-items:center;width:100%;min-height:62px;padding:7px 0}
+.bi-ct .bi-i,.bi-mk .bi-i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:18px;font-weight:800;grid-row:1/3;font-style:normal;color:var(--tx)}
+.bi-ct .n,.bi-mk .n{font-size:16px;font-weight:700;min-width:0;overflow-wrap:anywhere}.bi-ct .v{font-size:16px;font-weight:750;white-space:nowrap}.bi-ct .v small{font-size:14px;font-weight:650;color:var(--mu);margin-right:8px}
+.bi-ct .ba,.bi-mk .ba{grid-column:2/4;height:7px;border-radius:9px;background:var(--pn2);overflow:hidden;margin-top:4px}.bi-ct .ba u,.bi-mk .ba u{display:block;height:100%;border-radius:9px;background:var(--lime)}
+.bi-mk .v{font-size:14px;font-weight:650;color:var(--mu)}
+.bi-ct .tu,.bi-mk .tu{display:inline-flex!important;align-items:center;min-height:44px;padding:0 6px;font-size:14px;font-weight:750;text-decoration:underline;text-underline-offset:3px;color:var(--tx)}
+@media(max-width:350px){.bi-2 button{padding:13px;min-height:122px}.bi-2 b{font-size:18px}.bi .bi-l{grid-template-columns:40px minmax(0,1fr) auto 18px;gap:9px;padding:10px}.bi-l i{width:40px;height:40px}.bi-l.pr b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.bi button:active,.bi-ct button:active,.bi-mk button:active{transform:none}}
+
 .bi-fa{position:absolute;width:0;height:0;pointer-events:none;z-index:2;font-style:normal}.bi-fa::before{content:'';position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 3px var(--pn)}
 .bi-fa em{position:absolute;bottom:14px;left:0;transform:translateX(var(--dx,-50%));white-space:nowrap;font-style:normal;font-size:12px;font-weight:750;padding:5px 10px;border-radius:99px;background:var(--pn);color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
 .bi-ca{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:9px;border:2px solid currentColor;color:var(--tx);font-size:14px;font-weight:800;letter-spacing:.02em;transform:rotate(-2.5deg)}.bi-ca svg{width:16px;height:16px}
@@ -5,3 +34,8 @@
 @keyframes biZ{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes biF{from{opacity:.2;transform:translateY(-10px)}to{opacity:1;transform:none}}
 #v.bi-z>.pd-mapa{animation:biZ .22s var(--mv-out,ease-out)}#v.bi-f>.pd-mapa{animation:biF .22s var(--mv-out,ease-out)}
 @media(prefers-reduced-motion:reduce){#v.bi-z>.pd-mapa,#v.bi-f>.pd-mapa{animation:none}}
+html[data-ds] #v .bi-ct h3,html[data-ds] #v .bi-mk h3{white-space:nowrap;flex:1}
+.bi-tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.bi .bi-tl button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:9px;align-items:center;min-height:46px;padding:4px 10px;border-radius:20px;background:var(--pn);color:var(--tx);box-shadow:inset 0 0 0 1px var(--bd)}.bi .bi-tl button[aria-expanded=true]{box-shadow:inset 0 0 0 2.5px var(--tx)}
+.bi-tl i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pn2)}.bi-tl i svg{width:19px;height:19px}.bi-tl button>span{display:flex;flex-direction:column;min-width:0}.bi-tl b{font-size:14px;font-weight:750;line-height:1.2}.bi-tl small{font-size:12px;font-weight:650;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bi-tl .at i{background:color-mix(in srgb,var(--bad) 14%,var(--pn));color:var(--bad)}html[data-ds] .bi-tl .at small,html[data-ds] .bi-tl .at small *{color:var(--bad)}
+@media(max-width:999px){.pn-desp .bi{margin:-6px 0}html[data-ds] .pn-desp .pn-sn{margin:6px 10px 0}}
