@@ -37,7 +37,7 @@ let seg=0,pend=0;document.addEventListener('click',e=>{if(e.target.closest&&e.ta
 const solta=()=>{if(!seg)return;seg=0;if(pend){pend=0;render()}};document.addEventListener('click',solta);
 const r0=render;render=function(){if(seg&&!window.event)seg=0;/* o toque já acabou */if(seg){pend=1;return}return r0.apply(this,arguments)};
 /* ---------- M10: nome da tela no topo e volta de verdade ---------- */
-const TIT=Object.assign(Object.fromEntries(NAV.map(n=>[n[0],n[2]])),{cal:'Calendário',impb:'Importar do banco',regf:'Dia do fechamento',csvp:'Importar CSV',avis:'Conferir avisos',dia:'Hoje',mapa:'Mapa do dinheiro',mapa1:'Mapa do dinheiro',mapa2:'Mapa do dinheiro',mapa3:'Mapa do dinheiro',mapa4:'Mapa do dinheiro',mapa5:'Mapa do dinheiro'}),top_=document.createElement('div');top_.id='autt';top_.hidden=true;$('v').before(top_);
+const TIT=Object.assign(Object.fromEntries(NAV.map(n=>[n[0],n[2]])),{cal:'Calendário',impb:'Importar do banco',regf:'Dia do fechamento',csvp:'Importar arquivo',avis:'Conferir avisos',dia:'Hoje',conf:'Conferir fatura',mapa:'Mapa do dinheiro',mapa1:'Mapa do dinheiro',mapa2:'Mapa do dinheiro',mapa3:'Mapa do dinheiro',mapa4:'Mapa do dinheiro',mapa5:'Mapa do dinheiro'}),top_=document.createElement('div');top_.id='autt';top_.hidden=true;$('v').before(top_);
 const P=[];let n=-1,vindo=false;const guarda=()=>({V,ex:typeof EXA!='undefined'?EXA:'',ct:f9Ctd(),y:scrollY}),pode=f=>{try{f();return true}catch(e){return false}};
 const volta=()=>{if(n>0&&P[n-1]){if(!hist)ir(n-1);else history.back()}else{V='dash';render();scrollTo(0,0)}};window.auVolta=volta;let hist=true;
 const ir=i=>{const p=P[i];if(!p)return;if(P[n])P[n]={...P[n],y:P[n].y};n=i;vindo=true;V=p.V;if(typeof EXA!='undefined')EXA=p.ex;if(p.ct)f9Ctd(p.ct);try{render()}finally{vindo=false}const y=p.y;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>{if(n===i&&Math.abs(scrollY-y)<120)scrollTo(0,y)},90)};
@@ -51,7 +51,7 @@ let mudo=0;addEventListener('popstate',e=>{const i=e.state&&e.state.au;if(i==nul
 const barra=()=>{const m=document.querySelector('meta[name=theme-color]'),c=(getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[]).slice(0,3);if(m&&c.length==3)m.content='#'+c.map(x=>(+x).toString(16).padStart(2,'0')).join('')};
 const t0=applyTheme;applyTheme=function(){const r=t0.apply(this,arguments);barra();return r};barra();
 /* ---------- B6: Ações em grupos ---------- */
-const GR=[['Lançamentos',/^(Página do dia|Mapa do|Colar|Importar|Exportar|Estorno|Desfazer|Fechamento do mês|Compra no dia)/],['Dados e cópias',/^(Sincroniz|Baixar|Restaurar|Recuperar|Conferir)/],['Ferramentas',/^(Calculadora|Regras|Lembretes|Simulador|Ocultar)/],['Segurança',/^(Tempo|Bloquear)/]];
+const GR=[['Lançamentos',/^(Página do dia|Mapa do|Conferir fatura|Colar|Importar|Exportar|Estorno|Desfazer|Fechamento do mês|Compra no dia)/],['Dados e cópias',/^(Sincroniz|Baixar|Restaurar|Recuperar|Conferir)/],['Ferramentas',/^(Calculadora|Regras|Lembretes|Simulador|Ocultar)/],['Segurança',/^(Tempo|Bloquear)/]];
 const a1=A.acts;A.acts=function(){const r=a1.apply(this,arguments),B=[...document.querySelectorAll('#fm .act')];if(!B.length)return r;const cx=B[0].parentElement,g=GR.map(([t])=>{const d=document.createElement('div');d.className='au-gr';d.innerHTML='<b>'+t+'</b>';return d});B.forEach(b=>{const k=GR.findIndex(x=>x[1].test(b.textContent.trim()));g[k<0?2:k].append(b)});cx.replaceChildren(...g.filter(d=>d.children.length>1));return r};
 try{render()}catch(e){}
 })();

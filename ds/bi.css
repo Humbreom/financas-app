@@ -1,5 +1,7 @@
 .bi-fa{position:absolute;width:0;height:0;pointer-events:none;z-index:2;font-style:normal}.bi-fa::before{content:'';position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 3px var(--pn)}
 .bi-fa em{position:absolute;bottom:14px;left:0;transform:translateX(var(--dx,-50%));white-space:nowrap;font-style:normal;font-size:12px;font-weight:750;padding:5px 10px;border-radius:99px;background:var(--pn);color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
+.bi-ca{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:9px;border:2px solid currentColor;color:var(--tx);font-size:14px;font-weight:800;letter-spacing:.02em;transform:rotate(-2.5deg)}.bi-ca svg{width:16px;height:16px}
+@media(prefers-reduced-motion:reduce){.bi-ca{transform:none}}
 @keyframes biZ{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes biF{from{opacity:.2;transform:translateY(-10px)}to{opacity:1;transform:none}}
 #v.bi-z>.pd-mapa{animation:biZ .22s var(--mv-out,ease-out)}#v.bi-f>.pd-mapa{animation:biF .22s var(--mv-out,ease-out)}
 @media(prefers-reduced-motion:reduce){#v.bi-z>.pd-mapa,#v.bi-f>.pd-mapa{animation:none}}
